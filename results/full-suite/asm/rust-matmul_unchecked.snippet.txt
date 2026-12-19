@@ -1,0 +1,132 @@
+   10da3:	xor    %r8d,%r8d
+   10da6:	xor    %ecx,%ecx
+   10da8:	lea    0x1091(%rip),%rdi        # 11e40 <main>
+   10daf:	call   *0x433a3(%rip)        # 54158 <__libc_start_main@GLIBC_2.34>
+   10db5:	hlt
+   10db6:	int3
+   10db7:	int3
+   10db8:	int3
+   10db9:	int3
+   10dba:	int3
+   10dbb:	int3
+   10dbc:	int3
+   10dbd:	int3
+   10dbe:	int3
+   10dbf:	int3
+
+0000000000010dc0 <deregister_tm_clones>:
+   10dc0:	lea    0x44591(%rip),%rdi        # 55358 <__TMC_END__>
+   10dc7:	lea    0x4458a(%rip),%rax        # 55358 <__TMC_END__>
+   10dce:	cmp    %rdi,%rax
+   10dd1:	je     10de8 <deregister_tm_clones+0x28>
+   10dd3:	mov    0x4338e(%rip),%rax        # 54168 <_ITM_deregisterTMCloneTable>
+   10dda:	test   %rax,%rax
+   10ddd:	je     10de8 <deregister_tm_clones+0x28>
+   10ddf:	jmp    *%rax
+   10de1:	nopl   0x0(%rax)
+   10de8:	ret
+   10de9:	nopl   0x0(%rax)
+
+0000000000010df0 <register_tm_clones>:
+   10df0:	lea    0x44561(%rip),%rdi        # 55358 <__TMC_END__>
+   10df7:	lea    0x4455a(%rip),%rsi        # 55358 <__TMC_END__>
+   10dfe:	sub    %rdi,%rsi
+   10e01:	mov    %rsi,%rax
+   10e04:	shr    $0x3f,%rsi
+   10e08:	sar    $0x3,%rax
+   10e0c:	add    %rax,%rsi
+   10e0f:	sar    $1,%rsi
+   10e12:	je     10e28 <register_tm_clones+0x38>
+   10e14:	mov    0x43355(%rip),%rax        # 54170 <_ITM_registerTMCloneTable>
+   10e1b:	test   %rax,%rax
+   10e1e:	je     10e28 <register_tm_clones+0x38>
+
+----
+
+   10da6:	xor    %ecx,%ecx
+   10da8:	lea    0x1091(%rip),%rdi        # 11e40 <main>
+   10daf:	call   *0x433a3(%rip)        # 54158 <__libc_start_main@GLIBC_2.34>
+   10db5:	hlt
+   10db6:	int3
+   10db7:	int3
+   10db8:	int3
+   10db9:	int3
+   10dba:	int3
+   10dbb:	int3
+   10dbc:	int3
+   10dbd:	int3
+   10dbe:	int3
+   10dbf:	int3
+
+0000000000010dc0 <deregister_tm_clones>:
+   10dc0:	lea    0x44591(%rip),%rdi        # 55358 <__TMC_END__>
+   10dc7:	lea    0x4458a(%rip),%rax        # 55358 <__TMC_END__>
+   10dce:	cmp    %rdi,%rax
+   10dd1:	je     10de8 <deregister_tm_clones+0x28>
+   10dd3:	mov    0x4338e(%rip),%rax        # 54168 <_ITM_deregisterTMCloneTable>
+   10dda:	test   %rax,%rax
+   10ddd:	je     10de8 <deregister_tm_clones+0x28>
+   10ddf:	jmp    *%rax
+   10de1:	nopl   0x0(%rax)
+   10de8:	ret
+   10de9:	nopl   0x0(%rax)
+
+0000000000010df0 <register_tm_clones>:
+   10df0:	lea    0x44561(%rip),%rdi        # 55358 <__TMC_END__>
+   10df7:	lea    0x4455a(%rip),%rsi        # 55358 <__TMC_END__>
+   10dfe:	sub    %rdi,%rsi
+   10e01:	mov    %rsi,%rax
+   10e04:	shr    $0x3f,%rsi
+   10e08:	sar    $0x3,%rax
+   10e0c:	add    %rax,%rsi
+   10e0f:	sar    $1,%rsi
+   10e12:	je     10e28 <register_tm_clones+0x38>
+   10e14:	mov    0x43355(%rip),%rax        # 54170 <_ITM_registerTMCloneTable>
+   10e1b:	test   %rax,%rax
+   10e1e:	je     10e28 <register_tm_clones+0x38>
+   10e20:	jmp    *%rax
+
+----
+
+   10e7f:	int3
+
+0000000000010e80 <_RINvNtNtCs6ZjlLoI6YmX_3std3sys9backtrace28___rust_begin_short_backtraceFEuuECs9a1VVJ8qoaN_4main>:
+   10e80:	push   %rax
+   10e81:	call   *%rdi
+   10e83:	pop    %rax
+   10e84:	ret
+   10e85:	int3
+   10e86:	int3
+   10e87:	int3
+   10e88:	int3
+   10e89:	int3
+   10e8a:	int3
+   10e8b:	int3
+   10e8c:	int3
+   10e8d:	int3
+   10e8e:	int3
+   10e8f:	int3
+
+0000000000010e90 <_RNvCs9a1VVJ8qoaN_4main4main>:
+   10e90:	push   %rbp
+   10e91:	push   %r15
+   10e93:	push   %r14
+   10e95:	push   %r13
+   10e97:	push   %r12
+   10e99:	push   %rbx
+   10e9a:	sub    $0x2e8,%rsp
+   10ea1:	mov    $0x48000,%edi
+   10ea6:	mov    $0x1,%esi
+   10eab:	call   *0x432cf(%rip)        # 54180 <calloc@GLIBC_2.2.5>
+   10eb1:	test   %rax,%rax
+   10eb4:	je     11bd0 <_RNvCs9a1VVJ8qoaN_4main4main+0xd40>
+   10eba:	mov    %rax,%rbx
+   10ebd:	mov    $0x48000,%edi
+   10ec2:	mov    $0x1,%esi
+   10ec7:	call   *0x432b3(%rip)        # 54180 <calloc@GLIBC_2.2.5>
+   10ecd:	test   %rax,%rax
+   10ed0:	je     11bd0 <_RNvCs9a1VVJ8qoaN_4main4main+0xd40>
+   10ed6:	mov    %rax,%r14
+   10ed9:	mov    $0x48000,%edi
+   10ede:	mov    $0x1,%esi
+   10ee3:	call   *0x43297(%rip)        # 54180 <calloc@GLIBC_2.2.5>

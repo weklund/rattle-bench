@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "failures": [],
+  "record": {
+    "mismatches": 0,
+    "repeats": 10,
+    "hash_failures": 0,
+    "zlib_ratio_vs_published": 1.02
+  }
+}

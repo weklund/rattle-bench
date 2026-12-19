@@ -1,0 +1,24 @@
+    34db:	jae    34fd <prefix::main+0x4ed>
+    34dd:	jmp    3971 <prefix::main+0x961>
+    34e2:	inc    %r8
+    34e5:	mov    %r8,%r9
+    34e8:	cmp    %r10,%r8
+    34eb:	jae    3306 <prefix::main+0x2f6>
+    34f1:	mov    %r9,%r8
+    34f4:	add    %r10,%r8
+    34f7:	jb     3971 <prefix::main+0x961>
+    34fd:	shr    $0x1,%r8
+    3501:	cmp    %r12,%r8
+    3504:	jae    398b <prefix::main+0x97b>
+    350a:	cmp    %r11,0x0(%rbp,%r8,8)
+    350f:	jb     34e2 <prefix::main+0x4d2>
+    3511:	mov    %r8,%r10
+    3514:	mov    %r9,%r8
+    3517:	mov    %r8,%r9
+    351a:	cmp    %r10,%r8
+    351d:	jb     34f1 <prefix::main+0x4e1>
+    351f:	jmp    3306 <prefix::main+0x2f6>
+    3524:	dec    %r11
+    3527:	add    $0x3b9aca00,%r8
+    352e:	sub    %r10d,%r8d
+    3531:	mov    $0x3b9aca00,%r9d

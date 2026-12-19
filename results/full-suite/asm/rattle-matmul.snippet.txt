@@ -1,0 +1,132 @@
+    600f:	int3
+
+0000000000006010 <matmul::main>:
+    6010:	lea    -0x200(%rsp),%rax
+    6018:	cmp    %r15,%rax
+    601b:	jl     1bff0 <_overflow>
+    6021:	mov    %rsp,%rax
+    6024:	and    $0xffffffffffffffc0,%rsp
+    6028:	sub    $0x8,%rsp
+    602c:	mov    %rax,(%rsp)
+    6030:	sub    $0x1b8,%rsp
+    6037:	mov    %rbx,0x150(%rsp)
+    603f:	mov    %rbp,0x158(%rsp)
+    6047:	mov    %r12,0x160(%rsp)
+    604f:	mov    %r13,0x168(%rsp)
+    6057:	lea    0x1f102(%rip),%rcx        # 25160 <std::io::shared_stream::OUTPUT>
+    605e:	mov    %rcx,0x190(%rsp)
+    6066:	lea    0x434(%rcx),%rax
+    606d:	mov    %rax,0x140(%rsp)
+    6075:	mov    %rax,%rdi
+    6078:	mov    $0x1,%esi
+    607d:	mov    %esi,(%rdi)
+    607f:	vxorps %xmm1,%xmm1,%xmm1
+    6083:	vmovups %ymm1,0x100(%rsp)
+    608c:	vmovaps %ymm1,%ymm0
+    6090:	mov    $0x9000,%edi
+    6095:	vzeroupper
+    6098:	call   7da0 <std::vec::reusing::from_zero#f4cbb924e4609890>
+    609d:	mov    %rax,0x120(%rsp)
+    60a5:	mov    %rdx,0x128(%rsp)
+    60ad:	mov    %rcx,0x130(%rsp)
+    60b5:	vmovups 0x100(%rsp),%ymm0
+    60be:	mov    $0x9000,%edi
+    60c3:	vzeroupper
+    60c6:	call   7da0 <std::vec::reusing::from_zero#f4cbb924e4609890>
+    60cb:	mov    %rax,%rbp
+    60ce:	mov    %rdx,0x170(%rsp)
+    60d6:	mov    %rcx,%rbx
+    60d9:	vmovups 0x100(%rsp),%ymm0
+    60e2:	mov    $0x9000,%edi
+    60e7:	vzeroupper
+    60ea:	call   7da0 <std::vec::reusing::from_zero#f4cbb924e4609890>
+
+----
+
+    60f7:	mov    %rdx,0x178(%rsp)
+    60ff:	mov    %rcx,%r12
+    6102:	lea    0xaf7(%rip),%r8        # 6c00 <matmul::main+0xbf0>
+    6109:	vmovsd 0x10(%r8),%xmm3
+    610f:	vmovsd 0x18(%r8),%xmm2
+    6115:	vmovups 0x10(%r8),%xmm4
+    611b:	xor    %r8d,%r8d
+    611e:	cmp    $0x4,%rbx
+    6122:	jae    61b5 <matmul::main+0x1a5>
+    6128:	movabs $0x28f5c28f5c28f5d,%r10
+    6132:	mov    0x120(%rsp),%rdi
+    613a:	cmp    0x130(%rsp),%r8
+    6142:	jae    6bba <matmul::main+0xbaa>
+    6148:	mov    %r8,%r9
+    614b:	shl    $0x4,%r9
+    614f:	lea    0x3(%r9,%r8,1),%rdx
+    6154:	mulx   %r10,%r9,%r9
+    6159:	imul   $0x64,%r9,%r9
+    615d:	sub    %r9,%rdx
+    6160:	vxorps %xmm0,%xmm0,%xmm0
+    6164:	vcvtsi2sd %rdx,%xmm0,%xmm0
+    6169:	vdivsd %xmm3,%xmm0,%xmm0
+    616d:	vmovsd %xmm0,(%rdi,%r8,8)
+    6173:	cmp    %rbx,%r8
+    6176:	jae    6bd5 <matmul::main+0xbc5>
+    617c:	imul   $0x1d,%r8,%rdx
+    6180:	add    $0x7,%rdx
+    6184:	mulx   %r10,%r9,%r9
+    6189:	imul   $0x64,%r9,%r9
+    618d:	sub    %r9,%rdx
+    6190:	vxorps %xmm0,%xmm0,%xmm0
+    6194:	vcvtsi2sd %rdx,%xmm0,%xmm0
+    6199:	vdivsd %xmm2,%xmm0,%xmm0
+    619d:	vmovsd %xmm0,0x0(%rbp,%r8,8)
+    61a4:	inc    %r8
+    61a7:	cmp    $0x9000,%r8
+    61ae:	jb     613a <matmul::main+0x12a>
+    61b0:	jmp    6429 <matmul::main+0x419>
+    61b5:	mov    0x130(%rsp),%r8
+    61bd:	cmp    %r8,%rbx
+    61c0:	mov    %r8,%rcx
+    61c3:	cmovb  %rbx,%rcx
+
+----
+
+    611b:	xor    %r8d,%r8d
+    611e:	cmp    $0x4,%rbx
+    6122:	jae    61b5 <matmul::main+0x1a5>
+    6128:	movabs $0x28f5c28f5c28f5d,%r10
+    6132:	mov    0x120(%rsp),%rdi
+    613a:	cmp    0x130(%rsp),%r8
+    6142:	jae    6bba <matmul::main+0xbaa>
+    6148:	mov    %r8,%r9
+    614b:	shl    $0x4,%r9
+    614f:	lea    0x3(%r9,%r8,1),%rdx
+    6154:	mulx   %r10,%r9,%r9
+    6159:	imul   $0x64,%r9,%r9
+    615d:	sub    %r9,%rdx
+    6160:	vxorps %xmm0,%xmm0,%xmm0
+    6164:	vcvtsi2sd %rdx,%xmm0,%xmm0
+    6169:	vdivsd %xmm3,%xmm0,%xmm0
+    616d:	vmovsd %xmm0,(%rdi,%r8,8)
+    6173:	cmp    %rbx,%r8
+    6176:	jae    6bd5 <matmul::main+0xbc5>
+    617c:	imul   $0x1d,%r8,%rdx
+    6180:	add    $0x7,%rdx
+    6184:	mulx   %r10,%r9,%r9
+    6189:	imul   $0x64,%r9,%r9
+    618d:	sub    %r9,%rdx
+    6190:	vxorps %xmm0,%xmm0,%xmm0
+    6194:	vcvtsi2sd %rdx,%xmm0,%xmm0
+    6199:	vdivsd %xmm2,%xmm0,%xmm0
+    619d:	vmovsd %xmm0,0x0(%rbp,%r8,8)
+    61a4:	inc    %r8
+    61a7:	cmp    $0x9000,%r8
+    61ae:	jb     613a <matmul::main+0x12a>
+    61b0:	jmp    6429 <matmul::main+0x419>
+    61b5:	mov    0x130(%rsp),%r8
+    61bd:	cmp    %r8,%rbx
+    61c0:	mov    %r8,%rcx
+    61c3:	cmovb  %rbx,%rcx
+    61c7:	cmp    $0x9001,%rcx
+    61ce:	mov    $0x9000,%r8d
+    61d4:	cmovae %r8,%rcx
+    61d8:	xor    %r8d,%r8d
+    61db:	test   %rcx,%rcx
+    61de:	je     6128 <matmul::main+0x118>

@@ -1,0 +1,23 @@
+	Command being timed: "./build/rattle build --unproved -O3 --whole-program --crate-name driver --output /tmp/full-suite-bin/rattle-assembly --library-crates core,os,access,heap,global,alloc,std core=library/core/src/lib.rt os=library/os/src/lib.rt,core access=library/access/src/lib.rt,core,os global=library/global/src/lib.rt,core alloc=library/alloc/src/lib.rt,core,global heap=library/heap/src/lib.rt,core,access,os std=library/std/src/lib.rt,core,access,alloc,global,heap,os format=examples/zlib/format/src/lib.rt,core,std lemmas=examples/zlib/lemmas/src/lib.rt,core,format,std bytes=examples/zlib/bytes/src/lib.rt,core,format,lemmas,std common=examples/zlib/common/src/lib.rt,core,bytes,format,lemmas,std checksum=third_party/adler2/checksum/src/lib.rt,core,format,lemmas,std blocks=examples/zlib/blocks/src/lib.rt,core,bytes,common,format,lemmas,std inflate=examples/zlib/inflate/src/lib.rt,core,bytes,common,format,lemmas,std deflate=examples/zlib/deflate/src/lib.rt,core,blocks,bytes,common,lemmas,std codec=examples/zlib/variants/assembly/src/lib.rt,core,common,deflate,inflate,std zip=examples/zlib/zip/src/lib.rt,core,codec,bytes,common,format,lemmas,std,checksum driver=examples/zlib/benchmark/drivers/rattle/src/main.rt,core,codec,zip,std"
+	User time (seconds): 2.23
+	System time (seconds): 0.44
+	Percent of CPU this job got: 251%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 314472
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 62698
+	Voluntary context switches: 2592
+	Involuntary context switches: 567
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 592
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-19T14:11:30Z",
+  "program": "results/full-suite/programs/compile/small/rattle",
+  "edit": "leaf::SEED 0x1234_5678_9ABC_DEF0 -> 0x1234_5678_9ABC_DEF1",
+  "stdout_before": "18312757968837954250",
+  "stdout_after": "12298436832641554874",
+  "changed": true,
+  "note": "Rechecked after Experiment B. The timed harness also required this change before measuring incremental rebuilds. After 12 toggles the recorded incremental stdout equals the original seed, which is expected for an even number of edits."
+}

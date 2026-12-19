@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "failures": [
+    {
+      "gate": "outputs_correct",
+      "value": 1,
+      "threshold": 0
+    },
+    {
+      "gate": "zlib_reproduction_tolerance",
+      "value": 25.0,
+      "threshold": 10
+    }
+  ],
+  "record": {
+    "mismatches": 1,
+    "repeats": 10,
+    "hash_failures": 0,
+    "zlib_ratio_vs_published": 1.25
+  }
+}

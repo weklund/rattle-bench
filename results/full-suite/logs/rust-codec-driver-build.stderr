@@ -1,0 +1,13 @@
+    Updating crates.io index
+     Locking 4 packages to latest compatible versions
+      Adding zlib-rs v0.6.8 (available: v0.6.10)
+ Downloading crates ...
+  Downloaded adler2 v2.0.1
+  Downloaded simd-adler32 v0.3.10
+  Downloaded miniz_oxide v0.9.1
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling zlib-rs v0.6.8
+   Compiling miniz_oxide v0.9.1
+   Compiling rust-codec-driver v0.1.0 (/workspace/results/full-suite/scripts/rust-codec-driver)
+    Finished `release` profile [optimized] target(s) in 7.27s
