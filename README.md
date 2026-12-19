@@ -41,6 +41,8 @@ Every benchmark run is pinned to CPU core 0 (except multi-threaded scaling), use
 - [Phase 3B Report (Experiments F1, F2, G)](results/phase3b/report.md) — Unseen 121 MiB held-out corpus + PGO, 4 KiB startup audit, heap/chase/threads
 - [Phase 4 Report (Experiments H, I, J)](results/phase4/report.md) — Integer overflow cliff, code layout & large returns, CRC32/SHA-256 & Intel ISA-L
 - [Phase 5 Report (Experiments K, L, M)](results/phase5/report.md) — 24 language probes, 613-line Rust CLI rewrite (`logpulse`), and developer tooling audit
+- [Phase 6 Report (Experiment N)](results/phase6/report.md): formal proof and soundness audit
+- [TCB Blast Radius and Threat Grammar Analysis](results/phase6/tcb-threat-model.md): assume-breach analysis of Rattle and AnTT trusted components, threat catalog, mitigations, and roadmap
 
 ## License
 
