@@ -1,0 +1,40 @@
+    32d9:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    32dd:	c5 f8 11 44 24 60    	vmovups %xmm0,0x60(%rsp)
+    334f:	0f 80 e5 05 00 00    	jo     393a <h1rattlevecchecked::main+0x92a>
+    3366:	0f 80 f7 05 00 00    	jo     3963 <h1rattlevecchecked::main+0x953>
+    33da:	0f 80 5a 05 00 00    	jo     393a <h1rattlevecchecked::main+0x92a>
+    33f3:	0f 80 6a 05 00 00    	jo     3963 <h1rattlevecchecked::main+0x953>
+    3497:	0f 80 d4 04 00 00    	jo     3971 <h1rattlevecchecked::main+0x961>
+    3584:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3588:	c4 c1 78 11 84 24 20 	vmovups %xmm0,0x420(%r12)
+    36ca:	c5 fb 10 51 10       	vmovsd 0x10(%rcx),%xmm2
+    36cf:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    36d3:	c5 fb 10 49 18       	vmovsd 0x18(%rcx),%xmm1
+    36eb:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    36f0:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    36f4:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    36f9:	c5 fc 11 04 8e       	vmovups %ymm0,(%rsi,%rcx,4)
+    370a:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    370f:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    3713:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3718:	c5 fc 11 04 8a       	vmovups %ymm0,(%rdx,%rcx,4)
+    3729:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    372e:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    3732:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3737:	c5 fc 11 44 8e 20    	vmovups %ymm0,0x20(%rsi,%rcx,4)
+    3749:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    374e:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    3752:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3757:	c5 fc 11 44 8a 20    	vmovups %ymm0,0x20(%rdx,%rcx,4)
+    3769:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    376e:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    3772:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3777:	c5 fc 11 44 8e 40    	vmovups %ymm0,0x40(%rsi,%rcx,4)
+    3789:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    378e:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    3792:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3797:	c5 fc 11 44 8a 40    	vmovups %ymm0,0x40(%rdx,%rcx,4)
+    37bb:	c4 c1 7b 10 50 10    	vmovsd 0x10(%r8),%xmm2
+    37c1:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    37c5:	c4 c1 7b 10 48 18    	vmovsd 0x18(%r8),%xmm1
+    37d3:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0

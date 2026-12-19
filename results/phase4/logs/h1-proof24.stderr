@@ -1,0 +1,44 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> phase4_h1/proofs/Lib.antt:113:31
+    |
+113 | main-loop-i-preserved known = grind_qf
+    |                               ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut-2.new (λ item. InRange (int_sort {𝓁} i32) item)`
+      `All known.borrow-deref_mut.new (λ item. InRange (int_sort {𝓁} i32) item)`
+      and more: 29. By the other facts alone, the goal fails, where it asks for `positive_part (pos 0) + negative_part item ≤ positive_part item + negative_part (pos 0)`, at `negative_part item` = `1`
+      `positive_part item` = `0`, `item` = `negsuc x3`, `known.loop-i.i` = `1`, `known.loop-i.i * 3 % 256` = `3`, `known.i.result` = `2`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `get_elem? known.deref_mut-2.result.old known.loop-i.i` = `some known.element-value-2.value`, `known.loop-i.i % 256` = `1`,
+        `length_in {𝓁} ℤ known.deref_mut-2.result.new` = `65536`, and 25 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `replicate`
+      (to paste this, add: from Prim.Native.Nat use ◌%◌, ◌^◌; from Rattle.alloc.specs.Vec use All; from RattleIntegers.Integer use negative_part, negsuc, positive_part; from RattleLanguage.Syntax use i32; from RattleLanguage.Target use Target, bits64, word_bytes; from RattleTyping.Ranges use length_in; from RattleTyping.Scalars use InRange, int_sort)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> phase4_h1/proofs/Lib.antt:116:30
+    |
+116 | main-kernel-requires known = grind_qf
+    |                              ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `RattleChecker.Goals.EachItem.EachItem {𝓁, 0} ℤ (λ item. InRange (int_sort {𝓁} i32) item) known.deref_mut-3.result.old`
+      `RattleChecker.Goals.EachItem.EachItem {𝓁, 0} ℤ (λ item. InRange (int_sort {𝓁} i32) item) known.deref.result.now`
+      and more: 26. By the other facts alone, the goal fails, where it asks for `positive_part (pos 0) + negative_part item ≤ positive_part item + negative_part (pos 0)`, at `negative_part item` = `1`
+      `positive_part item` = `0`, `item` = `negsuc x''`, `length_in {𝓁} ℤ known.deref_mut-3.result.new` = `65536`, `length_in {𝓁} ℤ known.deref_mut-3.result.old` = `65536`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `length_in {𝓁} ℤ known.deref.result.now` = `65536`,
+        `length_in {𝓁} ℤ known.deref-2.result.now` = `65536`, `known.loop-i.i` = `65536`, `length known.loop-i.a` = `65536`, and 12 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `replicate`
+      (to paste this, add: from Prim.Native.Nat use ◌^◌; from RattleIntegers.Integer use negative_part, negsuc, positive_part; from RattleLanguage.Syntax use i32; from RattleLanguage.Target use Target, bits64, word_bytes; from RattleTyping.Ranges use length_in; from RattleTyping.Scalars use InRange, int_sort)
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.423s, Critical Path: 2.27s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

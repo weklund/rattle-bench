@@ -1,0 +1,653 @@
+
+/tmp/phase4-bin/h1-rust-slice:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000010120 <_RNvCsbojeuN46V2A_13slice_checked4main>:
+   10120:	55                   	push   %rbp
+   10121:	41 57                	push   %r15
+   10123:	41 56                	push   %r14
+   10125:	41 55                	push   %r13
+   10127:	41 54                	push   %r12
+   10129:	53                   	push   %rbx
+   1012a:	48 81 ec 08 01 00 00 	sub    $0x108,%rsp
+   10131:	bf 00 00 04 00       	mov    $0x40000,%edi
+   10136:	be 01 00 00 00       	mov    $0x1,%esi
+   1013b:	ff 15 97 e6 03 00    	call   *0x3e697(%rip)        # 4e7d8 <calloc@GLIBC_2.2.5>
+   10141:	48 85 c0             	test   %rax,%rax
+   10144:	0f 84 a7 08 00 00    	je     109f1 <_RNvCsbojeuN46V2A_13slice_checked4main+0x8d1>
+   1014a:	48 89 c3             	mov    %rax,%rbx
+   1014d:	bf 00 00 04 00       	mov    $0x40000,%edi
+   10152:	be 01 00 00 00       	mov    $0x1,%esi
+   10157:	ff 15 7b e6 03 00    	call   *0x3e67b(%rip)        # 4e7d8 <calloc@GLIBC_2.2.5>
+   1015d:	48 85 c0             	test   %rax,%rax
+   10160:	0f 84 8b 08 00 00    	je     109f1 <_RNvCsbojeuN46V2A_13slice_checked4main+0x8d1>
+   10166:	49 89 c6             	mov    %rax,%r14
+   10169:	bf 00 00 04 00       	mov    $0x40000,%edi
+   1016e:	be 01 00 00 00       	mov    $0x1,%esi
+   10173:	ff 15 5f e6 03 00    	call   *0x3e65f(%rip)        # 4e7d8 <calloc@GLIBC_2.2.5>
+   10179:	48 85 c0             	test   %rax,%rax
+   1017c:	0f 84 6f 08 00 00    	je     109f1 <_RNvCsbojeuN46V2A_13slice_checked4main+0x8d1>
+   10182:	49 89 c7             	mov    %rax,%r15
+   10185:	c5 fd 6f 05 93 2e ff 	vmovdqa -0xd16d(%rip),%ymm0        # 3020 <__abi_tag+0x2d24>
+   1018c:	ff 
+   1018d:	b8 38 00 00 00       	mov    $0x38,%eax
+   10192:	c4 e2 7d 58 0d ad 2f 	vpbroadcastd -0xd053(%rip),%ymm1        # 3148 <__abi_tag+0x2e4c>
+   10199:	ff ff 
+   1019b:	c4 e2 7d 58 15 7c 2f 	vpbroadcastd -0xd084(%rip),%ymm2        # 3120 <__abi_tag+0x2e24>
+   101a2:	ff ff 
+   101a4:	c4 e2 7d 58 1d 97 2f 	vpbroadcastd -0xd069(%rip),%ymm3        # 3144 <__abi_tag+0x2e48>
+   101ab:	ff ff 
+   101ad:	c4 e2 7d 58 25 36 2f 	vpbroadcastd -0xd0ca(%rip),%ymm4        # 30ec <__abi_tag+0x2df0>
+   101b4:	ff ff 
+   101b6:	c4 e2 7d 58 2d 95 2f 	vpbroadcastd -0xd06b(%rip),%ymm5        # 3154 <__abi_tag+0x2e58>
+   101bd:	ff ff 
+   101bf:	c4 e2 7d 58 35 98 2f 	vpbroadcastd -0xd068(%rip),%ymm6        # 3160 <__abi_tag+0x2e64>
+   101c6:	ff ff 
+   101c8:	c4 e2 7d 58 3d 6b 2f 	vpbroadcastd -0xd095(%rip),%ymm7        # 313c <__abi_tag+0x2e40>
+   101cf:	ff ff 
+   101d1:	c4 62 7d 58 05 1a 2f 	vpbroadcastd -0xd0e6(%rip),%ymm8        # 30f4 <__abi_tag+0x2df8>
+   101d8:	ff ff 
+   101da:	c4 62 7d 58 0d 85 2f 	vpbroadcastd -0xd07b(%rip),%ymm9        # 3168 <__abi_tag+0x2e6c>
+   101e1:	ff ff 
+   101e3:	c4 62 7d 58 15 30 2f 	vpbroadcastd -0xd0d0(%rip),%ymm10        # 311c <__abi_tag+0x2e20>
+   101ea:	ff ff 
+   101ec:	c4 62 7d 58 1d 4b 2f 	vpbroadcastd -0xd0b5(%rip),%ymm11        # 3140 <__abi_tag+0x2e44>
+   101f3:	ff ff 
+   101f5:	c4 62 7d 58 25 e2 2e 	vpbroadcastd -0xd11e(%rip),%ymm12        # 30e0 <__abi_tag+0x2de4>
+   101fc:	ff ff 
+   101fe:	c4 62 7d 58 2d 1d 2f 	vpbroadcastd -0xd0e3(%rip),%ymm13        # 3124 <__abi_tag+0x2e28>
+   10205:	ff ff 
+   10207:	c4 62 7d 58 35 54 2f 	vpbroadcastd -0xd0ac(%rip),%ymm14        # 3164 <__abi_tag+0x2e68>
+   1020e:	ff ff 
+   10210:	c5 7d fe f9          	vpaddd %ymm1,%ymm0,%ymm15
+   10214:	62 e1 7d 28 fe c2    	vpaddd %ymm2,%ymm0,%ymm16
+   1021a:	62 e1 7d 28 fe cb    	vpaddd %ymm3,%ymm0,%ymm17
+   10220:	62 e1 fd 28 db d4    	vpandq %ymm4,%ymm0,%ymm18
+   10226:	c5 05 db fc          	vpand  %ymm4,%ymm15,%ymm15
+   1022a:	62 e1 fd 20 db c4    	vpandq %ymm4,%ymm16,%ymm16
+   10230:	62 e1 f5 20 db cc    	vpandq %ymm4,%ymm17,%ymm17
+   10236:	62 e1 fe 28 7f 54 83 	vmovdqu64 %ymm18,-0xe0(%rbx,%rax,4)
+   1023d:	f9 
+   1023e:	c5 7e 7f bc 83 40 ff 	vmovdqu %ymm15,-0xc0(%rbx,%rax,4)
+   10245:	ff ff 
+   10247:	62 e1 fe 28 7f 44 83 	vmovdqu64 %ymm16,-0xa0(%rbx,%rax,4)
+   1024e:	fb 
+   1024f:	62 e1 fe 28 7f 4c 83 	vmovdqu64 %ymm17,-0x80(%rbx,%rax,4)
+   10256:	fc 
+   10257:	c5 7d fe f8          	vpaddd %ymm0,%ymm0,%ymm15
+   1025b:	c5 05 fe f8          	vpaddd %ymm0,%ymm15,%ymm15
+   1025f:	62 e1 05 28 fe c3    	vpaddd %ymm3,%ymm15,%ymm16
+   10265:	62 e1 05 28 fe cd    	vpaddd %ymm5,%ymm15,%ymm17
+   1026b:	62 e1 05 28 fe d6    	vpaddd %ymm6,%ymm15,%ymm18
+   10271:	62 e1 85 28 db dc    	vpandq %ymm4,%ymm15,%ymm19
+   10277:	62 e1 fd 20 db c4    	vpandq %ymm4,%ymm16,%ymm16
+   1027d:	62 e1 f5 20 db cc    	vpandq %ymm4,%ymm17,%ymm17
+   10283:	62 e1 ed 20 db d4    	vpandq %ymm4,%ymm18,%ymm18
+   10289:	62 c1 fe 28 7f 5c 86 	vmovdqu64 %ymm19,-0xe0(%r14,%rax,4)
+   10290:	f9 
+   10291:	62 c1 fe 28 7f 44 86 	vmovdqu64 %ymm16,-0xc0(%r14,%rax,4)
+   10298:	fa 
+   10299:	62 c1 fe 28 7f 4c 86 	vmovdqu64 %ymm17,-0xa0(%r14,%rax,4)
+   102a0:	fb 
+   102a1:	62 c1 fe 28 7f 54 86 	vmovdqu64 %ymm18,-0x80(%r14,%rax,4)
+   102a8:	fc 
+   102a9:	62 e1 7d 28 fe c7    	vpaddd %ymm7,%ymm0,%ymm16
+   102af:	62 c1 7d 28 fe c8    	vpaddd %ymm8,%ymm0,%ymm17
+   102b5:	62 e1 7d 28 fe d5    	vpaddd %ymm5,%ymm0,%ymm18
+   102bb:	62 c1 7d 28 fe d9    	vpaddd %ymm9,%ymm0,%ymm19
+   102c1:	62 e1 fd 20 db c4    	vpandq %ymm4,%ymm16,%ymm16
+   102c7:	62 e1 f5 20 db cc    	vpandq %ymm4,%ymm17,%ymm17
+   102cd:	62 e1 ed 20 db d4    	vpandq %ymm4,%ymm18,%ymm18
+   102d3:	62 e1 fe 28 7f 44 83 	vmovdqu64 %ymm16,-0x60(%rbx,%rax,4)
+   102da:	fd 
+   102db:	62 e1 fe 28 7f 4c 83 	vmovdqu64 %ymm17,-0x40(%rbx,%rax,4)
+   102e2:	fe 
+   102e3:	62 e1 e5 20 db c4    	vpandq %ymm4,%ymm19,%ymm16
+   102e9:	62 e1 fe 28 7f 54 83 	vmovdqu64 %ymm18,-0x20(%rbx,%rax,4)
+   102f0:	ff 
+   102f1:	62 e1 fe 28 7f 04 83 	vmovdqu64 %ymm16,(%rbx,%rax,4)
+   102f8:	62 c1 05 28 fe c2    	vpaddd %ymm10,%ymm15,%ymm16
+   102fe:	62 c1 05 28 fe cb    	vpaddd %ymm11,%ymm15,%ymm17
+   10304:	62 c1 05 28 fe d4    	vpaddd %ymm12,%ymm15,%ymm18
+   1030a:	c4 41 05 fe fd       	vpaddd %ymm13,%ymm15,%ymm15
+   1030f:	62 e1 fd 20 db c4    	vpandq %ymm4,%ymm16,%ymm16
+   10315:	62 e1 f5 20 db cc    	vpandq %ymm4,%ymm17,%ymm17
+   1031b:	62 e1 ed 20 db d4    	vpandq %ymm4,%ymm18,%ymm18
+   10321:	62 c1 fe 28 7f 44 86 	vmovdqu64 %ymm16,-0x60(%r14,%rax,4)
+   10328:	fd 
+   10329:	62 c1 fe 28 7f 4c 86 	vmovdqu64 %ymm17,-0x40(%r14,%rax,4)
+   10330:	fe 
+   10331:	62 c1 fe 28 7f 54 86 	vmovdqu64 %ymm18,-0x20(%r14,%rax,4)
+   10338:	ff 
+   10339:	c5 05 db fc          	vpand  %ymm4,%ymm15,%ymm15
+   1033d:	c4 41 7e 7f 3c 86    	vmovdqu %ymm15,(%r14,%rax,4)
+   10343:	c5 8d fe c0          	vpaddd %ymm0,%ymm14,%ymm0
+   10347:	48 83 c0 40          	add    $0x40,%rax
+   1034b:	48 3d 38 00 01 00    	cmp    $0x10038,%rax
+   10351:	0f 85 b9 fe ff ff    	jne    10210 <_RNvCsbojeuN46V2A_13slice_checked4main+0xf0>
+   10357:	c5 f8 77             	vzeroupper
+   1035a:	e8 f1 7c 03 00       	call   48050 <_RNvMNtCs6ZjlLoI6YmX_3std4timeNtB2_7Instant3now>
+   1035f:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+   10364:	89 54 24 48          	mov    %edx,0x48(%rsp)
+   10368:	31 c0                	xor    %eax,%eax
+   1036a:	48 89 d9             	mov    %rbx,%rcx
+   1036d:	0f 1f 00             	nopl   (%rax)
+   10370:	48 89 c2             	mov    %rax,%rdx
+   10373:	48 c1 e2 08          	shl    $0x8,%rdx
+   10377:	48 89 c6             	mov    %rax,%rsi
+   1037a:	48 c1 e6 0a          	shl    $0xa,%rsi
+   1037e:	62 41 fe 28 6f 3c 37 	vmovdqu64 (%r15,%rsi,1),%ymm31
+   10385:	62 41 fe 28 6f 74 37 	vmovdqu64 0x20(%r15,%rsi,1),%ymm30
+   1038c:	01 
+   1038d:	62 41 fe 28 6f 6c 37 	vmovdqu64 0x40(%r15,%rsi,1),%ymm29
+   10394:	02 
+   10395:	62 41 fe 28 6f 64 37 	vmovdqu64 0x60(%r15,%rsi,1),%ymm28
+   1039c:	03 
+   1039d:	62 41 fe 28 6f 5c 37 	vmovdqu64 0x80(%r15,%rsi,1),%ymm27
+   103a4:	04 
+   103a5:	62 41 fe 28 6f 54 37 	vmovdqu64 0xa0(%r15,%rsi,1),%ymm26
+   103ac:	05 
+   103ad:	62 41 fe 28 6f 4c 37 	vmovdqu64 0xc0(%r15,%rsi,1),%ymm25
+   103b4:	06 
+   103b5:	62 41 fe 28 6f 44 37 	vmovdqu64 0xe0(%r15,%rsi,1),%ymm24
+   103bc:	07 
+   103bd:	62 c1 fe 28 6f 7c 37 	vmovdqu64 0x100(%r15,%rsi,1),%ymm23
+   103c4:	08 
+   103c5:	62 c1 fe 28 6f 74 37 	vmovdqu64 0x120(%r15,%rsi,1),%ymm22
+   103cc:	09 
+   103cd:	62 c1 fe 28 6f 6c 37 	vmovdqu64 0x140(%r15,%rsi,1),%ymm21
+   103d4:	0a 
+   103d5:	62 c1 fe 28 6f 64 37 	vmovdqu64 0x160(%r15,%rsi,1),%ymm20
+   103dc:	0b 
+   103dd:	62 c1 fe 28 6f 5c 37 	vmovdqu64 0x180(%r15,%rsi,1),%ymm19
+   103e4:	0c 
+   103e5:	62 c1 fe 28 6f 54 37 	vmovdqu64 0x1a0(%r15,%rsi,1),%ymm18
+   103ec:	0d 
+   103ed:	62 c1 fe 28 6f 4c 37 	vmovdqu64 0x1c0(%r15,%rsi,1),%ymm17
+   103f4:	0e 
+   103f5:	62 c1 fe 28 6f 44 37 	vmovdqu64 0x1e0(%r15,%rsi,1),%ymm16
+   103fc:	0f 
+   103fd:	c4 41 7e 6f bc 37 00 	vmovdqu 0x200(%r15,%rsi,1),%ymm15
+   10404:	02 00 00 
+   10407:	c4 41 7e 6f b4 37 20 	vmovdqu 0x220(%r15,%rsi,1),%ymm14
+   1040e:	02 00 00 
+   10411:	c4 41 7e 6f ac 37 40 	vmovdqu 0x240(%r15,%rsi,1),%ymm13
+   10418:	02 00 00 
+   1041b:	c4 41 7e 6f a4 37 60 	vmovdqu 0x260(%r15,%rsi,1),%ymm12
+   10422:	02 00 00 
+   10425:	c4 41 7e 6f 9c 37 80 	vmovdqu 0x280(%r15,%rsi,1),%ymm11
+   1042c:	02 00 00 
+   1042f:	c4 41 7e 6f 94 37 a0 	vmovdqu 0x2a0(%r15,%rsi,1),%ymm10
+   10436:	02 00 00 
+   10439:	c4 41 7e 6f 8c 37 c0 	vmovdqu 0x2c0(%r15,%rsi,1),%ymm9
+   10440:	02 00 00 
+   10443:	c4 41 7e 6f 84 37 e0 	vmovdqu 0x2e0(%r15,%rsi,1),%ymm8
+   1044a:	02 00 00 
+   1044d:	c4 c1 7e 6f bc 37 00 	vmovdqu 0x300(%r15,%rsi,1),%ymm7
+   10454:	03 00 00 
+   10457:	c4 c1 7e 6f b4 37 20 	vmovdqu 0x320(%r15,%rsi,1),%ymm6
+   1045e:	03 00 00 
+   10461:	c4 c1 7e 6f ac 37 40 	vmovdqu 0x340(%r15,%rsi,1),%ymm5
+   10468:	03 00 00 
+   1046b:	c4 c1 7c 10 84 37 60 	vmovups 0x360(%r15,%rsi,1),%ymm0
+   10472:	03 00 00 
+   10475:	c5 fc 11 84 24 80 00 	vmovups %ymm0,0x80(%rsp)
+   1047c:	00 00 
+   1047e:	c4 c1 7c 10 84 37 80 	vmovups 0x380(%r15,%rsi,1),%ymm0
+   10485:	03 00 00 
+   10488:	c5 fc 11 84 24 a0 00 	vmovups %ymm0,0xa0(%rsp)
+   1048f:	00 00 
+   10491:	c4 c1 7c 10 9c 37 a0 	vmovups 0x3a0(%r15,%rsi,1),%ymm3
+   10498:	03 00 00 
+   1049b:	c4 c1 7c 10 8c 37 c0 	vmovups 0x3c0(%r15,%rsi,1),%ymm1
+   104a2:	03 00 00 
+   104a5:	c4 c1 7e 6f a4 37 e0 	vmovdqu 0x3e0(%r15,%rsi,1),%ymm4
+   104ac:	03 00 00 
+   104af:	be f8 00 00 00       	mov    $0xf8,%esi
+   104b4:	48 89 cf             	mov    %rcx,%rdi
+   104b7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   104be:	00 00 
+   104c0:	c5 fc 11 9c 24 c0 00 	vmovups %ymm3,0xc0(%rsp)
+   104c7:	00 00 
+   104c9:	c5 fc 11 8c 24 e0 00 	vmovups %ymm1,0xe0(%rsp)
+   104d0:	00 00 
+   104d2:	c4 e2 7d 58 07       	vpbroadcastd (%rdi),%ymm0
+   104d7:	c4 c2 7d 40 8c b6 20 	vpmulld -0x3e0(%r14,%rsi,4),%ymm0,%ymm1
+   104de:	fc ff ff 
+   104e1:	c4 c2 7d 40 94 b6 40 	vpmulld -0x3c0(%r14,%rsi,4),%ymm0,%ymm2
+   104e8:	fc ff ff 
+   104eb:	62 61 05 20 fe f9    	vpaddd %ymm1,%ymm31,%ymm31
+   104f1:	62 61 0d 20 fe f2    	vpaddd %ymm2,%ymm30,%ymm30
+   104f7:	c4 c2 7d 40 8c b6 60 	vpmulld -0x3a0(%r14,%rsi,4),%ymm0,%ymm1
+   104fe:	fc ff ff 
+   10501:	c4 c2 7d 40 94 b6 80 	vpmulld -0x380(%r14,%rsi,4),%ymm0,%ymm2
+   10508:	fc ff ff 
+   1050b:	c4 c2 7d 40 9c b6 a0 	vpmulld -0x360(%r14,%rsi,4),%ymm0,%ymm3
+   10512:	fc ff ff 
+   10515:	62 61 15 20 fe e9    	vpaddd %ymm1,%ymm29,%ymm29
+   1051b:	62 61 1d 20 fe e2    	vpaddd %ymm2,%ymm28,%ymm28
+   10521:	62 61 25 20 fe db    	vpaddd %ymm3,%ymm27,%ymm27
+   10527:	c4 c2 7d 40 8c b6 c0 	vpmulld -0x340(%r14,%rsi,4),%ymm0,%ymm1
+   1052e:	fc ff ff 
+   10531:	c4 c2 7d 40 94 b6 e0 	vpmulld -0x320(%r14,%rsi,4),%ymm0,%ymm2
+   10538:	fc ff ff 
+   1053b:	c4 c2 7d 40 9c b6 00 	vpmulld -0x300(%r14,%rsi,4),%ymm0,%ymm3
+   10542:	fd ff ff 
+   10545:	62 61 2d 20 fe d1    	vpaddd %ymm1,%ymm26,%ymm26
+   1054b:	62 61 35 20 fe ca    	vpaddd %ymm2,%ymm25,%ymm25
+   10551:	62 61 3d 20 fe c3    	vpaddd %ymm3,%ymm24,%ymm24
+   10557:	c4 c2 7d 40 8c b6 20 	vpmulld -0x2e0(%r14,%rsi,4),%ymm0,%ymm1
+   1055e:	fd ff ff 
+   10561:	c4 c2 7d 40 94 b6 40 	vpmulld -0x2c0(%r14,%rsi,4),%ymm0,%ymm2
+   10568:	fd ff ff 
+   1056b:	c4 c2 7d 40 9c b6 60 	vpmulld -0x2a0(%r14,%rsi,4),%ymm0,%ymm3
+   10572:	fd ff ff 
+   10575:	62 e1 45 20 fe f9    	vpaddd %ymm1,%ymm23,%ymm23
+   1057b:	62 e1 4d 20 fe f2    	vpaddd %ymm2,%ymm22,%ymm22
+   10581:	62 e1 55 20 fe eb    	vpaddd %ymm3,%ymm21,%ymm21
+   10587:	c4 c2 7d 40 8c b6 80 	vpmulld -0x280(%r14,%rsi,4),%ymm0,%ymm1
+   1058e:	fd ff ff 
+   10591:	c4 c2 7d 40 94 b6 a0 	vpmulld -0x260(%r14,%rsi,4),%ymm0,%ymm2
+   10598:	fd ff ff 
+   1059b:	c4 c2 7d 40 9c b6 c0 	vpmulld -0x240(%r14,%rsi,4),%ymm0,%ymm3
+   105a2:	fd ff ff 
+   105a5:	62 e1 5d 20 fe e1    	vpaddd %ymm1,%ymm20,%ymm20
+   105ab:	62 e1 65 20 fe da    	vpaddd %ymm2,%ymm19,%ymm19
+   105b1:	62 e1 6d 20 fe d3    	vpaddd %ymm3,%ymm18,%ymm18
+   105b7:	c4 c2 7d 40 8c b6 e0 	vpmulld -0x220(%r14,%rsi,4),%ymm0,%ymm1
+   105be:	fd ff ff 
+   105c1:	c4 c2 7d 40 94 b6 00 	vpmulld -0x200(%r14,%rsi,4),%ymm0,%ymm2
+   105c8:	fe ff ff 
+   105cb:	c4 c2 7d 40 9c b6 20 	vpmulld -0x1e0(%r14,%rsi,4),%ymm0,%ymm3
+   105d2:	fe ff ff 
+   105d5:	62 e1 75 20 fe c9    	vpaddd %ymm1,%ymm17,%ymm17
+   105db:	62 e1 7d 20 fe c2    	vpaddd %ymm2,%ymm16,%ymm16
+   105e1:	c5 05 fe fb          	vpaddd %ymm3,%ymm15,%ymm15
+   105e5:	c4 c2 7d 40 8c b6 40 	vpmulld -0x1c0(%r14,%rsi,4),%ymm0,%ymm1
+   105ec:	fe ff ff 
+   105ef:	c4 c2 7d 40 94 b6 60 	vpmulld -0x1a0(%r14,%rsi,4),%ymm0,%ymm2
+   105f6:	fe ff ff 
+   105f9:	c4 c2 7d 40 9c b6 80 	vpmulld -0x180(%r14,%rsi,4),%ymm0,%ymm3
+   10600:	fe ff ff 
+   10603:	c5 0d fe f1          	vpaddd %ymm1,%ymm14,%ymm14
+   10607:	c5 15 fe ea          	vpaddd %ymm2,%ymm13,%ymm13
+   1060b:	c5 1d fe e3          	vpaddd %ymm3,%ymm12,%ymm12
+   1060f:	c4 c2 7d 40 8c b6 a0 	vpmulld -0x160(%r14,%rsi,4),%ymm0,%ymm1
+   10616:	fe ff ff 
+   10619:	c4 c2 7d 40 94 b6 c0 	vpmulld -0x140(%r14,%rsi,4),%ymm0,%ymm2
+   10620:	fe ff ff 
+   10623:	c4 c2 7d 40 9c b6 e0 	vpmulld -0x120(%r14,%rsi,4),%ymm0,%ymm3
+   1062a:	fe ff ff 
+   1062d:	c5 25 fe d9          	vpaddd %ymm1,%ymm11,%ymm11
+   10631:	c5 2d fe d2          	vpaddd %ymm2,%ymm10,%ymm10
+   10635:	c5 35 fe cb          	vpaddd %ymm3,%ymm9,%ymm9
+   10639:	c4 c2 7d 40 8c b6 00 	vpmulld -0x100(%r14,%rsi,4),%ymm0,%ymm1
+   10640:	ff ff ff 
+   10643:	c4 c2 7d 40 94 b6 20 	vpmulld -0xe0(%r14,%rsi,4),%ymm0,%ymm2
+   1064a:	ff ff ff 
+   1064d:	c4 c2 7d 40 9c b6 40 	vpmulld -0xc0(%r14,%rsi,4),%ymm0,%ymm3
+   10654:	ff ff ff 
+   10657:	c5 3d fe c1          	vpaddd %ymm1,%ymm8,%ymm8
+   1065b:	c5 c5 fe fa          	vpaddd %ymm2,%ymm7,%ymm7
+   1065f:	c5 cd fe f3          	vpaddd %ymm3,%ymm6,%ymm6
+   10663:	c4 c2 7d 40 8c b6 60 	vpmulld -0xa0(%r14,%rsi,4),%ymm0,%ymm1
+   1066a:	ff ff ff 
+   1066d:	c4 c2 7d 40 54 b6 80 	vpmulld -0x80(%r14,%rsi,4),%ymm0,%ymm2
+   10674:	c4 c2 7d 40 5c b6 a0 	vpmulld -0x60(%r14,%rsi,4),%ymm0,%ymm3
+   1067b:	c5 d5 fe e9          	vpaddd %ymm1,%ymm5,%ymm5
+   1067f:	c5 fe 6f 8c 24 80 00 	vmovdqu 0x80(%rsp),%ymm1
+   10686:	00 00 
+   10688:	c5 f5 fe ca          	vpaddd %ymm2,%ymm1,%ymm1
+   1068c:	c5 fe 7f 8c 24 80 00 	vmovdqu %ymm1,0x80(%rsp)
+   10693:	00 00 
+   10695:	c5 fe 6f 8c 24 a0 00 	vmovdqu 0xa0(%rsp),%ymm1
+   1069c:	00 00 
+   1069e:	c5 f5 fe cb          	vpaddd %ymm3,%ymm1,%ymm1
+   106a2:	c5 fe 7f 8c 24 a0 00 	vmovdqu %ymm1,0xa0(%rsp)
+   106a9:	00 00 
+   106ab:	c5 fe 6f 9c 24 c0 00 	vmovdqu 0xc0(%rsp),%ymm3
+   106b2:	00 00 
+   106b4:	c4 c2 7d 40 4c b6 c0 	vpmulld -0x40(%r14,%rsi,4),%ymm0,%ymm1
+   106bb:	c4 c2 7d 40 54 b6 e0 	vpmulld -0x20(%r14,%rsi,4),%ymm0,%ymm2
+   106c2:	c4 c2 7d 40 04 b6    	vpmulld (%r14,%rsi,4),%ymm0,%ymm0
+   106c8:	c5 e5 fe d9          	vpaddd %ymm1,%ymm3,%ymm3
+   106cc:	c5 fe 6f 8c 24 e0 00 	vmovdqu 0xe0(%rsp),%ymm1
+   106d3:	00 00 
+   106d5:	c5 f5 fe ca          	vpaddd %ymm2,%ymm1,%ymm1
+   106d9:	c5 dd fe e0          	vpaddd %ymm0,%ymm4,%ymm4
+   106dd:	48 83 c7 04          	add    $0x4,%rdi
+   106e1:	48 81 c6 00 01 00 00 	add    $0x100,%rsi
+   106e8:	48 81 fe f8 00 01 00 	cmp    $0x100f8,%rsi
+   106ef:	0f 85 cb fd ff ff    	jne    104c0 <_RNvCsbojeuN46V2A_13slice_checked4main+0x3a0>
+   106f5:	62 41 fe 28 7f 3c 97 	vmovdqu64 %ymm31,(%r15,%rdx,4)
+   106fc:	62 41 fe 28 7f 74 97 	vmovdqu64 %ymm30,0x20(%r15,%rdx,4)
+   10703:	01 
+   10704:	62 41 fe 28 7f 6c 97 	vmovdqu64 %ymm29,0x40(%r15,%rdx,4)
+   1070b:	02 
+   1070c:	62 41 fe 28 7f 64 97 	vmovdqu64 %ymm28,0x60(%r15,%rdx,4)
+   10713:	03 
+   10714:	62 41 fe 28 7f 5c 97 	vmovdqu64 %ymm27,0x80(%r15,%rdx,4)
+   1071b:	04 
+   1071c:	62 41 fe 28 7f 54 97 	vmovdqu64 %ymm26,0xa0(%r15,%rdx,4)
+   10723:	05 
+   10724:	62 41 fe 28 7f 4c 97 	vmovdqu64 %ymm25,0xc0(%r15,%rdx,4)
+   1072b:	06 
+   1072c:	62 41 fe 28 7f 44 97 	vmovdqu64 %ymm24,0xe0(%r15,%rdx,4)
+   10733:	07 
+   10734:	62 c1 fe 28 7f 7c 97 	vmovdqu64 %ymm23,0x100(%r15,%rdx,4)
+   1073b:	08 
+   1073c:	62 c1 fe 28 7f 74 97 	vmovdqu64 %ymm22,0x120(%r15,%rdx,4)
+   10743:	09 
+   10744:	62 c1 fe 28 7f 6c 97 	vmovdqu64 %ymm21,0x140(%r15,%rdx,4)
+   1074b:	0a 
+   1074c:	62 c1 fe 28 7f 64 97 	vmovdqu64 %ymm20,0x160(%r15,%rdx,4)
+   10753:	0b 
+   10754:	62 c1 fe 28 7f 5c 97 	vmovdqu64 %ymm19,0x180(%r15,%rdx,4)
+   1075b:	0c 
+   1075c:	62 c1 fe 28 7f 54 97 	vmovdqu64 %ymm18,0x1a0(%r15,%rdx,4)
+   10763:	0d 
+   10764:	62 c1 fe 28 7f 4c 97 	vmovdqu64 %ymm17,0x1c0(%r15,%rdx,4)
+   1076b:	0e 
+   1076c:	62 c1 fe 28 7f 44 97 	vmovdqu64 %ymm16,0x1e0(%r15,%rdx,4)
+   10773:	0f 
+   10774:	c4 41 7e 7f bc 97 00 	vmovdqu %ymm15,0x200(%r15,%rdx,4)
+   1077b:	02 00 00 
+   1077e:	c4 41 7e 7f b4 97 20 	vmovdqu %ymm14,0x220(%r15,%rdx,4)
+   10785:	02 00 00 
+   10788:	c4 41 7e 7f ac 97 40 	vmovdqu %ymm13,0x240(%r15,%rdx,4)
+   1078f:	02 00 00 
+   10792:	c4 41 7e 7f a4 97 60 	vmovdqu %ymm12,0x260(%r15,%rdx,4)
+   10799:	02 00 00 
+   1079c:	c4 41 7e 7f 9c 97 80 	vmovdqu %ymm11,0x280(%r15,%rdx,4)
+   107a3:	02 00 00 
+   107a6:	c4 41 7e 7f 94 97 a0 	vmovdqu %ymm10,0x2a0(%r15,%rdx,4)
+   107ad:	02 00 00 
+   107b0:	c4 41 7e 7f 8c 97 c0 	vmovdqu %ymm9,0x2c0(%r15,%rdx,4)
+   107b7:	02 00 00 
+   107ba:	c4 41 7e 7f 84 97 e0 	vmovdqu %ymm8,0x2e0(%r15,%rdx,4)
+   107c1:	02 00 00 
+   107c4:	c4 c1 7e 7f bc 97 00 	vmovdqu %ymm7,0x300(%r15,%rdx,4)
+   107cb:	03 00 00 
+   107ce:	c4 c1 7e 7f b4 97 20 	vmovdqu %ymm6,0x320(%r15,%rdx,4)
+   107d5:	03 00 00 
+   107d8:	c4 c1 7e 7f ac 97 40 	vmovdqu %ymm5,0x340(%r15,%rdx,4)
+   107df:	03 00 00 
+   107e2:	c5 fc 10 84 24 80 00 	vmovups 0x80(%rsp),%ymm0
+   107e9:	00 00 
+   107eb:	c4 c1 7c 11 84 97 60 	vmovups %ymm0,0x360(%r15,%rdx,4)
+   107f2:	03 00 00 
+   107f5:	c5 fe 6f 84 24 a0 00 	vmovdqu 0xa0(%rsp),%ymm0
+   107fc:	00 00 
+   107fe:	c4 c1 7e 7f 84 97 80 	vmovdqu %ymm0,0x380(%r15,%rdx,4)
+   10805:	03 00 00 
+   10808:	c4 c1 7e 7f 9c 97 a0 	vmovdqu %ymm3,0x3a0(%r15,%rdx,4)
+   1080f:	03 00 00 
+   10812:	c4 c1 7e 7f 8c 97 c0 	vmovdqu %ymm1,0x3c0(%r15,%rdx,4)
+   10819:	03 00 00 
+   1081c:	c4 c1 7e 7f a4 97 e0 	vmovdqu %ymm4,0x3e0(%r15,%rdx,4)
+   10823:	03 00 00 
+   10826:	48 ff c0             	inc    %rax
+   10829:	48 81 c1 00 04 00 00 	add    $0x400,%rcx
+   10830:	48 3d 00 01 00 00    	cmp    $0x100,%rax
+   10836:	0f 85 34 fb ff ff    	jne    10370 <_RNvCsbojeuN46V2A_13slice_checked4main+0x250>
+   1083c:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+   10841:	c5 f8 77             	vzeroupper
+   10844:	e8 37 79 03 00       	call   48180 <_RNvMNtCs6ZjlLoI6YmX_3std4timeNtB2_7Instant7elapsed>
+   10849:	89 d1                	mov    %edx,%ecx
+   1084b:	be 00 ca 9a 3b       	mov    $0x3b9aca00,%esi
+   10850:	48 89 c2             	mov    %rax,%rdx
+   10853:	c4 e2 fb f6 d6       	mulx   %rsi,%rax,%rdx
+   10858:	89 c9                	mov    %ecx,%ecx
+   1085a:	48 01 c1             	add    %rax,%rcx
+   1085d:	48 83 d2 00          	adc    $0x0,%rdx
+   10861:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+   10866:	48 89 54 24 38       	mov    %rdx,0x38(%rsp)
+   1086b:	c5 f9 ef c0          	vpxor  %xmm0,%xmm0,%xmm0
+   1086f:	b8 3c 00 00 00       	mov    $0x3c,%eax
+   10874:	c5 f1 ef c9          	vpxor  %xmm1,%xmm1,%xmm1
+   10878:	c5 e9 ef d2          	vpxor  %xmm2,%xmm2,%xmm2
+   1087c:	c5 e1 ef db          	vpxor  %xmm3,%xmm3,%xmm3
+   10880:	c4 c2 7d 25 a4 87 10 	vpmovsxdq -0xf0(%r15,%rax,4),%ymm4
+   10887:	ff ff ff 
+   1088a:	c5 fd d4 c4          	vpaddq %ymm4,%ymm0,%ymm0
+   1088e:	c4 c2 7d 25 a4 87 20 	vpmovsxdq -0xe0(%r15,%rax,4),%ymm4
+   10895:	ff ff ff 
+   10898:	c5 f5 d4 cc          	vpaddq %ymm4,%ymm1,%ymm1
+   1089c:	c4 c2 7d 25 a4 87 30 	vpmovsxdq -0xd0(%r15,%rax,4),%ymm4
+   108a3:	ff ff ff 
+   108a6:	c5 ed d4 d4          	vpaddq %ymm4,%ymm2,%ymm2
+   108aa:	c4 c2 7d 25 a4 87 40 	vpmovsxdq -0xc0(%r15,%rax,4),%ymm4
+   108b1:	ff ff ff 
+   108b4:	c5 e5 d4 dc          	vpaddq %ymm4,%ymm3,%ymm3
+   108b8:	c4 c2 7d 25 a4 87 50 	vpmovsxdq -0xb0(%r15,%rax,4),%ymm4
+   108bf:	ff ff ff 
+   108c2:	c4 c2 7d 25 ac 87 60 	vpmovsxdq -0xa0(%r15,%rax,4),%ymm5
+   108c9:	ff ff ff 
+   108cc:	c4 c2 7d 25 b4 87 70 	vpmovsxdq -0x90(%r15,%rax,4),%ymm6
+   108d3:	ff ff ff 
+   108d6:	c4 c2 7d 25 7c 87 80 	vpmovsxdq -0x80(%r15,%rax,4),%ymm7
+   108dd:	c4 42 7d 25 44 87 90 	vpmovsxdq -0x70(%r15,%rax,4),%ymm8
+   108e4:	c5 bd d4 e4          	vpaddq %ymm4,%ymm8,%ymm4
+   108e8:	c5 fd d4 c4          	vpaddq %ymm4,%ymm0,%ymm0
+   108ec:	c4 c2 7d 25 64 87 a0 	vpmovsxdq -0x60(%r15,%rax,4),%ymm4
+   108f3:	c5 d5 d4 e4          	vpaddq %ymm4,%ymm5,%ymm4
+   108f7:	c5 f5 d4 cc          	vpaddq %ymm4,%ymm1,%ymm1
+   108fb:	c4 c2 7d 25 64 87 b0 	vpmovsxdq -0x50(%r15,%rax,4),%ymm4
+   10902:	c5 cd d4 e4          	vpaddq %ymm4,%ymm6,%ymm4
+   10906:	c5 ed d4 d4          	vpaddq %ymm4,%ymm2,%ymm2
+   1090a:	c4 c2 7d 25 64 87 c0 	vpmovsxdq -0x40(%r15,%rax,4),%ymm4
+   10911:	c5 c5 d4 e4          	vpaddq %ymm4,%ymm7,%ymm4
+   10915:	c5 e5 d4 dc          	vpaddq %ymm4,%ymm3,%ymm3
+   10919:	c4 c2 7d 25 64 87 d0 	vpmovsxdq -0x30(%r15,%rax,4),%ymm4
+   10920:	c5 fd d4 c4          	vpaddq %ymm4,%ymm0,%ymm0
+   10924:	c4 c2 7d 25 64 87 e0 	vpmovsxdq -0x20(%r15,%rax,4),%ymm4
+   1092b:	c5 f5 d4 cc          	vpaddq %ymm4,%ymm1,%ymm1
+   1092f:	c4 c2 7d 25 64 87 f0 	vpmovsxdq -0x10(%r15,%rax,4),%ymm4
+   10936:	c5 ed d4 d4          	vpaddq %ymm4,%ymm2,%ymm2
+   1093a:	c4 c2 7d 25 24 87    	vpmovsxdq (%r15,%rax,4),%ymm4
+   10940:	c5 e5 d4 dc          	vpaddq %ymm4,%ymm3,%ymm3
+   10944:	48 83 c0 40          	add    $0x40,%rax
+   10948:	48 3d 3c 00 01 00    	cmp    $0x1003c,%rax
+   1094e:	0f 85 2c ff ff ff    	jne    10880 <_RNvCsbojeuN46V2A_13slice_checked4main+0x760>
+   10954:	c5 f5 d4 c0          	vpaddq %ymm0,%ymm1,%ymm0
+   10958:	c5 ed d4 c0          	vpaddq %ymm0,%ymm2,%ymm0
+   1095c:	c5 e5 d4 c0          	vpaddq %ymm0,%ymm3,%ymm0
+   10960:	c4 e3 7d 39 c1 01    	vextracti128 $0x1,%ymm0,%xmm1
+   10966:	c5 f9 d4 c1          	vpaddq %xmm1,%xmm0,%xmm0
+   1096a:	c5 f9 70 c8 ee       	vpshufd $0xee,%xmm0,%xmm1
+   1096f:	c5 f9 d4 c1          	vpaddq %xmm1,%xmm0,%xmm0
+   10973:	c5 f9 d6 44 24 28    	vmovq  %xmm0,0x28(%rsp)
+   10979:	48 8d 44 24 28       	lea    0x28(%rsp),%rax
+   1097e:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+   10983:	48 8d 05 06 5c 00 00 	lea    0x5c06(%rip),%rax        # 16590 <_RNvXse_NtNtNtCsc36rpYXAlPq_4core3fmt3num3impxNtB9_7Display3fmt>
+   1098a:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+   1098f:	48 8d 44 24 30       	lea    0x30(%rsp),%rax
+   10994:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+   10999:	48 8d 05 90 53 00 00 	lea    0x5390(%rip),%rax        # 15d30 <_RNvXNtNtCsc36rpYXAlPq_4core3fmt3numoNtB4_7Display3fmt>
+   109a0:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+   109a5:	48 8d 05 c2 79 ff ff 	lea    -0x863e(%rip),%rax        # 836e <_RNvNtNtNtCsc36rpYXAlPq_4core7unicode12unicode_data2cf17SHORT_OFFSET_RUNS+0xdee>
+   109ac:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+   109b1:	48 c7 44 24 58 06 00 	movq   $0x6,0x58(%rsp)
+   109b8:	00 00 
+   109ba:	8b 05 48 f0 03 00    	mov    0x3f048(%rip),%eax        # 4fa08 <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT+0x38>
+   109c0:	85 c0                	test   %eax,%eax
+   109c2:	75 3c                	jne    10a00 <_RNvCsbojeuN46V2A_13slice_checked4main+0x8e0>
+   109c4:	64 4c 8b 24 25 f8 ff 	mov    %fs:0xfffffffffffffff8,%r12
+   109cb:	ff ff 
+   109cd:	4d 85 e4             	test   %r12,%r12
+   109d0:	74 44                	je     10a16 <_RNvCsbojeuN46V2A_13slice_checked4main+0x8f6>
+   109d2:	48 8b 05 f7 ef 03 00 	mov    0x3eff7(%rip),%rax        # 4f9d0 <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT>
+   109d9:	49 39 c4             	cmp    %rax,%r12
+   109dc:	75 70                	jne    10a4e <_RNvCsbojeuN46V2A_13slice_checked4main+0x92e>
+   109de:	8b 2d f8 ef 03 00    	mov    0x3eff8(%rip),%ebp        # 4f9dc <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT+0xc>
+   109e4:	83 fd ff             	cmp    $0xffffffff,%ebp
+   109e7:	0f 84 67 01 00 00    	je     10b54 <_RNvCsbojeuN46V2A_13slice_checked4main+0xa34>
+   109ed:	ff c5                	inc    %ebp
+   109ef:	eb 79                	jmp    10a6a <_RNvCsbojeuN46V2A_13slice_checked4main+0x94a>
+   109f1:	bf 04 00 00 00       	mov    $0x4,%edi
+   109f6:	be 00 00 04 00       	mov    $0x40000,%esi
+   109fb:	e8 c0 0a 00 00       	call   114c0 <_RNvNtCscHgRw1M2fX5_5alloc7raw_vec12handle_error>
+   10a00:	c5 f8 77             	vzeroupper
+   10a03:	e8 c5 ad 03 00       	call   4b7cd <_RINvMNtNtCs6ZjlLoI6YmX_3std4sync9once_lockINtB3_8OnceLockINtNtB5_14reentrant_lock13ReentrantLockINtNtCsc36rpYXAlPq_4core4cell7RefCellINtNtNtNtB7_2io8buffered10linewriter10LineWriterNtNtB2e_5stdio9StdoutRawEEEE10initializeNCINvB2_11get_or_initNCNvB2V_6stdout0E0zEB7_>
+   10a08:	64 4c 8b 24 25 f8 ff 	mov    %fs:0xfffffffffffffff8,%r12
+   10a0f:	ff ff 
+   10a11:	4d 85 e4             	test   %r12,%r12
+   10a14:	75 bc                	jne    109d2 <_RNvCsbojeuN46V2A_13slice_checked4main+0x8b2>
+   10a16:	48 8b 05 cb f9 03 00 	mov    0x3f9cb(%rip),%rax        # 503e8 <_RNvNvMNtNtCs6ZjlLoI6YmX_3std6thread2idNtB4_8ThreadId3new7COUNTER>
+   10a1d:	0f 1f 00             	nopl   (%rax)
+   10a20:	48 83 f8 ff          	cmp    $0xffffffffffffffff,%rax
+   10a24:	0f 84 22 01 00 00    	je     10b4c <_RNvCsbojeuN46V2A_13slice_checked4main+0xa2c>
+   10a2a:	4c 8d 60 01          	lea    0x1(%rax),%r12
+   10a2e:	f0 4c 0f b1 25 b1 f9 	lock cmpxchg %r12,0x3f9b1(%rip)        # 503e8 <_RNvNvMNtNtCs6ZjlLoI6YmX_3std6thread2idNtB4_8ThreadId3new7COUNTER>
+   10a35:	03 00 
+   10a37:	75 e7                	jne    10a20 <_RNvCsbojeuN46V2A_13slice_checked4main+0x900>
+   10a39:	64 4c 89 24 25 f8 ff 	mov    %r12,%fs:0xfffffffffffffff8
+   10a40:	ff ff 
+   10a42:	48 8b 05 87 ef 03 00 	mov    0x3ef87(%rip),%rax        # 4f9d0 <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT>
+   10a49:	49 39 c4             	cmp    %rax,%r12
+   10a4c:	74 90                	je     109de <_RNvCsbojeuN46V2A_13slice_checked4main+0x8be>
+   10a4e:	bd 01 00 00 00       	mov    $0x1,%ebp
+   10a53:	31 c0                	xor    %eax,%eax
+   10a55:	f0 0f b1 2d 7b ef 03 	lock cmpxchg %ebp,0x3ef7b(%rip)        # 4f9d8 <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT+0x8>
+   10a5c:	00 
+   10a5d:	0f 85 0c 01 00 00    	jne    10b6f <_RNvCsbojeuN46V2A_13slice_checked4main+0xa4f>
+   10a63:	4c 89 25 66 ef 03 00 	mov    %r12,0x3ef66(%rip)        # 4f9d0 <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT>
+   10a6a:	89 2d 6c ef 03 00    	mov    %ebp,0x3ef6c(%rip)        # 4f9dc <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT+0xc>
+   10a70:	48 8d 05 59 ef 03 00 	lea    0x3ef59(%rip),%rax        # 4f9d0 <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT>
+   10a77:	48 89 04 24          	mov    %rax,(%rsp)
+   10a7b:	49 89 e4             	mov    %rsp,%r12
+   10a7e:	4c 89 64 24 08       	mov    %r12,0x8(%rsp)
+   10a83:	48 c7 44 24 10 00 00 	movq   $0x0,0x10(%rsp)
+   10a8a:	00 00 
+   10a8c:	48 8d 35 15 d0 03 00 	lea    0x3d015(%rip),%rsi        # 4daa8 <__frame_dummy_init_array_entry+0xc88>
+   10a93:	48 8d 15 c2 45 ff ff 	lea    -0xba3e(%rip),%rdx        # 505c <__abi_tag+0x4d60>
+   10a9a:	48 8d 7c 24 08       	lea    0x8(%rsp),%rdi
+   10a9f:	48 8d 4c 24 60       	lea    0x60(%rsp),%rcx
+   10aa4:	c5 f8 77             	vzeroupper
+   10aa7:	e8 b4 10 00 00       	call   11b60 <_RNvNtCsc36rpYXAlPq_4core3fmt5write>
+   10aac:	48 8b 4c 24 10       	mov    0x10(%rsp),%rcx
+   10ab1:	84 c0                	test   %al,%al
+   10ab3:	74 25                	je     10ada <_RNvCsbojeuN46V2A_13slice_checked4main+0x9ba>
+   10ab5:	49 89 cd             	mov    %rcx,%r13
+   10ab8:	48 85 c9             	test   %rcx,%rcx
+   10abb:	75 41                	jne    10afe <_RNvCsbojeuN46V2A_13slice_checked4main+0x9de>
+   10abd:	48 8d 3d fb 71 ff ff 	lea    -0x8e05(%rip),%rdi        # 7cbf <_RNvNtNtNtCsc36rpYXAlPq_4core7unicode12unicode_data2cf17SHORT_OFFSET_RUNS+0x73f>
+   10ac4:	48 8d 15 95 cf 03 00 	lea    0x3cf95(%rip),%rdx        # 4da60 <__frame_dummy_init_array_entry+0xc40>
+   10acb:	be ad 00 00 00       	mov    $0xad,%esi
+   10ad0:	e8 5b 10 00 00       	call   11b30 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>
+   10ad5:	e9 10 01 00 00       	jmp    10bea <_RNvCsbojeuN46V2A_13slice_checked4main+0xaca>
+   10ada:	48 85 c9             	test   %rcx,%rcx
+   10add:	74 1c                	je     10afb <_RNvCsbojeuN46V2A_13slice_checked4main+0x9db>
+   10adf:	89 c8                	mov    %ecx,%eax
+   10ae1:	83 e0 03             	and    $0x3,%eax
+   10ae4:	45 31 ed             	xor    %r13d,%r13d
+   10ae7:	8d 50 fe             	lea    -0x2(%rax),%edx
+   10aea:	83 fa 02             	cmp    $0x2,%edx
+   10aed:	72 0f                	jb     10afe <_RNvCsbojeuN46V2A_13slice_checked4main+0x9de>
+   10aef:	48 85 c0             	test   %rax,%rax
+   10af2:	74 0a                	je     10afe <_RNvCsbojeuN46V2A_13slice_checked4main+0x9de>
+   10af4:	48 8d 79 ff          	lea    -0x1(%rcx),%rdi
+   10af8:	ff 51 17             	call   *0x17(%rcx)
+   10afb:	45 31 ed             	xor    %r13d,%r13d
+   10afe:	48 8b 34 24          	mov    (%rsp),%rsi
+   10b02:	ff 4e 0c             	decl   0xc(%rsi)
+   10b05:	75 11                	jne    10b18 <_RNvCsbojeuN46V2A_13slice_checked4main+0x9f8>
+   10b07:	48 c7 06 00 00 00 00 	movq   $0x0,(%rsi)
+   10b0e:	31 c0                	xor    %eax,%eax
+   10b10:	87 46 08             	xchg   %eax,0x8(%rsi)
+   10b13:	83 f8 02             	cmp    $0x2,%eax
+   10b16:	74 6b                	je     10b83 <_RNvCsbojeuN46V2A_13slice_checked4main+0xa63>
+   10b18:	4d 85 ed             	test   %r13,%r13
+   10b1b:	0f 85 86 00 00 00    	jne    10ba7 <_RNvCsbojeuN46V2A_13slice_checked4main+0xa87>
+   10b21:	4c 8b 25 b8 dc 03 00 	mov    0x3dcb8(%rip),%r12        # 4e7e0 <free@GLIBC_2.2.5>
+   10b28:	4c 89 ff             	mov    %r15,%rdi
+   10b2b:	41 ff d4             	call   *%r12
+   10b2e:	4c 89 f7             	mov    %r14,%rdi
+   10b31:	41 ff d4             	call   *%r12
+   10b34:	48 89 df             	mov    %rbx,%rdi
+   10b37:	41 ff d4             	call   *%r12
+   10b3a:	48 81 c4 08 01 00 00 	add    $0x108,%rsp
+   10b41:	5b                   	pop    %rbx
+   10b42:	41 5c                	pop    %r12
+   10b44:	41 5d                	pop    %r13
+   10b46:	41 5e                	pop    %r14
+   10b48:	41 5f                	pop    %r15
+   10b4a:	5d                   	pop    %rbp
+   10b4b:	c3                   	ret
+   10b4c:	c5 f8 77             	vzeroupper
+   10b4f:	e8 7c 76 03 00       	call   481d0 <_RNvNvMNtNtCs6ZjlLoI6YmX_3std6thread2idNtB4_8ThreadId3new9exhausted>
+   10b54:	48 8d 3d 7a 76 ff ff 	lea    -0x8986(%rip),%rdi        # 81d5 <_RNvNtNtNtCsc36rpYXAlPq_4core7unicode12unicode_data2cf17SHORT_OFFSET_RUNS+0xc55>
+   10b5b:	48 8d 15 06 d4 03 00 	lea    0x3d406(%rip),%rdx        # 4df68 <__frame_dummy_init_array_entry+0x1148>
+   10b62:	be 26 00 00 00       	mov    $0x26,%esi
+   10b67:	c5 f8 77             	vzeroupper
+   10b6a:	e8 c1 3f 00 00       	call   14b30 <_RNvNtCsc36rpYXAlPq_4core6option13expect_failed>
+   10b6f:	48 8d 3d 62 ee 03 00 	lea    0x3ee62(%rip),%rdi        # 4f9d8 <_RNvNtNtCs6ZjlLoI6YmX_3std2io5stdio6STDOUT+0x8>
+   10b76:	c5 f8 77             	vzeroupper
+   10b79:	e8 e2 ff 00 00       	call   20b60 <_RNvMNtNtNtNtCs6ZjlLoI6YmX_3std3sys4sync5mutex5futexNtB2_5Mutex14lock_contended>
+   10b7e:	e9 e0 fe ff ff       	jmp    10a63 <_RNvCsbojeuN46V2A_13slice_checked4main+0x943>
+   10b83:	48 83 c6 08          	add    $0x8,%rsi
+   10b87:	bf ca 00 00 00       	mov    $0xca,%edi
+   10b8c:	ba 81 00 00 00       	mov    $0x81,%edx
+   10b91:	b9 01 00 00 00       	mov    $0x1,%ecx
+   10b96:	31 c0                	xor    %eax,%eax
+   10b98:	ff 15 4a dc 03 00    	call   *0x3dc4a(%rip)        # 4e7e8 <syscall@GLIBC_2.2.5>
+   10b9e:	4d 85 ed             	test   %r13,%r13
+   10ba1:	0f 84 7a ff ff ff    	je     10b21 <_RNvCsbojeuN46V2A_13slice_checked4main+0xa01>
+   10ba7:	4c 89 2c 24          	mov    %r13,(%rsp)
+   10bab:	48 8d 44 24 50       	lea    0x50(%rsp),%rax
+   10bb0:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+   10bb5:	48 8d 05 44 0f 00 00 	lea    0xf44(%rip),%rax        # 11b00 <_RNvXs1i_NtCsc36rpYXAlPq_4core3fmtReNtB6_7Display3fmtB8_>
+   10bbc:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+   10bc1:	4c 89 64 24 18       	mov    %r12,0x18(%rsp)
+   10bc6:	48 8d 05 23 58 00 00 	lea    0x5823(%rip),%rax        # 163f0 <_RNvXs3_NtNtCsc36rpYXAlPq_4core2io5errorNtB5_5ErrorNtNtB9_3fmt7Display3fmt>
+   10bcd:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+   10bd2:	48 8d 3d 69 4d ff ff 	lea    -0xb297(%rip),%rdi        # 5942 <__abi_tag+0x5646>
+   10bd9:	48 8d 15 48 cf 03 00 	lea    0x3cf48(%rip),%rdx        # 4db28 <__frame_dummy_init_array_entry+0xd08>
+   10be0:	48 8d 74 24 08       	lea    0x8(%rsp),%rsi
+   10be5:	e8 46 0f 00 00       	call   11b30 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>
+   10bea:	0f 0b                	ud2
+   10bec:	48 89 c3             	mov    %rax,%rbx
+   10bef:	48 8b 3c 24          	mov    (%rsp),%rdi
+   10bf3:	e8 f8 ae 03 00       	call   4baf0 <_RINvNtCsc36rpYXAlPq_4core3ptr9drop_glueNtNtNtCs6ZjlLoI6YmX_3std2io5stdio10StdoutLockEBH_>
+   10bf8:	48 89 df             	mov    %rbx,%rdi
+   10bfb:	e8 00 b2 03 00       	call   4be00 <_Unwind_Resume@plt>
+   10c00:	48 89 c3             	mov    %rax,%rbx
+   10c03:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+   10c08:	48 85 c0             	test   %rax,%rax
+   10c0b:	74 19                	je     10c26 <_RNvCsbojeuN46V2A_13slice_checked4main+0xb06>
+   10c0d:	89 c1                	mov    %eax,%ecx
+   10c0f:	83 e1 03             	and    $0x3,%ecx
+   10c12:	8d 51 fe             	lea    -0x2(%rcx),%edx
+   10c15:	83 fa 02             	cmp    $0x2,%edx
+   10c18:	72 0c                	jb     10c26 <_RNvCsbojeuN46V2A_13slice_checked4main+0xb06>
+   10c1a:	48 85 c9             	test   %rcx,%rcx
+   10c1d:	74 07                	je     10c26 <_RNvCsbojeuN46V2A_13slice_checked4main+0xb06>
+   10c1f:	48 8d 78 ff          	lea    -0x1(%rax),%rdi
+   10c23:	ff 50 17             	call   *0x17(%rax)
+   10c26:	48 8b 3c 24          	mov    (%rsp),%rdi
+   10c2a:	e8 c1 ae 03 00       	call   4baf0 <_RINvNtCsc36rpYXAlPq_4core3ptr9drop_glueNtNtNtCs6ZjlLoI6YmX_3std2io5stdio10StdoutLockEBH_>
+   10c2f:	48 89 df             	mov    %rbx,%rdi
+   10c32:	e8 c9 b1 03 00       	call   4be00 <_Unwind_Resume@plt>
+   10c37:	e8 f7 3f 00 00       	call   14c33 <_RNvNtCsc36rpYXAlPq_4core9panicking16panic_in_cleanup>
+   10c3c:	48 89 c3             	mov    %rax,%rbx
+   10c3f:	48 8b 04 24          	mov    (%rsp),%rax
+   10c43:	89 c1                	mov    %eax,%ecx
+   10c45:	83 e1 03             	and    $0x3,%ecx
+   10c48:	8d 51 fe             	lea    -0x2(%rcx),%edx
+   10c4b:	83 fa 02             	cmp    $0x2,%edx
+   10c4e:	72 0c                	jb     10c5c <_RNvCsbojeuN46V2A_13slice_checked4main+0xb3c>
+   10c50:	48 85 c9             	test   %rcx,%rcx
+   10c53:	74 07                	je     10c5c <_RNvCsbojeuN46V2A_13slice_checked4main+0xb3c>
+   10c55:	48 8d 78 ff          	lea    -0x1(%rax),%rdi
+   10c59:	ff 50 17             	call   *0x17(%rax)
+   10c5c:	48 89 df             	mov    %rbx,%rdi
+   10c5f:	e8 9c b1 03 00       	call   4be00 <_Unwind_Resume@plt>
+   10c64:	e8 ca 3f 00 00       	call   14c33 <_RNvNtCsc36rpYXAlPq_4core9panicking16panic_in_cleanup>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
+
+Disassembly of section .plt:

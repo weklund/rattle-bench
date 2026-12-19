@@ -1,0 +1,71 @@
+from RattleGenerated.Prelude use ThisTarget, ◌≢◌
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.h2.specs use ceiling, small, within
+from native.List use get_elem?, length, length-set, set
+from Prim.Native.Nat use suc, zero, ℕ, ◌-◌, ◌<◌, ◌≤◌
+from RattleIntegers.Integer use ℤ, negsuc, pos, positive_part, ◌+ℤ◌, ◌≤ℤ◌
+from std.List use List, [], ◌∷◌
+from std.Option use some, some-injective
+from native.Decide use ℕ_discrete
+from std.Logic use inl, inr
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
+
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.h2.crate.needs use
+  distance-loop-j-preserved-goal,
+  distance-loop-j-2-preserved-goal,
+  distance-loop-t-preserved-goal,
+  distance-overflow_add-sub-goal
+
+pub get_elem?-set_same : (list : List ℤ) (index : ℕ) (a : ℤ)
+    → index < length list
+    → get_elem? (set list index a) index ≡ some a
+get_elem?-set_same [] index _ inside = absurd omega
+get_elem?-set_same (_ ∷ _) zero _ _ = refl
+get_elem?-set_same (_ ∷ rest) (suc index) a inside = get_elem?-set_same rest index a omega
+
+pub get_elem?-set_other : (list : List ℤ) (index other : ℕ) (a : ℤ)
+    → index ≢ other
+    → get_elem? (set list index a) other ≡ get_elem? list other
+get_elem?-set_other [] _ _ _ _ = refl
+get_elem?-set_other (_ ∷ _) zero zero _ differ = absurd (differ refl)
+get_elem?-set_other (_ ∷ _) zero (suc _) _ _ = refl
+get_elem?-set_other (_ ∷ _) (suc _) zero _ _ = refl
+get_elem?-set_other (_ ∷ rest) (suc index) (suc other) a differ =
+    get_elem?-set_other rest index other a λ same. differ (ap suc same)
+
+pub nonneg_is_pos : (x : ℤ) → pos 0 ≤ℤ x → x ≡ pos (positive_part x)
+nonneg_is_pos (pos _) _ = refl
+nonneg_is_pos (negsuc n) low = absurd (omega only low)
+
+pub distance-overflow_add-sub {𝓁} : distance-overflow_add-sub-goal {𝓁}
+distance-overflow_add-sub known =
+  let inv = known.loop-j-2.invariant in
+  let found = subst (λ xs. get_elem? xs (known.loop-j-2.j - 1) ≡ some known.element-value-4.value) known.deref-3.ensures.value known.element-value-4.is in
+  let (low, high) = inv.7 (known.loop-j-2.j - 1) (omega only (inv.0, inv.1, known.loop-j-2-test.is)) known.element-value-4.value found in
+  let value_eq = nonneg_is_pos known.element-value-4.value low in
+  let value_le : positive_part known.element-value-4.value ≤ ceiling (known.loop-i.i - 1) (known.loop-j-2.j - 1) =
+    omega only (subst (λ v. v ≤ℤ pos (ceiling (known.loop-i.i - 1) (known.loop-j-2.j - 1))) value_eq high) in
+  let cap : ceiling (known.loop-i.i - 1) (known.loop-j-2.j - 1) ≤ 2047 =
+    omega only (inv.2, inv.3, inv.0, inv.1, known.loop-j-2-test.is) in
+  elim known.if-ca-b.branch [
+    | inl way ↦
+        let sum_eq = ap (λ v. v +ℤ known.if-ca-b.cost) value_eq ∙ ap (λ c. pos (positive_part known.element-value-4.value) +ℤ c) way.cost-is in
+        subst (λ s. (negsuc 2147483647 ≤ℤ s) × (s ≤ℤ pos 2147483647)) (sym sum_eq) (omega only (value_le, cap), omega only (value_le, cap))
+    | inr way ↦
+        let sum_eq = ap (λ v. v +ℤ known.if-ca-b.cost) value_eq ∙ ap (λ c. pos (positive_part known.element-value-4.value) +ℤ c) way.cost-is in
+        subst (λ s. (negsuc 2147483647 ≤ℤ s) × (s ≤ℤ pos 2147483647)) (sym sum_eq) (omega only (value_le, cap), omega only (value_le, cap))
+  ]
+
+pub distance-loop-j-preserved {𝓁} : distance-loop-j-preserved-goal {𝓁}
+distance-loop-j-preserved known =
+  grind (length-set, get_elem?-set_same, get_elem?-set_other)
+
+pub distance-loop-j-2-preserved {𝓁} : distance-loop-j-2-preserved-goal {𝓁}
+distance-loop-j-2-preserved known =
+  grind (length-set, get_elem?-set_same, get_elem?-set_other)
+
+pub distance-loop-t-preserved {𝓁} : distance-loop-t-preserved-goal {𝓁}
+distance-loop-t-preserved known =
+  grind (length-set, get_elem?-set_same, get_elem?-set_other)

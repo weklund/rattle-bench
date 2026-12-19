@@ -1,0 +1,21 @@
+    3190:	00 
+    3191:	41 b9 00 00 00 04    	mov    $0x4000000,%r9d
+    3197:	b9 ff ff ff ff       	mov    $0xffffffff,%ecx
+    319c:	45 33 c0             	xor    %r8d,%r8d
+    319f:	42 0f b6 34 03       	movzbl (%rbx,%r8,1),%esi
+    31a4:	49 ff c0             	inc    %r8
+    31a7:	33 ce                	xor    %esi,%ecx
+    31a9:	48 8b f1             	mov    %rcx,%rsi
+    31ac:	83 e6 01             	and    $0x1,%esi
+    31af:	f7 de                	neg    %esi
+    31b1:	c1 e9 01             	shr    $0x1,%ecx
+    31b4:	81 e6 20 83 b8 ed    	and    $0xedb88320,%esi
+    31ba:	33 ce                	xor    %esi,%ecx
+    31bc:	48 8b f1             	mov    %rcx,%rsi
+    31bf:	83 e6 01             	and    $0x1,%esi
+    31c2:	f7 de                	neg    %esi
+    31c4:	c1 e9 01             	shr    $0x1,%ecx
+    31c7:	81 e6 20 83 b8 ed    	and    $0xedb88320,%esi
+    31cd:	33 ce                	xor    %esi,%ecx
+    31cf:	48 8b f1             	mov    %rcx,%rsi
+    31d2:	83 e6 01             	and    $0x1,%esi

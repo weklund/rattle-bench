@@ -1,0 +1,12 @@
+{
+  "native_vpclmul": 117,
+  "native_crc32_insn": 0,
+  "native_sha256rnds2": 64,
+  "v3_vpclmul": 121,
+  "v3_crc32_insn": 0,
+  "v3_sha256rnds2": 32,
+  "rattle_crc_crc32_insn": 0,
+  "rust_scalar_crc_crc32_insn": 0,
+  "rattle_sha_sha256rnds2": 0,
+  "rust_scalar_sha_sha256rnds2": 0
+}

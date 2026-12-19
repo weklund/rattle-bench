@@ -1,0 +1,49 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: write one of its constructors (`Prim.yes`, `Prim.no`), a variable or `_`
+   --> phase4_h1/proofs/Lib.antt:127:13
+    |
+127 |             inl same ↦
+    |             ^^^
+      this pattern's constructor `inl` is no constructor of `Prim.Dec`, the type that is matched on here (`Dec (index ≡ known.loop-i.i)`): it belongs to `std.Logic.◌⊎◌`
+
+error: write one of its constructors (`Prim.yes`, `Prim.no`), a variable or `_`
+   --> phase4_h1/proofs/Lib.antt:138:13
+    |
+138 |             inl same ↦
+    |             ^^^
+      this pattern's constructor `inl` is no constructor of `Prim.Dec`, the type that is matched on here (`Dec (index ≡ known.loop-i.i)`): it belongs to `std.Logic.◌⊎◌`
+
+error: expected type `index < CELLS`, but this has type `index < length known.loop-i.a`
+   --> phase4_h1/proofs/Lib.antt:162:55
+    |
+162 |       let below = subst (λ n. index < n) (sym inv.1) (below_length known.loop-i.a index item found_a) in
+    |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `suc index ≤ 65536` (expected) and `suc index ≤ length known.loop-i.a` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `length known.loop-i.a` computes no further: `length` matches on `known.loop-i.a`
+      (to paste this, add: from Rattle.h1.types use CELLS)
+
+error: expected type `index < CELLS`, but this has type `index < length known.loop-i.b` — `omega` may prove what is wanted; `omega h` also reads a term `h`
+   --> phase4_h1/proofs/Lib.antt:167:55
+    |
+167 |       let below = subst (λ n. index < n) (sym inv.2) (below_length known.loop-i.b index item found_b) in
+    |                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      (to paste this, add: from Rattle.h1.types use CELLS)
+
+found 4 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.295s, Critical Path: 2.15s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

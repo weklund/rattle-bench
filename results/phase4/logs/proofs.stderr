@@ -1,0 +1,262 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (1 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (3 packages loaded, 176 targets configured).
+[54 / 58] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: module `Rattle.h1.types` has no `N` that can be named from here
+ --> phase4_h1/proofs/Invariants.antt:5:26
+  |
+5 | from Rattle.h1.types use N, CELLS
+  |                          ^
+
+error: `<` is not in scope
+  --> phase4_h1/proofs/Invariants.antt:13:40
+   |
+13 |   loop-k = λ now. (now.k ≤ N) × (now.i < N) × (length now.a.now ≡ CELLS) × (length now.b.now ≡ CELLS) × (length now.c.old ≡ CELLS);
+   |                                        ^
+
+error: missing field(s) of `main-given`: loop-i-2
+  --> phase4_h1/proofs/Invariants.antt:18:8
+   |
+18 | main = record {
+   |        ^^^^^^^^
+
+found 3 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.537s, Critical Path: 2.51s
+INFO: 7 processes: 48 action cache hit, 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h2:h2 (1 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h2:h2 (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h2:h2 (1 packages loaded, 5 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase4_h2/BUILD.bazel:3:14: Checking the theorem of //phase4_h2:h2 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h2:h2) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h2 --output bazel-out/k8-fastbuild/bin/phase4_h2/h2.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `+` is not in scope
+  --> phase4_h2/proofs/Invariants.antt:12:30
+   |
+12 |   loop-j = λ now. (now.j ≤ N + 1) × (length now.prev ≡ N + 1);
+   |                              ^
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_h2:h2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.834s, Critical Path: 1.62s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_utf8:utf8 (1 packages loaded, 0 targets configured)
+Analyzing: target //phase4_utf8:utf8 (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_utf8:utf8 (1 packages loaded, 4 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase4_utf8/BUILD.bazel:3:14: Checking the theorem of //phase4_utf8:utf8 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_utf8:utf8) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name utf8 --output bazel-out/k8-fastbuild/bin/phase4_utf8/utf8.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes ... (remaining 106 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `validate` has goals that its tactic doesn't prove
+  --> phase4_utf8/src/main.rt:34:1
+   |
+34 | fn validate(buf: &[u8]) -> u64 {
+   | ^
+    given loop-i : validate-loop-i → Type κ
+      -- validate-loop-i is { this-call : ThisCall; args : { buf : slice-RefSlice-Value ℕ; }; buf : slice-RefSlice-Value ℕ; i : ℕ; i-initial : ℕ; points : ℕ; points-initial : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { buf : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { buf-length : (2 * (length args.buf.now)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.now; }
+      loop-i : { i : ℕ; points : ℕ; invariant : ⊤; }
+      ranges-loop-i : { i : loop-i.i < (address_space target); points : loop-i.points < (2 ^ 64); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.buf, result = len.result; }; range : len.result < (address_space target); }
+      loop-i-test : { is : loop-i.i < len.result; }
+      element-buf : { value : ℕ; is : get_elem? args.buf.now loop-i.i ≡ Some element-buf.value; }
+      ranges-b : { b : element-buf.value < (2 ^ 8); }
+      if-b-lt128 : { is : element-buf.value < 128; }
+    goal overflow_add-points, line 40 : (loop-i.points + 1) < (2 ^ 64)
+      points : { result : ℕ; is : points.result ≡ loop-i.points + 1; range : points.result < (2 ^ 64); }
+      -- no longer known: if-b-lt128, points
+      if-b-lt128 : { is : 128 ≤ element-buf.value; }
+      if-b-eq192 : { is : bit_and element-buf.value 224 ≡ 192; }
+      len-then-b-eq192 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.buf, result = len-then-b-eq192.result; }; range : len-then-b-eq192.result < (address_space target); }
+      if-i-len : { is : (loop-i.i + 1) < len-then-b-eq192.result; }
+      element-buf-2 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 1) ≡ Some element-buf-2.value; }
+      ranges-buf : { value : element-buf-2.value < (2 ^ 8); }
+      if-buf-ne128 : { is : bit_and element-buf-2.value 192 ≡ 128; }
+      if-b-lt194 : { is : 194 ≤ element-buf.value; }
+    goal overflow_add-points-then-b-eq192, line 46 : (loop-i.points + 1) < (2 ^ 64)
+      points : { result : ℕ; is : points.result ≡ loop-i.points + 1; range : points.result < (2 ^ 64); }
+      -- no longer known: if-b-eq192, len-then-b-eq192, if-i-len, element-buf-2, ranges-buf, if-buf-ne128, if-b-lt194, points
+      if-b-eq192 : { is : ¬ (bit_and element-buf.value 224 ≡ 192); }
+      if-b-eq224 : { is : bit_and element-buf.value 240 ≡ 224; }
+      len-then-b-eq224 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.buf, result = len-then-b-eq224.result; }; range : len-then-b-eq224.result < (address_space target); }
+      if-i-len-then-b-eq224 : { is : (loop-i.i + 2) < len-then-b-eq224.result; }
+      element-buf-2 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 1) ≡ Some element-buf-2.value; }
+      ranges-buf : { value : element-buf-2.value < (2 ^ 8); }
+      if-buf-ne128-else-i-len : { is : bit_and element-buf-2.value 192 ≡ 128; }
+      element-buf-3 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 2) ≡ Some element-buf-3.value; }
+      ranges-buf-2 : { value : element-buf-3.value < (2 ^ 8); }
+      if-buf-ne128-else-buf-ne128 : { is : bit_and element-buf-3.value 192 ≡ 128; }
+    goal overflow_add-points-then-b-eq224, line 52 : (loop-i.points + 1) < (2 ^ 64)
+      points : { result : ℕ; is : points.result ≡ loop-i.points + 1; range : points.result < (2 ^ 64); }
+      -- no longer known: if-b-eq224, len-then-b-eq224, if-i-len-then-b-eq224, element-buf-2, ranges-buf, if-buf-ne128-else-i-len, element-buf-3, ranges-buf-2, if-buf-ne128-else-buf-ne128, points
+      if-b-eq224 : { is : ¬ (bit_and element-buf.value 240 ≡ 224); }
+      if-b-eq240 : { is : bit_and element-buf.value 248 ≡ 240; }
+      len-then-b-eq240 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.buf, result = len-then-b-eq240.result; }; range : len-then-b-eq240.result < (address_space target); }
+      if-i-len-then-b-eq240 : { is : (loop-i.i + 3) < len-then-b-eq240.result; }
+      element-buf-2 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 1) ≡ Some element-buf-2.value; }
+      ranges-buf : { value : element-buf-2.value < (2 ^ 8); }
+      if-buf-ne128-else-i-len-2 : { is : bit_and element-buf-2.value 192 ≡ 128; }
+      element-buf-3 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 2) ≡ Some element-buf-3.value; }
+      ranges-buf-2 : { value : element-buf-3.value < (2 ^ 8); }
+      if-buf-ne128-else-buf-ne128-2 : { is : bit_and element-buf-3.value 192 ≡ 128; }
+      element-buf-4 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 3) ≡ Some element-buf-4.value; }
+      ranges-buf-3 : { value : element-buf-4.value < (2 ^ 8); }
+      if-buf-ne128-else-buf-ne128-3 : { is : bit_and element-buf-4.value 192 ≡ 128; }
+      if-b-gt244 : { is : element-buf.value ≤ 244; }
+    goal overflow_add-points-then-b-eq240, line 63 : (loop-i.points + 1) < (2 ^ 64)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.utf8.crate.given use validate-given
+      abbrev pub validate {𝓁} : validate-given {𝓁, _}
+      validate = record { loop-i = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.utf8.crate.needs use validate-overflow_add-points-goal
+      pub validate-overflow_add-points {𝓁} : validate-overflow_add-points-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      validate-overflow_add-points known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_utf8:utf8 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.052s, Critical Path: 1.85s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_utf8:utf8_plain (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_utf8:utf8_plain (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_utf8:utf8_plain (0 packages loaded, 2 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase4_utf8/BUILD.bazel:10:14: Checking the theorem of //phase4_utf8:utf8_plain failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_utf8:utf8_plain) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name utf8_plain --output bazel-out/k8-fastbuild/bin/phase4_utf8/utf8_plain.theorem --threads 12 --logic-hashes ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `validate` has goals that its tactic doesn't prove
+  --> phase4_utf8/src/main.rt:34:1
+   |
+34 | fn validate(buf: &[u8]) -> u64 {
+   | ^
+    given loop-i : validate-loop-i → Type κ
+      -- validate-loop-i is { this-call : ThisCall; args : { buf : slice-RefSlice-Value ℕ; }; buf : slice-RefSlice-Value ℕ; i : ℕ; i-initial : ℕ; points : ℕ; points-initial : ℕ; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { buf : slice-RefSlice-Value ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { buf-length : (2 * (length args.buf.now)) < (address_space target); buf-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.buf.now; }
+      loop-i : { i : ℕ; points : ℕ; invariant : ⊤; }
+      ranges-loop-i : { i : loop-i.i < (address_space target); points : loop-i.points < (2 ^ 64); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.buf, result = len.result; }; range : len.result < (address_space target); }
+      loop-i-test : { is : loop-i.i < len.result; }
+      element-buf : { value : ℕ; is : get_elem? args.buf.now loop-i.i ≡ Some element-buf.value; }
+      ranges-b : { b : element-buf.value < (2 ^ 8); }
+      if-b-lt128 : { is : element-buf.value < 128; }
+    goal overflow_add-points, line 40 : (loop-i.points + 1) < (2 ^ 64)
+      points : { result : ℕ; is : points.result ≡ loop-i.points + 1; range : points.result < (2 ^ 64); }
+      -- no longer known: if-b-lt128, points
+      if-b-lt128 : { is : 128 ≤ element-buf.value; }
+      if-b-eq192 : { is : bit_and element-buf.value 224 ≡ 192; }
+      len-then-b-eq192 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.buf, result = len-then-b-eq192.result; }; range : len-then-b-eq192.result < (address_space target); }
+      if-i-len : { is : (loop-i.i + 1) < len-then-b-eq192.result; }
+      element-buf-2 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 1) ≡ Some element-buf-2.value; }
+      ranges-buf : { value : element-buf-2.value < (2 ^ 8); }
+      if-buf-ne128 : { is : bit_and element-buf-2.value 192 ≡ 128; }
+      if-b-lt194 : { is : 194 ≤ element-buf.value; }
+    goal overflow_add-points-then-b-eq192, line 46 : (loop-i.points + 1) < (2 ^ 64)
+      points : { result : ℕ; is : points.result ≡ loop-i.points + 1; range : points.result < (2 ^ 64); }
+      -- no longer known: if-b-eq192, len-then-b-eq192, if-i-len, element-buf-2, ranges-buf, if-buf-ne128, if-b-lt194, points
+      if-b-eq192 : { is : ¬ (bit_and element-buf.value 224 ≡ 192); }
+      if-b-eq224 : { is : bit_and element-buf.value 240 ≡ 224; }
+      len-then-b-eq224 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.buf, result = len-then-b-eq224.result; }; range : len-then-b-eq224.result < (address_space target); }
+      if-i-len-then-b-eq224 : { is : (loop-i.i + 2) < len-then-b-eq224.result; }
+      element-buf-2 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 1) ≡ Some element-buf-2.value; }
+      ranges-buf : { value : element-buf-2.value < (2 ^ 8); }
+      if-buf-ne128-else-i-len : { is : bit_and element-buf-2.value 192 ≡ 128; }
+      element-buf-3 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 2) ≡ Some element-buf-3.value; }
+      ranges-buf-2 : { value : element-buf-3.value < (2 ^ 8); }
+      if-buf-ne128-else-buf-ne128 : { is : bit_and element-buf-3.value 192 ≡ 128; }
+    goal overflow_add-points-then-b-eq224, line 52 : (loop-i.points + 1) < (2 ^ 64)
+      points : { result : ℕ; is : points.result ≡ loop-i.points + 1; range : points.result < (2 ^ 64); }
+      -- no longer known: if-b-eq224, len-then-b-eq224, if-i-len-then-b-eq224, element-buf-2, ranges-buf, if-buf-ne128-else-i-len, element-buf-3, ranges-buf-2, if-buf-ne128-else-buf-ne128, points
+      if-b-eq224 : { is : ¬ (bit_and element-buf.value 240 ≡ 224); }
+      if-b-eq240 : { is : bit_and element-buf.value 248 ≡ 240; }
+      len-then-b-eq240 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.buf, result = len-then-b-eq240.result; }; range : len-then-b-eq240.result < (address_space target); }
+      if-i-len-then-b-eq240 : { is : (loop-i.i + 3) < len-then-b-eq240.result; }
+      element-buf-2 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 1) ≡ Some element-buf-2.value; }
+      ranges-buf : { value : element-buf-2.value < (2 ^ 8); }
+      if-buf-ne128-else-i-len-2 : { is : bit_and element-buf-2.value 192 ≡ 128; }
+      element-buf-3 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 2) ≡ Some element-buf-3.value; }
+      ranges-buf-2 : { value : element-buf-3.value < (2 ^ 8); }
+      if-buf-ne128-else-buf-ne128-2 : { is : bit_and element-buf-3.value 192 ≡ 128; }
+      element-buf-4 : { value : ℕ; is : get_elem? args.buf.now (loop-i.i + 3) ≡ Some element-buf-4.value; }
+      ranges-buf-3 : { value : element-buf-4.value < (2 ^ 8); }
+      if-buf-ne128-else-buf-ne128-3 : { is : bit_and element-buf-4.value 192 ≡ 128; }
+      if-b-gt244 : { is : element-buf.value ≤ 244; }
+    goal overflow_add-points-then-b-eq240, line 63 : (loop-i.points + 1) < (2 ^ 64)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.utf8_plain.crate.given use validate-given
+      abbrev pub validate {𝓁} : validate-given {𝓁, _}
+      validate = record { loop-i = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.utf8_plain.crate.needs use validate-overflow_add-points-goal
+      pub validate-overflow_add-points {𝓁} : validate-overflow_add-points-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      validate-overflow_add-points known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_utf8:utf8_plain failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.787s, Critical Path: 1.64s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase3a_d2/prefix:prefix (1 packages loaded, 0 targets configured)
+Analyzing: target //phase3a_d2/prefix:prefix (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase3a_d2/prefix:prefix (1 packages loaded, 5 targets configured).
+INFO: Found 1 target...
+Target //phase3a_d2/prefix:prefix up-to-date:
+  bazel-bin/phase3a_d2/prefix/prefix
+INFO: Elapsed time: 1.960s, Critical Path: 1.79s
+INFO: 4 processes: 6 action cache hit, 1 internal, 3 linux-sandbox.
+INFO: Build completed successfully, 4 total actions

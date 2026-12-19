@@ -1,0 +1,9 @@
+=== h1 ===
+H1_EXIT:1
+=== h2 ===
+H2_EXIT:1
+=== utf8 ===
+UTF8_EXIT:0
+=== utf8 plain ===
+UTF8_PLAIN_EXIT:0
+DONE

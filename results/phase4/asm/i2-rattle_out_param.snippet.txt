@@ -1,0 +1,40 @@
+    3075:	c5 fc 57 c0          	vxorps %ymm0,%ymm0,%ymm0
+    3079:	c5 fc 11 04 24       	vmovups %ymm0,(%rsp)
+    307e:	c5 fc 11 44 24 20    	vmovups %ymm0,0x20(%rsp)
+    3084:	c5 fc 11 44 24 40    	vmovups %ymm0,0x40(%rsp)
+    308a:	c5 fc 11 44 24 60    	vmovups %ymm0,0x60(%rsp)
+    3090:	c5 fc 11 45 80       	vmovups %ymm0,-0x80(%rbp)
+    3095:	c5 fc 11 45 a0       	vmovups %ymm0,-0x60(%rbp)
+    309a:	c5 fc 11 45 c0       	vmovups %ymm0,-0x40(%rbp)
+    309f:	c5 fc 11 45 e0       	vmovups %ymm0,-0x20(%rbp)
+    30dd:	c5 fc 10 0c 24       	vmovups (%rsp),%ymm1
+    30e2:	c5 fc 10 44 24 20    	vmovups 0x20(%rsp),%ymm0
+    30e8:	c5 fc 11 0c 0b       	vmovups %ymm1,(%rbx,%rcx,1)
+    30ed:	c5 fc 11 44 0b 20    	vmovups %ymm0,0x20(%rbx,%rcx,1)
+    30f3:	c5 fc 10 4c 24 40    	vmovups 0x40(%rsp),%ymm1
+    30f9:	c5 fc 10 44 24 60    	vmovups 0x60(%rsp),%ymm0
+    30ff:	c5 fc 11 4c 0b 40    	vmovups %ymm1,0x40(%rbx,%rcx,1)
+    3105:	c5 fc 11 44 0b 60    	vmovups %ymm0,0x60(%rbx,%rcx,1)
+    310b:	c5 fc 10 4d 80       	vmovups -0x80(%rbp),%ymm1
+    3110:	c5 fc 10 45 a0       	vmovups -0x60(%rbp),%ymm0
+    3115:	c5 fc 11 8c 0b 80 00 	vmovups %ymm1,0x80(%rbx,%rcx,1)
+    311e:	c5 fc 11 84 0b a0 00 	vmovups %ymm0,0xa0(%rbx,%rcx,1)
+    3127:	c5 fc 10 4d c0       	vmovups -0x40(%rbp),%ymm1
+    312c:	c5 fc 10 45 e0       	vmovups -0x20(%rbp),%ymm0
+    3131:	c5 fc 11 8c 0b c0 00 	vmovups %ymm1,0xc0(%rbx,%rcx,1)
+    313a:	c5 fc 11 84 0b e0 00 	vmovups %ymm0,0xe0(%rbx,%rcx,1)
+    315d:	c5 fc 10 0c 24       	vmovups (%rsp),%ymm1
+    3162:	c5 fc 10 44 24 20    	vmovups 0x20(%rsp),%ymm0
+    3168:	c5 fc 11 8b fc 0e 04 	vmovups %ymm1,0x40efc(%rbx)
+    3170:	c5 fc 11 83 1c 0f 04 	vmovups %ymm0,0x40f1c(%rbx)
+    3178:	c5 fc 10 4c 24 40    	vmovups 0x40(%rsp),%ymm1
+    317e:	c5 fc 10 44 24 60    	vmovups 0x60(%rsp),%ymm0
+    3184:	c5 fc 11 8b 3c 0f 04 	vmovups %ymm1,0x40f3c(%rbx)
+    318c:	c5 fc 11 83 5c 0f 04 	vmovups %ymm0,0x40f5c(%rbx)
+    3194:	c5 fc 10 4d 80       	vmovups -0x80(%rbp),%ymm1
+    3199:	c5 fc 10 45 a0       	vmovups -0x60(%rbp),%ymm0
+    319e:	c5 fc 11 8b 7c 0f 04 	vmovups %ymm1,0x40f7c(%rbx)
+    31a6:	c5 fc 11 83 9c 0f 04 	vmovups %ymm0,0x40f9c(%rbx)
+    31ae:	c5 fc 10 4d c0       	vmovups -0x40(%rbp),%ymm1
+    31b3:	c5 fc 10 45 e0       	vmovups -0x20(%rbp),%ymm0
+    31b8:	c5 fc 11 8b bc 0f 04 	vmovups %ymm1,0x40fbc(%rbx)

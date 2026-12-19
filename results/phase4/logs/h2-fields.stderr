@@ -1,0 +1,26 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h2:h2 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h2:h2; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h2/BUILD.bazel:3:14: Checking the theorem of //phase4_h2:h2 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h2:h2) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h2 --output bazel-out/k8-fastbuild/bin/phase4_h2/h2.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: record `Rattle.h2.crate.needs.distance-known-33` has no field `missing`
+  --> phase4_h2/proofs/Lib.antt:39:42
+   |
+39 | distance-loop-j-2-preserved known = known.missing
+   |                                          ^^^^^^^^
+      the fields that can be named here are `at-overflow_add-j-2`, `j`, `at-in_bounds-value-6`, `element-value-5`, `end-value-2`, `ranges-returned-cur-2`, `before`, `ranges-if-sub-best`, `borrow-deref_mut-3`, `deref_mut-3`, `if-sub-best`, `ranges-if-ins-best`, `if-ins-best`, `at-overflow_add-sub`, `sub`, `at-overflow_sub-j-3`, `element-value-4`, `ranges-value-3`, `at-overflow_add-ins`, `ins`,
+        `deref-3`, `at-overflow_sub-j-2`, `element-value-3`, `ranges-value-2`, `at-overflow_add-del`, `del`, `deref-2`, `at-in_bounds-value-3`, `element-value-2`, `ranges-value`, `ranges-if-ca-b`, `deref`, `if-ca-b`, `at-overflow_sub-j`, `element-b`, `ranges-b`, `loop-j-2-test`, `ranges-loop-j-2`, `at-loop-j-2-init`, `loop-j-2`, and 29 more
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_h2:h2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.434s, Critical Path: 2.26s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

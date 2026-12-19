@@ -1,0 +1,40 @@
+    330c:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3310:	c5 f8 11 44 24 60    	vmovups %xmm0,0x60(%rsp)
+    338b:	c4 c1 f9 6e c2       	vmovq  %r10,%xmm0
+    3390:	c5 f9 62 c0          	vpunpckldq %xmm0,%xmm0,%xmm0
+    3394:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+    339e:	c4 c2 7d 40 0c 89    	vpmulld (%r9,%rcx,4),%ymm0,%ymm1
+    33a4:	c4 c1 75 fe 0c 88    	vpaddd (%r8,%rcx,4),%ymm1,%ymm1
+    33aa:	c4 c1 7c 11 0c 88    	vmovups %ymm1,(%r8,%rcx,4)
+    33b0:	c4 c2 7d 40 4c 89 20 	vpmulld 0x20(%r9,%rcx,4),%ymm0,%ymm1
+    33b7:	c4 c1 75 fe 4c 88 20 	vpaddd 0x20(%r8,%rcx,4),%ymm1,%ymm1
+    33be:	c4 c1 7c 11 4c 88 20 	vmovups %ymm1,0x20(%r8,%rcx,4)
+    33c5:	c4 c2 7d 40 4c 89 40 	vpmulld 0x40(%r9,%rcx,4),%ymm0,%ymm1
+    33cc:	c4 c1 75 fe 4c 88 40 	vpaddd 0x40(%r8,%rcx,4),%ymm1,%ymm1
+    33d3:	c4 c1 7c 11 4c 88 40 	vmovups %ymm1,0x40(%r8,%rcx,4)
+    33da:	c4 c2 7d 40 4c 89 60 	vpmulld 0x60(%r9,%rcx,4),%ymm0,%ymm1
+    33e1:	c4 c1 75 fe 4c 88 60 	vpaddd 0x60(%r8,%rcx,4),%ymm1,%ymm1
+    33e8:	c4 c1 7c 11 4c 88 60 	vmovups %ymm1,0x60(%r8,%rcx,4)
+    33f8:	c4 c1 f9 6e c2       	vmovq  %r10,%xmm0
+    33fd:	c5 f9 62 c0          	vpunpckldq %xmm0,%xmm0,%xmm0
+    3401:	c4 e2 7d 59 c8       	vpbroadcastq %xmm0,%ymm1
+    3406:	c4 c2 75 40 04 89    	vpmulld (%r9,%rcx,4),%ymm1,%ymm0
+    340c:	c4 c1 7d fe 04 88    	vpaddd (%r8,%rcx,4),%ymm0,%ymm0
+    3412:	c4 c1 7c 11 04 88    	vmovups %ymm0,(%r8,%rcx,4)
+    3618:	0f 80 9d 04 00 00    	jo     3abb <h1rattleslicewrapping::main+0xaab>
+    3705:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3709:	c4 c1 78 11 84 24 20 	vmovups %xmm0,0x420(%r12)
+    384b:	c5 fb 10 51 10       	vmovsd 0x10(%rcx),%xmm2
+    3850:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3854:	c5 fb 10 49 18       	vmovsd 0x18(%rcx),%xmm1
+    386c:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    3871:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    3875:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    387a:	c5 fc 11 04 8e       	vmovups %ymm0,(%rsi,%rcx,4)
+    388b:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    3890:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    3894:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3899:	c5 fc 11 04 8a       	vmovups %ymm0,(%rdx,%rcx,4)
+    38aa:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    38af:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    38b3:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0

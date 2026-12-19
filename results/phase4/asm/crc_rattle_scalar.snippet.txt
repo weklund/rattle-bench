@@ -1,0 +1,40 @@
+    3080:	c5 fc 10 41 10       	vmovups 0x10(%rcx),%ymm0
+    30a7:	c4 e1 f9 6e ce       	vmovq  %rsi,%xmm1
+    30ac:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    30b1:	c5 f5 fc c8          	vpaddb %ymm0,%ymm1,%ymm1
+    30b5:	c5 fc 11 0c 0b       	vmovups %ymm1,(%rbx,%rcx,1)
+    30c9:	c4 e1 f9 6e ce       	vmovq  %rsi,%xmm1
+    30ce:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    30d3:	c5 f5 fc c8          	vpaddb %ymm0,%ymm1,%ymm1
+    30d7:	c5 fc 11 4c 0b 20    	vmovups %ymm1,0x20(%rbx,%rcx,1)
+    30ec:	c4 e1 f9 6e ce       	vmovq  %rsi,%xmm1
+    30f1:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    30f6:	c5 f5 fc c8          	vpaddb %ymm0,%ymm1,%ymm1
+    30fa:	c5 fc 11 4c 0b 40    	vmovups %ymm1,0x40(%rbx,%rcx,1)
+    310e:	c4 e1 f9 6e ca       	vmovq  %rdx,%xmm1
+    3113:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3118:	c5 f5 fc c8          	vpaddb %ymm0,%ymm1,%ymm1
+    311c:	c5 fc 11 4c 0b 60    	vmovups %ymm1,0x60(%rbx,%rcx,1)
+    3147:	c5 fc 10 4a 10       	vmovups 0x10(%rdx),%ymm1
+    315e:	c4 e1 f9 6e c2       	vmovq  %rdx,%xmm0
+    3163:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+    3168:	c5 fd fc c1          	vpaddb %ymm1,%ymm0,%ymm0
+    316c:	c5 fc 11 04 0b       	vmovups %ymm0,(%rbx,%rcx,1)
+    3347:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    334b:	c4 c1 78 11 84 24 20 	vmovups %xmm0,0x420(%r12)
+    3695:	c5 fc 10 0c 24       	vmovups (%rsp),%ymm1
+    369a:	c5 fc 10 44 24 20    	vmovups 0x20(%rsp),%ymm0
+    36a0:	c5 fc 11 8c 24 20 01 	vmovups %ymm1,0x120(%rsp)
+    36a9:	c5 fc 11 84 24 40 01 	vmovups %ymm0,0x140(%rsp)
+    36b2:	c5 fc 10 4c 24 40    	vmovups 0x40(%rsp),%ymm1
+    36b8:	c5 fc 10 44 24 60    	vmovups 0x60(%rsp),%ymm0
+    36be:	c5 fc 11 8c 24 60 01 	vmovups %ymm1,0x160(%rsp)
+    36c7:	c5 fc 11 84 24 80 01 	vmovups %ymm0,0x180(%rsp)
+    36d0:	c5 fc 10 8c 24 80 00 	vmovups 0x80(%rsp),%ymm1
+    36d9:	c5 fc 10 84 24 a0 00 	vmovups 0xa0(%rsp),%ymm0
+    36e2:	c5 fc 11 8c 24 a0 01 	vmovups %ymm1,0x1a0(%rsp)
+    36eb:	c5 fc 11 84 24 c0 01 	vmovups %ymm0,0x1c0(%rsp)
+    36f4:	c5 fc 10 8c 24 c0 00 	vmovups 0xc0(%rsp),%ymm1
+    36fd:	c5 fc 10 84 24 e0 00 	vmovups 0xe0(%rsp),%ymm0
+    3706:	c5 fc 11 8c 24 e0 01 	vmovups %ymm1,0x1e0(%rsp)
+    370f:	c5 fc 11 84 24 00 02 	vmovups %ymm0,0x200(%rsp)

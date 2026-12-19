@@ -1,0 +1,56 @@
+//! Two-row Levenshtein distance, 2048 x 2048 ASCII.
+#![targets("x86_64-linux")]
+
+const N: usize = 2048;
+
+fn distance(a: &[u8], b: &[u8]) -> i32
+    requires { (length a.now ≡ types.N) × (length b.now ≡ types.N) }
+{
+    let mut prev = vec![0i32; N + 1];
+    let mut cur = vec![0i32; N + 1];
+    let mut j = 0;
+    while j <= N {
+        prev[j] = j as i32;
+        j += 1;
+    }
+    let mut i = 1;
+    while i <= N {
+        cur[0] = i as i32;
+        let ca = a[i - 1];
+        j = 1;
+        while j <= N {
+            let cost = if ca == b[j - 1] { 0 } else { 1 };
+            let del = prev[j] + 1;
+            let ins = cur[j - 1] + 1;
+            let sub = prev[j - 1] + cost;
+            let mut best = del;
+            if ins < best { best = ins; }
+            if sub < best { best = sub; }
+            cur[j] = best;
+            j += 1;
+        }
+        let mut t = 0;
+        while t <= N {
+            prev[t] = cur[t];
+            t += 1;
+        }
+        i += 1;
+    }
+    prev[N]
+}
+
+#[unconfined]
+fn main() {
+    let mut a = vec![0u8; N];
+    let mut b = vec![0u8; N];
+    let mut i = 0;
+    while i < N {
+        a[i] = b'a' + (i % 7) as u8;
+        b[i] = b'a' + ((i * 3 + 1) % 7) as u8;
+        i += 1;
+    }
+    let start = std::time::Instant::now();
+    let d = distance(&a, &b);
+    let ns = start.elapsed().as_nanos();
+    println!("{d} {ns}");
+}

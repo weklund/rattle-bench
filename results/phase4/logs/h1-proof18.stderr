@@ -1,0 +1,46 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after `only`, `grind only (…)`: it then reads no others
+  --> phase4_h1/proofs/Lib.antt:43:3
+   |
+43 |   grind (
+   |   ^^^^^^^
+      `grind` stopped at its own limit of splits in one case, past which no list or tree is split, so the goal may hold
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+
+error: `at_replicate` was not used so far: list it with the arguments that you mean, or list another lemma; to apply it backward from the goal, try `search` with it
+  --> phase4_h1/proofs/Lib.antt:54:3
+   |
+54 |   grind (length-set, get_elem?-set_same, get_elem?-set_other, at_replicate)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` found no proof of `0 + negative_part item ≤ positive_part item + 0`. It did not look into every instance of a hypothesis that holds for all values of a variable. Up to there it found no term at which to take `at_replicate`
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Prim.Native.Nat use ◌+◌, ◌≤◌; from RattleIntegers.Integer use negative_part, positive_part)
+
+error: `at_replicate` was not used so far: list it with the arguments that you mean, or list another lemma; to apply it backward from the goal, try `search` with it
+  --> phase4_h1/proofs/Lib.antt:59:3
+   |
+59 |   grind (known.loop-i.invariant, at_replicate)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` found no proof of `0 + negative_part item ≤ positive_part item + 0`. It did not look into every instance of a hypothesis that holds for all values of a variable. Up to there it found no term at which to take `at_replicate`
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Prim.Native.Nat use ◌+◌, ◌≤◌; from RattleIntegers.Integer use negative_part, positive_part)
+
+found 3 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.574s, Critical Path: 3.45s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

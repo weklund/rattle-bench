@@ -1,0 +1,40 @@
+    3404:	c4 c1 7b 10 4a 18    	vmovsd 0x18(%r10),%xmm1
+    3418:	c4 c1 f9 6e c1       	vmovq  %r9,%xmm0
+    341d:	c5 f9 70 c0 00       	vpshufd $0x0,%xmm0,%xmm0
+    3422:	c5 f9 fe c1          	vpaddd %xmm1,%xmm0,%xmm0
+    342f:	c4 a1 7b 11 44 8b 08 	vmovsd %xmm0,0x8(%rbx,%r9,4)
+    346c:	c4 c1 7c 10 4a 10    	vmovups 0x10(%r10),%ymm1
+    3472:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    3477:	c5 f9 62 c0          	vpunpckldq %xmm0,%xmm0,%xmm0
+    347b:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+    3480:	c5 fd fe c1          	vpaddd %ymm1,%ymm0,%ymm0
+    3484:	c4 a1 7c 11 04 83    	vmovups %ymm0,(%rbx,%r8,4)
+    349c:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    34a1:	c5 f9 62 c0          	vpunpckldq %xmm0,%xmm0,%xmm0
+    34a5:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+    34aa:	c5 fd fe c1          	vpaddd %ymm1,%ymm0,%ymm0
+    34ae:	c4 a1 7c 11 44 9b e0 	vmovups %ymm0,-0x20(%rbx,%r11,4)
+    3c91:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3c95:	c4 c1 78 11 85 20 04 	vmovups %xmm0,0x420(%r13)
+    3da9:	c4 c1 7c 10 40 10    	vmovups 0x10(%r8),%ymm0
+    3dbf:	c4 c1 f9 6e c8       	vmovq  %r8,%xmm1
+    3dc4:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    3dc8:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3dcd:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    3dd1:	c4 a1 7c 11 0c 83    	vmovups %ymm1,(%rbx,%r8,4)
+    3ddb:	c4 c1 f9 6e ca       	vmovq  %r10,%xmm1
+    3de0:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    3de4:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3de9:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    3ded:	c4 a1 7c 11 4c 83 20 	vmovups %ymm1,0x20(%rbx,%r8,4)
+    3df8:	c4 c1 f9 6e ca       	vmovq  %r10,%xmm1
+    3dfd:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    3e01:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3e06:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    3e0a:	c4 a1 7c 11 4c 83 40 	vmovups %ymm1,0x40(%rbx,%r8,4)
+    3e15:	c4 c1 f9 6e ca       	vmovq  %r10,%xmm1
+    3e1a:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    3e1e:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3e23:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    3e27:	c4 a1 7c 11 4c 83 60 	vmovups %ymm1,0x60(%rbx,%r8,4)
+    419f:	c5 fc 10 2a          	vmovups (%rdx),%ymm5

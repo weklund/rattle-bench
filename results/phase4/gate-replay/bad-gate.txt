@@ -1,0 +1,25 @@
+{
+  "ok": false,
+  "failures": [
+    {
+      "gate": "outputs_correct",
+      "value": 1,
+      "threshold": 0
+    },
+    {
+      "gate": "repeats_headline",
+      "value": 3,
+      "threshold": 10
+    },
+    {
+      "gate": "corpus_hashes",
+      "value": 2,
+      "threshold": 0
+    }
+  ],
+  "record": {
+    "mismatches": 1,
+    "repeats": 3,
+    "hash_failures": 2
+  }
+}

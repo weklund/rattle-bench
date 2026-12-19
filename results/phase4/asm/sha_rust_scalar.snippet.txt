@@ -1,0 +1,40 @@
+0000000000010590 <_RINvNtNtCs6ZjlLoI6YmX_3std3sys9backtrace28___rust_begin_short_backtraceFEuuECsl46NvZ25V8l_13sha256_scalar>:
+00000000000105a0 <_RINvNvMs2_NtCscHgRw1M2fX5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsl46NvZ25V8l_13sha256_scalar>:
+   105aa:	72 4b                	jb     105f7 <_RINvNvMs2_NtCscHgRw1M2fX5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsl46NvZ25V8l_13sha256_scalar+0x57>
+   105d8:	e8 93 0c 00 00       	call   11270 <_RNvMs5_NtCscHgRw1M2fX5_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsl46NvZ25V8l_13sha256_scalar>
+   105e1:	74 1b                	je     105fe <_RINvNvMs2_NtCscHgRw1M2fX5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsl46NvZ25V8l_13sha256_scalar+0x5e>
+0000000000010610 <_RNvCsl46NvZ25V8l_13sha256_scalar4main>:
+   10634:	0f 84 7d 0b 00 00    	je     111b7 <_RNvCsl46NvZ25V8l_13sha256_scalar4main+0xba7>
+   1063d:	c5 fd 6f 05 fb 2b ff 	vmovdqa -0xd405(%rip),%ymm0        # 3240 <__abi_tag+0x2f44>
+   1064a:	c4 e2 7d 58 0d 91 2c 	vpbroadcastd -0xd36f(%rip),%ymm1        # 32e4 <__abi_tag+0x2fe8>
+   10653:	c4 e2 7d 58 15 78 2c 	vpbroadcastd -0xd388(%rip),%ymm2        # 32d4 <__abi_tag+0x2fd8>
+   1065c:	c5 fd 6f 1d fc 2b ff 	vmovdqa -0xd404(%rip),%ymm3        # 3260 <__abi_tag+0x2f64>
+   10664:	c4 e2 7d 58 25 8b 2c 	vpbroadcastd -0xd375(%rip),%ymm4        # 32f8 <__abi_tag+0x2ffc>
+   1066d:	c4 e2 7d 58 2d 62 2c 	vpbroadcastd -0xd39e(%rip),%ymm5        # 32d8 <__abi_tag+0x2fdc>
+   10676:	c4 e2 7d 58 35 69 2c 	vpbroadcastd -0xd397(%rip),%ymm6        # 32e8 <__abi_tag+0x2fec>
+   1067f:	c4 e2 7d 58 3d 04 2c 	vpbroadcastd -0xd3fc(%rip),%ymm7        # 328c <__abi_tag+0x2f90>
+   10688:	c4 62 7d 58 05 37 2c 	vpbroadcastd -0xd3c9(%rip),%ymm8        # 32c8 <__abi_tag+0x2fcc>
+   106a0:	c4 62 7d 04 c9       	vpmaddubsw %ymm1,%ymm0,%ymm9
+   106a5:	c5 7d d5 d2          	vpmullw %ymm2,%ymm0,%ymm10
+   106a9:	62 52 65 28 7d d1    	vpermt2b %ymm9,%ymm3,%ymm10
+   106af:	c5 2d fc cc          	vpaddb %ymm4,%ymm10,%ymm9
+   106b3:	c5 2d fc dd          	vpaddb %ymm5,%ymm10,%ymm11
+   106b7:	c5 2d fc e6          	vpaddb %ymm6,%ymm10,%ymm12
+   106bb:	c5 7e 7f 4c 03 a0    	vmovdqu %ymm9,-0x60(%rbx,%rax,1)
+   106c1:	c5 7e 7f 5c 03 c0    	vmovdqu %ymm11,-0x40(%rbx,%rax,1)
+   106c7:	c5 7e 7f 64 03 e0    	vmovdqu %ymm12,-0x20(%rbx,%rax,1)
+   106cd:	c5 2d fc cf          	vpaddb %ymm7,%ymm10,%ymm9
+   106d1:	c5 7e 7f 0c 03       	vmovdqu %ymm9,(%rbx,%rax,1)
+   106d6:	c5 bd ef c0          	vpxor  %ymm0,%ymm8,%ymm0
+   106e4:	75 ba                	jne    106a0 <_RNvCsl46NvZ25V8l_13sha256_scalar4main+0x90>
+   1070b:	0f 84 a6 0a 00 00    	je     111b7 <_RNvCsl46NvZ25V8l_13sha256_scalar4main+0xba7>
+   10769:	eb 1b                	jmp    10786 <_RNvCsl46NvZ25V8l_13sha256_scalar4main+0x176>
+   10784:	74 16                	je     1079c <_RNvCsl46NvZ25V8l_13sha256_scalar4main+0x18c>
+   1078b:	75 e3                	jne    10770 <_RNvCsl46NvZ25V8l_13sha256_scalar4main+0x160>
+   1079a:	eb d4                	jmp    10770 <_RNvCsl46NvZ25V8l_13sha256_scalar4main+0x160>
+   107b1:	0f 84 d8 07 00 00    	je     10f8f <_RNvCsl46NvZ25V8l_13sha256_scalar4main+0x97f>
+   107d6:	c5 fd 6f 05 42 29 ff 	vmovdqa -0xd6be(%rip),%ymm0        # 3120 <__abi_tag+0x2e24>
+   107f1:	c5 f1 ef c9          	vpxor  %xmm1,%xmm1,%xmm1
+   107fc:	c5 fd 6f 15 3c 29 ff 	vmovdqa -0xd6c4(%rip),%ymm2        # 3140 <__abi_tag+0x2e44>
+   10804:	c5 fd 6f 1d 14 2a ff 	vmovdqa -0xd5ec(%rip),%ymm3        # 3220 <__abi_tag+0x2f24>
+   1080c:	c4 e2 7d 5a 25 8b 2c 	vbroadcasti128 -0xd375(%rip),%ymm4        # 34a0 <__abi_tag+0x31a4>

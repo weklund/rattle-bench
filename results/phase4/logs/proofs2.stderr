@@ -1,0 +1,176 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `kernel` has goals that its tactic doesn't prove
+ --> phase4_h1/src/main.rt:7:1
+  |
+7 | fn kernel(a: &[i32], b: &[i32], c: &mut [i32])
+  | ^
+    given loop-i : kernel-loop-i → Type κ
+    given loop-k : kernel-loop-k → Type κ
+    given loop-j : kernel-loop-j → Type κ
+      -- kernel-loop-i is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; }; a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; c-initial : slice-MutSlice-Value ℤ; i : ℕ; i-initial : ℕ; target : Target; }
+      -- kernel-loop-k is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; }; a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; c-initial : slice-MutSlice-Value ℤ; i : ℕ; k : ℕ; k-initial : ℕ; target : Target; }
+      -- kernel-loop-j is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; }; a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; c-initial : slice-MutSlice-Value ℤ; i : ℕ; k : ℕ; aik : ℤ; j : ℕ; j-initial : ℕ; target : Target; }
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; }
+      requires : ⟦(length a.now ≡ types.CELLS) × (length b.now ≡ types.CELLS) × (length c.old ≡ types.CELLS)⟧ where a = args.a, b = args.b, c = args.c
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℤ (λ item. InRange (int_sort i32) item) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℤ (λ item. InRange (int_sort i32) item) args.b.now; c-last_length : length args.c.new ≡ length args.c.old; c-length : (2 * (length args.c.old)) < (address_space target); c-items : EachItem ℤ (λ item. InRange (int_sort i32) item) args.c.old; }
+      loop-i : { c : List ℤ; i : ℕ; c-keeps_length : length loop-i.c ≡ length args.c.old; invariant : kernel.loop-i { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-i.c; new = args.c.new; }; i = loop-i.i; c-initial = args.c; i-initial = 0; target = target; }; }
+      ranges-loop-i : { c-length; c-items; i : loop-i.i < (address_space target); }
+      loop-i-test : { is : loop-i.i < 256; }
+      loop-k : { c : List ℤ; k : ℕ; c-keeps_length : length loop-k.c ≡ length loop-i.c; invariant : kernel.loop-k { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-k.c; new = args.c.new; }; i = loop-i.i; k = loop-k.k; c-initial = { old = loop-i.c; new = args.c.new; }; k-initial = 0; target = target; }; }
+      ranges-loop-k : { c-length; c-items; k : loop-k.k < (address_space target); }
+      loop-k-test : { is : loop-k.k < 256; }
+      element-a : { value : ℤ; is : get_elem? args.a.now ((loop-i.i * 256) + loop-k.k) ≡ Some element-a.value; }
+      ranges-aik : { aik : InRange (int_sort i32) element-a.value; }
+      loop-j : { c : List ℤ; j : ℕ; c-keeps_length : length loop-j.c ≡ length loop-k.c; invariant : kernel.loop-j { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-j.c; new = args.c.new; }; i = loop-i.i; k = loop-k.k; aik = element-a.value; j = loop-j.j; c-initial = { old = loop-k.c; new = args.c.new; }; j-initial = 0; target = target; }; }
+      ranges-loop-j : { c-length; c-items; j : loop-j.j < (address_space target); }
+      loop-j-test : { is : loop-j.j < 256; }
+      element-b : { value : ℤ; is : get_elem? args.b.now ((loop-k.k * 256) + loop-j.j) ≡ Some element-b.value; }
+      ranges-b : { value : InRange (int_sort i32) element-b.value; }
+    goal overflow_mul-c, line 19 : InRange (int_sort i32) (element-a.value *ℤ element-b.value)
+      element-c : { value : ℤ; is : get_elem? loop-j.c ((loop-i.i * 256) + loop-j.j) ≡ Some element-c.value; }
+      ranges-c : { value : InRange (int_sort i32) element-c.value; }
+    goal overflow_add-c, line 19 : InRange (int_sort i32) (element-c.value +ℤ (element-a.value *ℤ element-b.value))
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.h1.crate.needs use kernel-overflow_mul-c-goal
+      pub kernel-overflow_mul-c {𝓁} : kernel-overflow_mul-c-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      kernel-overflow_mul-c known = grind_qf
+
+error: `main` has goals that its tactic doesn't prove
+  --> phase4_h1/src/main.rt:29:1
+   |
+29 | fn main() {
+   | ^
+    given loop-i : main-loop-i → Type κ
+    given loop-i-2 : main-loop-i-2 → Type κ
+      -- main-loop-i is { this-call : ThisCall; args : { }; a : vec-Vec-Value ℤ alloc-Global-Value; a-initial : vec-Vec-Value ℤ alloc-Global-Value; b : vec-Vec-Value ℤ alloc-Global-Value; b-initial : vec-Vec-Value ℤ alloc-Global-Value; c : vec-Vec-Value ℤ alloc-Global-Value; i : ℕ; i-initial : ℕ; target : Target; }
+      -- main-loop-i-2 is { this-call : ThisCall; args : { }; a : vec-Vec-Value ℤ alloc-Global-Value; b : vec-Vec-Value ℤ alloc-Global-Value; c : vec-Vec-Value ℤ alloc-Global-Value; i : ℕ; i-initial : ℕ; start : time-instant-Instant-Value; ns : ℕ; sum : ℤ; sum-initial : ℤ; target : Target; }
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      enter_main : { result : ⊤; }
+      vec!from_zero-a : { result : vec-Vec-Value ℤ alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = pos 0, len = 65536, result = vec!from_zero-a.result; range-facts : vec-Vec-facts ℤ alloc-Global-Value target (λ item. InRange (int_sort i32) item) (λ item. NoFact) vec!from_zero-a.result; }
+      vec!from_zero-b : { result : vec-Vec-Value ℤ alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = pos 0, len = 65536, result = vec!from_zero-b.result; range-facts; }
+      vec!from_zero-c : { result : vec-Vec-Value ℤ alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = pos 0, len = 65536, result = vec!from_zero-c.result; range-facts; }
+      loop-i : { a : vec-Vec-Value ℤ alloc-Global-Value; b : vec-Vec-Value ℤ alloc-Global-Value; i : ℕ; invariant : main.loop-i { this-call = this-call; args = args; a = loop-i.a; b = loop-i.b; c = vec!from_zero-c.result; i = loop-i.i; a-initial = vec!from_zero-a.result; b-initial = vec!from_zero-b.result; i-initial = 0; target = target; }; }
+      ranges-loop-i : { a-facts : vec-Vec-facts ℤ alloc-Global-Value target (λ item. InRange (int_sort i32) item) (λ item. NoFact) loop-i.a; b-facts : vec-Vec-facts ℤ alloc-Global-Value target (λ item. InRange (int_sort i32) item) (λ item. NoFact) loop-i.b; i : loop-i.i < (address_space target); }
+      loop-i-test : { is : loop-i.i < 65536; }
+      borrow-deref_mut : { new : vec-Vec-Value ℤ alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value ℤ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = loop-i.a; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length : (2 * (length deref_mut.result.old)) < (address_space target); range-items : EachItem ℤ (λ item. InRange (int_sort i32) item) deref_mut.result.old; }
+      element-value : { value : ℤ; is : get_elem? deref_mut.result.old loop-i.i ≡ Some element-value.value; }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old loop-i.i (pos (loop-i.i % 256))
+      ranges-returned-a : { a-facts; }
+      borrow-deref_mut-2 : { new : vec-Vec-Value ℤ alloc-Global-Value; }
+      deref_mut-2 : { result : slice-MutSlice-Value ℤ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = loop-i.b; new = borrow-deref_mut-2.new; }, result = deref_mut-2.result; range-last_length; range-length; range-items; }
+      element-value-2 : { value : ℤ; is : get_elem? deref_mut-2.result.old loop-i.i ≡ Some element-value-2.value; }
+      end-value-2 : deref_mut-2.result.new ≡ set deref_mut-2.result.old loop-i.i (pos ((loop-i.i * 3) % 256))
+      ranges-returned-b : { b-facts; }
+      i : { result : ℕ; is : i.result ≡ loop-i.i + 1; range : i.result < (address_space target); }
+      -- no longer known: loop-i-test, borrow-deref_mut, deref_mut, element-value, end-value, ranges-returned-a, borrow-deref_mut-2, deref_mut-2, element-value-2, end-value-2, ranges-returned-b, i
+      loop-i-test : { is : 65536 ≤ loop-i.i; }
+      now-start : { result : time-instant-Instant-Value; }
+      deref : { result : slice-RefSlice-Value ℤ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = loop-i.a; }, result = deref.result; }; range-length; range-items; }
+      deref-2 : { result : slice-RefSlice-Value ℤ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = loop-i.b; }, result = deref-2.result; }; range-length; range-items; }
+      borrow-deref_mut-3 : { new : vec-Vec-Value ℤ alloc-Global-Value; }
+      deref_mut-3 : { result : slice-MutSlice-Value ℤ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = vec!from_zero-c.result; new = borrow-deref_mut-3.new; }, result = deref_mut-3.result; range-last_length; range-length; range-items; }
+      kernel : { result : ⊤; }
+      ranges-returned-c : { c-facts : vec-Vec-facts ℤ alloc-Global-Value target (λ item. InRange (int_sort i32) item) (λ item. NoFact) borrow-deref_mut-3.new; }
+      elapsed : { result : time-Duration-Value; range-invariant : time-Duration-invariant-as-written elapsed.result; }
+      as_nanos-ns : { result : ℕ; ensures : { value : ⟦result ≡ specs.duration.nanos self.now⟧ where self = { now = elapsed.result; }, result = as_nanos-ns.result; }; range : as_nanos-ns.result < (2 ^ 128); }
+      loop-i-2 : { i : ℕ; sum : ℤ; invariant : main.loop-i-2 { this-call = this-call; args = args; a = loop-i.a; b = loop-i.b; c = borrow-deref_mut-3.new; i = loop-i-2.i; start = now-start.result; ns = as_nanos-ns.result; sum = loop-i-2.sum; i-initial = 0; sum-initial = pos 0; target = target; }; }
+      ranges-loop-i-2 : { i; sum : InRange (int_sort i64) loop-i-2.sum; }
+      loop-i-2-test : { is : loop-i-2.i < 65536; }
+      deref-3 : { result : slice-RefSlice-Value ℤ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-deref_mut-3.new; }, result = deref-3.result; }; range-length; range-items; }
+      element-value : { value : ℤ; is : get_elem? deref-3.result.now loop-i-2.i ≡ Some element-value.value; }
+      ranges-value : { value : InRange (int_sort i32) element-value.value; }
+    goal overflow_add-sum, line 45 : InRange (int_sort i64) (loop-i-2.sum +ℤ element-value.value)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.h1.crate.needs use main-overflow_add-sum-goal
+      pub main-overflow_add-sum {𝓁} : main-overflow_add-sum-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-overflow_add-sum known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.986s, Critical Path: 2.84s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h2:h2 (0 packages loaded, 0 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase4_h2/BUILD.bazel:3:14: Checking the theorem of //phase4_h2:h2 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h2:h2) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h2 --output bazel-out/k8-fastbuild/bin/phase4_h2/h2.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `loop-j-1` is not a field of record `distance-given` (did you mean `loop-j-2`?) — its fields are `loop-j`, `loop-i`, `loop-j-2`, `loop-t`
+  --> phase4_h2/proofs/Invariants.antt:14:3
+   |
+14 |   loop-j-1 = λ now. (now.j ≤ N + 1) × (length now.b.now ≡ N) × (length now.prev ≡ N + 1) × (length now.cur ≡ N + 1);
+   |   ^^^^^^^^
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_h2:h2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.668s, Critical Path: 1.51s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_utf8:utf8 (1 packages loaded, 0 targets configured)
+Analyzing: target //phase4_utf8:utf8 (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_utf8:utf8 (1 packages loaded, 4 targets configured).
+[7 / 10] [Prepa] Checking the verdict of //phase4_utf8:utf8
+[7 / 10] Checking the verdict of //phase4_utf8:utf8; 1s linux-sandbox
+[8 / 10] [Prepa] RattlePublish phase4_utf8/utf8
+INFO: Found 1 target...
+Target //phase4_utf8:utf8 up-to-date:
+  bazel-bin/phase4_utf8/utf8
+INFO: Elapsed time: 5.868s, Critical Path: 5.71s
+INFO: 7 processes: 3 action cache hit, 2 internal, 5 linux-sandbox.
+INFO: Build completed successfully, 7 total actions
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_utf8:utf8_plain (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_utf8:utf8_plain (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_utf8:utf8_plain (0 packages loaded, 2 targets configured).
+[7 / 10] [Prepa] Checking the verdict of //phase4_utf8:utf8_plain
+[7 / 10] Checking the verdict of //phase4_utf8:utf8_plain; 1s linux-sandbox
+[8 / 10] [Prepa] RattlePublish phase4_utf8/utf8_plain
+INFO: Found 1 target...
+Target //phase4_utf8:utf8_plain up-to-date:
+  bazel-bin/phase4_utf8/utf8_plain
+INFO: Elapsed time: 4.617s, Critical Path: 4.46s
+INFO: 7 processes: 3 action cache hit, 2 internal, 5 linux-sandbox.
+INFO: Build completed successfully, 7 total actions

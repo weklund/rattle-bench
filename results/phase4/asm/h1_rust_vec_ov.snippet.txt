@@ -1,0 +1,40 @@
+   10285:	c5 fd 6f 05 d3 2d ff 	vmovdqa -0xd22d(%rip),%ymm0        # 3060 <__abi_tag+0x2d64>
+   10292:	c4 e2 7d 58 0d ed 2e 	vpbroadcastd -0xd113(%rip),%ymm1        # 3188 <__abi_tag+0x2e8c>
+   1029b:	c4 e2 7d 58 15 bc 2e 	vpbroadcastd -0xd144(%rip),%ymm2        # 3160 <__abi_tag+0x2e64>
+   102a4:	c4 e2 7d 58 1d d7 2e 	vpbroadcastd -0xd129(%rip),%ymm3        # 3184 <__abi_tag+0x2e88>
+   102ad:	c4 e2 7d 58 25 76 2e 	vpbroadcastd -0xd18a(%rip),%ymm4        # 312c <__abi_tag+0x2e30>
+   102b6:	c4 e2 7d 58 2d d5 2e 	vpbroadcastd -0xd12b(%rip),%ymm5        # 3194 <__abi_tag+0x2e98>
+   102bf:	c4 e2 7d 58 35 d8 2e 	vpbroadcastd -0xd128(%rip),%ymm6        # 31a0 <__abi_tag+0x2ea4>
+   102c8:	c4 e2 7d 58 3d ab 2e 	vpbroadcastd -0xd155(%rip),%ymm7        # 317c <__abi_tag+0x2e80>
+   102d1:	c4 62 7d 58 05 5a 2e 	vpbroadcastd -0xd1a6(%rip),%ymm8        # 3134 <__abi_tag+0x2e38>
+   102da:	c4 62 7d 58 0d c5 2e 	vpbroadcastd -0xd13b(%rip),%ymm9        # 31a8 <__abi_tag+0x2eac>
+   102e3:	c4 62 7d 58 15 70 2e 	vpbroadcastd -0xd190(%rip),%ymm10        # 315c <__abi_tag+0x2e60>
+   102ec:	c4 62 7d 58 1d 8b 2e 	vpbroadcastd -0xd175(%rip),%ymm11        # 3180 <__abi_tag+0x2e84>
+   102f5:	c4 62 7d 58 25 22 2e 	vpbroadcastd -0xd1de(%rip),%ymm12        # 3120 <__abi_tag+0x2e24>
+   102fe:	c4 62 7d 58 2d 5d 2e 	vpbroadcastd -0xd1a3(%rip),%ymm13        # 3164 <__abi_tag+0x2e68>
+   10307:	c4 62 7d 58 35 94 2e 	vpbroadcastd -0xd16c(%rip),%ymm14        # 31a4 <__abi_tag+0x2ea8>
+   10310:	c5 7d fe f9          	vpaddd %ymm1,%ymm0,%ymm15
+   10314:	62 e1 7d 28 fe c2    	vpaddd %ymm2,%ymm0,%ymm16
+   1031a:	62 e1 7d 28 fe cb    	vpaddd %ymm3,%ymm0,%ymm17
+   10320:	62 e1 fd 28 db d4    	vpandq %ymm4,%ymm0,%ymm18
+   10326:	c5 05 db fc          	vpand  %ymm4,%ymm15,%ymm15
+   1032a:	62 e1 fd 20 db c4    	vpandq %ymm4,%ymm16,%ymm16
+   10330:	62 e1 f5 20 db cc    	vpandq %ymm4,%ymm17,%ymm17
+   10336:	62 e1 fe 28 7f 54 83 	vmovdqu64 %ymm18,-0xe0(%rbx,%rax,4)
+   1033e:	c5 7e 7f bc 83 40 ff 	vmovdqu %ymm15,-0xc0(%rbx,%rax,4)
+   10347:	62 e1 fe 28 7f 44 83 	vmovdqu64 %ymm16,-0xa0(%rbx,%rax,4)
+   1034f:	62 e1 fe 28 7f 4c 83 	vmovdqu64 %ymm17,-0x80(%rbx,%rax,4)
+   10357:	c5 7d fe f8          	vpaddd %ymm0,%ymm0,%ymm15
+   1035b:	c5 05 fe f8          	vpaddd %ymm0,%ymm15,%ymm15
+   1035f:	62 e1 05 28 fe c3    	vpaddd %ymm3,%ymm15,%ymm16
+   10365:	62 e1 05 28 fe cd    	vpaddd %ymm5,%ymm15,%ymm17
+   1036b:	62 e1 05 28 fe d6    	vpaddd %ymm6,%ymm15,%ymm18
+   10371:	62 e1 85 28 db dc    	vpandq %ymm4,%ymm15,%ymm19
+   10377:	62 e1 fd 20 db c4    	vpandq %ymm4,%ymm16,%ymm16
+   1037d:	62 e1 f5 20 db cc    	vpandq %ymm4,%ymm17,%ymm17
+   10383:	62 e1 ed 20 db d4    	vpandq %ymm4,%ymm18,%ymm18
+   10389:	62 c1 fe 28 7f 5c 86 	vmovdqu64 %ymm19,-0xe0(%r14,%rax,4)
+   10391:	62 c1 fe 28 7f 44 86 	vmovdqu64 %ymm16,-0xc0(%r14,%rax,4)
+   10399:	62 c1 fe 28 7f 4c 86 	vmovdqu64 %ymm17,-0xa0(%r14,%rax,4)
+   103a1:	62 c1 fe 28 7f 54 86 	vmovdqu64 %ymm18,-0x80(%r14,%rax,4)
+   103a9:	62 e1 7d 28 fe c7    	vpaddd %ymm7,%ymm0,%ymm16

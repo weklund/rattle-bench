@@ -1,0 +1,173 @@
+from RattleGenerated.Prelude use ThisTarget, ◌≢◌
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.core.specs.Lemmas.Lists use at_replicate
+from Rattle.h1.specs use at_most, bounded, byte, bytes, partial, sums
+from RattleChecker.Goals.EachItem {0} use EachItem
+from native.List use get_elem?, length, length-replicate, length-set, replicate, set
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌<◌, ◌≤◌
+from RattleIntegers.Integer use ℤ, pos, ◌≤ℤ◌
+from std.List use List, [], ◌∷◌
+from std.Option use some, some-injective
+from native.Decide use ℕ_discrete
+from std.Logic use inl, inr
+from std.Path use ap, refl, subst, sym, transport, ◌∙◌, ◌≡◌
+
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.h1.crate.needs use
+  kernel-loop-j-preserved-goal,
+  main-kernel-requires-goal,
+  main-loop-i-init-goal,
+  main-loop-i-preserved-goal
+
+pub get_elem?-set_same : (list : List ℤ) (index : ℕ) (a : ℤ)
+    → index < length list
+    → get_elem? (set list index a) index ≡ some a
+get_elem?-set_same [] index _ inside = absurd omega
+get_elem?-set_same (_ ∷ _) zero _ _ = refl
+get_elem?-set_same (_ ∷ rest) (suc index) a inside = get_elem?-set_same rest index a omega
+
+pub get_elem?-set_other : (list : List ℤ) (index other : ℕ) (a : ℤ)
+    → index ≢ other
+    → get_elem? (set list index a) other ≡ get_elem? list other
+get_elem?-set_other [] _ _ _ _ = refl
+get_elem?-set_other (_ ∷ _) zero zero _ differ = absurd (differ refl)
+get_elem?-set_other (_ ∷ _) zero (suc _) _ _ = refl
+get_elem?-set_other (_ ∷ _) (suc _) zero _ _ = refl
+get_elem?-set_other (_ ∷ rest) (suc index) (suc other) a differ =
+    get_elem?-set_other rest index other a λ same. differ (ap suc same)
+
+pub read_zero : (items : List ℤ) (index : ℕ) (item : ℤ)
+    → items ≡ replicate 65536 (pos 0)
+    → index < 65536
+    → get_elem? items index ≡ some item
+    → item ≡ pos 0
+read_zero items index item same below found =
+  let at = subst (λ xs. get_elem? xs index ≡ some (pos 0)) (sym same) (at_replicate 65536 index (pos 0) below) in
+  some-injective item (pos 0) (sym found ∙ at)
+
+pub zero_bounds : (item : ℤ) → item ≡ pos 0 → (pos 0 ≤ℤ item) × (item ≤ℤ pos 0)
+zero_bounds item same = subst (λ v. (pos 0 ≤ℤ v) × (v ≤ℤ pos 0)) (sym same) (grind_qf, grind_qf)
+
+pub zeros_at_most : (items : List ℤ) (index : ℕ)
+    → items ≡ replicate 65536 (pos 0)
+    → index < 65536
+    → at_most items index (pos 0)
+zeros_at_most items index same below item found =
+  zero_bounds item (read_zero items index item same below found)
+
+pub below_length : (items : List ℤ) (index : ℕ) (item : ℤ)
+    → get_elem? items index ≡ some item
+    → index < length items
+below_length [] index item found = absurd (grind_qf found)
+below_length (_ ∷ _) zero _ _ = grind_qf
+below_length (_ ∷ rest) (suc index) item found = omega only (below_length rest index item found)
+
+pub zeros_sums : (items : List ℤ) → items ≡ replicate 65536 (pos 0) → sums items
+zeros_sums items same index item found =
+  let len : length items ≡ 65536 = subst (λ xs. length xs ≡ 65536) (sym same) (length-replicate 65536 (pos 0)) in
+  let below : index < 65536 = subst (λ n. index < n) len (below_length items index item found) in
+  let is = read_zero items index item same below found in
+  subst bounded (sym is) (grind_qf, grind_qf)
+
+pub widen_zero : (items : List ℤ) (index : ℕ) (limit : ℤ)
+    → at_most items index (pos 0)
+    → pos 0 ≤ℤ limit
+    → at_most items index limit
+widen_zero items index limit small nonneg item found =
+  let (low, high) = small item found in
+  (low, grind only (high, nonneg))
+
+pub zeros_partial : (items : List ℤ) → items ≡ replicate 65536 (pos 0) → partial 0 0 0 items
+zeros_partial items same =
+  ( zeros_sums items same
+  , λ _ .
+      ( (λ row col row_lt col_lt .
+          widen_zero items (row * 256 + col) (pos 16646400)
+            (zeros_at_most items (row * 256 + col) same (omega only (row_lt, col_lt)))
+            grind_qf)
+      , (λ col col_lt .
+          widen_zero items (0 * 256 + col) (pos ((0 + 1) * 65025))
+            (zeros_at_most items (0 * 256 + col) same (omega only col_lt))
+            grind_qf)
+      , (λ col _ col_lt .
+          zeros_at_most items (0 * 256 + col) same (omega only col_lt))
+      , (λ row col _ row_lt col_lt .
+          zeros_at_most items (row * 256 + col) same (omega only (row_lt, col_lt)))
+      )
+  )
+
+pub kernel-loop-j-preserved {𝓁} : kernel-loop-j-preserved-goal {𝓁}
+kernel-loop-j-preserved known =
+  grind (length-set known.loop-j.c, get_elem?-set_same, get_elem?-set_other)
+
+pub main-loop-i-init {𝓁} : main-loop-i-init-goal {𝓁}
+main-loop-i-init known =
+  ( grind_qf
+  , known.vec!from_zero-a.ensures.len
+  , known.vec!from_zero-b.ensures.len
+  , known.vec!from_zero-c.ensures.len
+  , λ _ below. absurd (omega only below)
+  , zeros_partial known.vec!from_zero-c.result known.vec!from_zero-c.ensures.elements
+  )
+
+pub main-loop-i-preserved {𝓁} : main-loop-i-preserved-goal {𝓁}
+main-loop-i-preserved known =
+  let inv = known.loop-i.invariant in
+  let a_eq = sym known.deref_mut.ensures.after ∙ known.end-value ∙ ap (λ xs. set xs known.loop-i.i (pos (known.loop-i.i % 256))) known.deref_mut.ensures.before in
+  let b_eq = sym known.deref_mut-2.ensures.after ∙ known.end-value-2 ∙ ap (λ xs. set xs known.loop-i.i (pos (known.loop-i.i * 3 % 256))) known.deref_mut-2.ensures.before in
+  ( omega only (known.i.is, known.loop-i-test)
+  , subst (λ xs. length xs ≡ 65536) (sym a_eq) (length-set known.loop-i.a known.loop-i.i (pos (known.loop-i.i % 256)) ∙ inv.1)
+  , subst (λ xs. length xs ≡ 65536) (sym b_eq) (length-set known.loop-i.b known.loop-i.i (pos (known.loop-i.i * 3 % 256)) ∙ inv.2)
+  , inv.3
+  , λ index below.
+      ( (λ item found.
+          let found_a = subst (λ xs. get_elem? xs index ≡ some item) a_eq found in
+          elim (ℕ_discrete index known.loop-i.i) [
+            Prim.yes same ↦
+              let at_i = subst (λ n. get_elem? (set known.loop-i.a known.loop-i.i (pos (known.loop-i.i % 256))) n ≡ some item) same found_a in
+              let wrote = some-injective item (pos (known.loop-i.i % 256)) (sym at_i ∙ get_elem?-set_same known.loop-i.a known.loop-i.i (pos (known.loop-i.i % 256)) (omega only (known.loop-i-test, inv.1))) in
+              subst byte (sym wrote) (grind_qf, omega)
+          | Prim.no differ ↦
+              let old_a = sym (get_elem?-set_other known.loop-i.a known.loop-i.i index (pos (known.loop-i.i % 256)) (λ eq. differ (sym eq))) ∙ found_a in
+              let earlier : index < known.loop-i.i = omega only (below, known.i.is, differ) in
+              (inv.4 index earlier).0 item old_a
+          ])
+      , (λ item found.
+          let found_b = subst (λ xs. get_elem? xs index ≡ some item) b_eq found in
+          elim (ℕ_discrete index known.loop-i.i) [
+            Prim.yes same ↦
+              let at_i = subst (λ n. get_elem? (set known.loop-i.b known.loop-i.i (pos (known.loop-i.i * 3 % 256))) n ≡ some item) same found_b in
+              let wrote = some-injective item (pos (known.loop-i.i * 3 % 256)) (sym at_i ∙ get_elem?-set_same known.loop-i.b known.loop-i.i (pos (known.loop-i.i * 3 % 256)) (omega only (known.loop-i-test, inv.2))) in
+              subst byte (sym wrote) (grind_qf, omega)
+          | Prim.no differ ↦
+              let old_b = sym (get_elem?-set_other known.loop-i.b known.loop-i.i index (pos (known.loop-i.i * 3 % 256)) (λ eq. differ (sym eq))) ∙ found_b in
+              let earlier : index < known.loop-i.i = omega only (below, known.i.is, differ) in
+              (inv.4 index earlier).1 item old_b
+          ])
+      )
+  , inv.5
+  )
+
+pub main-kernel-requires {𝓁} : main-kernel-requires-goal {𝓁}
+main-kernel-requires known =
+  let inv = known.loop-i.invariant in
+  let a_eq = known.deref.ensures.value in
+  let b_eq = known.deref-2.ensures.value in
+  let c_eq = known.deref_mut-3.ensures.before in
+  let full : known.loop-i.i ≡ 65536 = omega only (inv.0, known.loop-i-test) in
+  ( subst (λ xs. length xs ≡ 65536) (sym a_eq) inv.1
+  , subst (λ xs. length xs ≡ 65536) (sym b_eq) inv.2
+  , subst (λ xs. length xs ≡ 65536) (sym c_eq) inv.3
+  , λ index item found.
+      let found_a = subst (λ xs. get_elem? xs index ≡ some item) a_eq found in
+      let below = below_length known.loop-i.a index item found_a in
+      let earlier : index < known.loop-i.i = omega only (below, inv.1, full) in
+      (inv.4 index earlier).0 item found_a
+  , λ index item found.
+      let found_b = subst (λ xs. get_elem? xs index ≡ some item) b_eq found in
+      let below = below_length known.loop-i.b index item found_b in
+      let earlier : index < known.loop-i.i = omega only (below, inv.2, full) in
+      (inv.4 index earlier).1 item found_b
+  , subst (partial 0 0 0) (sym c_eq) inv.5
+  )
