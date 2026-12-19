@@ -1,0 +1,14 @@
+preparing streams
+rattle-assembly-proved compress-zlib encode
+rattle-assembly-proved decompress-zlib libdeflate-gcc
+rattle-faster compress-zlib encode
+rattle-faster decompress-zlib libdeflate-gcc
+rattle-assembly compress-zlib encode
+rattle-assembly decompress-zlib libdeflate-gcc
+libdeflate-gcc compress-zlib encode
+libdeflate-gcc decompress-zlib libdeflate-gcc
+libdeflate-clang compress-zlib encode
+libdeflate-clang decompress-zlib libdeflate-gcc
+zlib-rs compress-zlib encode
+zlib-rs decompress-zlib libdeflate-gcc
+wrote /workspace/results/phase3a/raw/experiment-d1.csv

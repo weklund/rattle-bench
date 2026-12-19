@@ -1,0 +1,35 @@
+    305b:	mov    %rax,%rbp
+    305e:	mov    %rdx,0xf0(%rsp)
+    3066:	xor    %edi,%edi
+    3068:	mov    $0x100000,%esi
+    306d:	call   3800 <std::vec::reusing::from_zero#98759601ca0fa869>
+    3072:	mov    %rax,%rbx
+    3075:	mov    %rdx,0xf8(%rsp)
+    307d:	mov    %rcx,%r12
+    3080:	movabs $0x51d07eae2f8151d1,%r11
+    308a:	mov    $0xc0ffee01,%edx
+    308f:	xor    %r9d,%r9d
+    3092:	cmp    $0xffffc,%r9
+    3099:	jae    31c8 <prefix::main+0x1b8>
+    309f:	mov    %rdx,%r8
+    30a2:	shl    $0xd,%r8
+    30a6:	xor    %r8,%rdx
+
+----
+
+    3194:	mov    %rdx,%r10
+    3197:	sub    %r8,%r10
+    319a:	shr    $0x1,%r10
+    319e:	add    %r10,%r8
+    31a1:	shr    $0x6,%r8
+    31a5:	imul   $0x61,%r8,%r10
+    31a9:	mov    %rdx,%r8
+    31ac:	sub    %r10,%r8
+    31af:	inc    %r8
+    31b2:	mov    %r8,0x18(%rbp,%r9,8)
+    31b7:	add    $0x4,%r9
+    31bb:	cmp    $0xffffc,%r9
+    31c2:	jb     309f <prefix::main+0x8f>
+    31c8:	movabs $0x51d07eae2f8151d1,%r11
+    31d2:	mov    %rdx,%r8
+    31d5:	shl    $0xd,%r8

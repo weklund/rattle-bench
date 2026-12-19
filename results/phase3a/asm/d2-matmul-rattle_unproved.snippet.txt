@@ -1,0 +1,35 @@
+    60ca:	mov    $0x9000,%edi
+    60cf:	vzeroupper
+    60d2:	call   6910 <std::vec::reusing::from_zero#f4cbb924e4609890>
+    60d7:	mov    %rax,%rbp
+    60da:	mov    %rdx,0x160(%rsp)
+    60e2:	lea    0x807(%rip),%rcx        # 68f0 <matmul::main+0x8e0>
+    60e9:	vmovsd 0x10(%rcx),%xmm2
+    60ee:	vmovsd 0x18(%rcx),%xmm1
+    60f3:	vmovups 0x10(%rcx),%xmm3
+    60f8:	movabs $0x28f5c28f5c28f5d,%r10
+    6102:	xor    %ecx,%ecx
+    6104:	cmp    $0x8ffc,%rcx
+    610b:	jae    6250 <matmul::main+0x240>
+    6111:	mov    %rcx,%r8
+    6114:	shl    $0x4,%r8
+    6118:	add    %rcx,%r8
+
+----
+
+    6212:	vmovsd %xmm0,0x18(%r12,%rcx,8)
+    6219:	add    $0x5e,%r9
+    621d:	mov    %r9,%rdx
+    6220:	mulx   %r10,%r8,%r8
+    6225:	imul   $0x64,%r8,%r8
+    6229:	sub    %r8,%r9
+    622c:	vxorps %xmm0,%xmm0,%xmm0
+    6230:	vcvtsi2sd %r9,%xmm0,%xmm0
+    6235:	vdivsd %xmm1,%xmm0,%xmm0
+    6239:	vmovsd %xmm0,0x18(%rbx,%rcx,8)
+    623f:	add    $0x4,%rcx
+    6243:	cmp    $0x8ffc,%rcx
+    624a:	jb     6111 <matmul::main+0x101>
+    6250:	movabs $0x28f5c28f5c28f5c3,%r10
+    625a:	mov    %rcx,%r8
+    625d:	shl    $0x4,%r8

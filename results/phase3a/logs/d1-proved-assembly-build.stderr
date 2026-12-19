@@ -1,0 +1,126 @@
+2026/12/19 15:34:48 Downloading https://releases.bazel.build/9.3.1/release/bazel-9.3.1-linux-x86_64...
+Extracting Bazel installation...
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (2 packages loaded)
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (6 packages loaded, 6 targets configured)
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (6 packages loaded, 6 targets configured)
+
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (65 packages loaded, 4748 targets configured)
+
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (120 packages loaded, 4750 targets configured)
+
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (171 packages loaded, 7960 targets configured)
+
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (181 packages loaded, 8123 targets configured)
+
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (181 packages loaded, 8123 targets configured)
+
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (181 packages loaded, 8123 targets configured)
+
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (181 packages loaded, 8123 targets configured)
+
+INFO: Analyzed target //examples/zlib/benchmark/drivers/rattle:driver (185 packages loaded, 8420 targets configured).
+[1 / 1] no actions running
+[7 / 119] Running the bodies step of //library/core:core; 0s linux-sandbox ... (3 actions, 2 running)
+[10 / 119] Running the interface step of //library/core:core; 1s linux-sandbox ... (2 actions running)
+[11 / 119] Checking the logic of //bazel:checked_logic; 1s linux-sandbox ... (4 actions, 1 running)
+[11 / 119] Checking the logic of //bazel:checked_logic; 11s linux-sandbox ... (4 actions, 1 running)
+[11 / 119] Checking the logic of //bazel:checked_logic; 17s linux-sandbox ... (4 actions running)
+[22 / 119] Checking the contracts of //library/core:core; 0s linux-sandbox ... (4 actions, 3 running)
+[33 / 119] Checking the contracts of //library/core:core; 1s linux-sandbox ... (4 actions, 3 running)
+[44 / 119] Checking the contracts of //library/core:core; 2s linux-sandbox ... (4 actions, 3 running)
+[45 / 119] Checking the contracts of //library/core:core; 4s linux-sandbox ... (3 actions, 2 running)
+[46 / 119] Checking the contracts of //library/core:core; 7s linux-sandbox ... (2 actions, 1 running)
+[46 / 119] Checking the contracts of //library/core:core; 18s linux-sandbox ... (2 actions, 1 running)
+[46 / 119] Checking the contracts of //library/core:core; 48s linux-sandbox ... (2 actions running)
+[49 / 119] Checking the contracts of //library/global:global; 0s linux-sandbox ... (4 actions, 2 running)
+[52 / 119] Checking the contracts of //library/os:os; 1s linux-sandbox ... (4 actions, 2 running)
+[55 / 119] Checking the contracts of //library/alloc:alloc; 0s linux-sandbox ... (4 actions, 2 running)
+[56 / 119] Checking the contracts of //library/alloc:alloc; 2s linux-sandbox ... (4 actions, 3 running)
+[58 / 119] Checking the contracts of //library/alloc:alloc; 3s linux-sandbox ... (4 actions, 3 running)
+[59 / 119] Checking the contracts of //library/alloc:alloc; 6s linux-sandbox ... (4 actions, 2 running)
+[59 / 119] Checking the contracts of //library/alloc:alloc; 7s linux-sandbox ... (4 actions, 3 running)
+[60 / 119] Checking the contracts of //library/alloc:alloc; 8s linux-sandbox ... (4 actions, 3 running)
+[62 / 119] Checking the theorem of //library/heap:heap; 3s linux-sandbox ... (4 actions, 2 running)
+[63 / 119] Checking the theorem of //library/heap:heap; 5s linux-sandbox ... (4 actions, 2 running)
+[64 / 119] Checking the theorem of //library/heap:heap; 6s linux-sandbox ... (4 actions, 2 running)
+[65 / 119] Checking the theorem of //library/alloc:alloc; 6s linux-sandbox ... (4 actions, 1 running)
+[66 / 119] Checking the theorem of //library/alloc:alloc; 8s linux-sandbox ... (4 actions, 1 running)
+[66 / 119] Checking the theorem of //library/alloc:alloc; 9s linux-sandbox ... (4 actions, 2 running)
+[67 / 119] Checking the contracts of //library/std:std; 10s linux-sandbox ... (4 actions, 1 running)
+[67 / 119] Checking the contracts of //library/std:std; 11s linux-sandbox ... (4 actions, 2 running)
+[68 / 119] Checking the contracts of //library/std:std; 12s linux-sandbox ... (3 actions, 1 running)
+[68 / 119] Checking the contracts of //library/std:std; 23s linux-sandbox ... (3 actions, 1 running)
+[68 / 119] Checking the contracts of //library/std:std; 41s linux-sandbox ... (3 actions, 2 running)
+[69 / 119] Checking the theorem of //library/core:core; 1s linux-sandbox ... (4 actions, 1 running)
+[69 / 119] Checking the theorem of //library/core:core; 12s linux-sandbox ... (4 actions, 1 running)
+[69 / 119] Checking the theorem of //library/core:core; 42s linux-sandbox ... (4 actions, 1 running)
+[69 / 119] Checking the theorem of //library/core:core; 102s linux-sandbox ... (4 actions, 1 running)
+[69 / 119] Checking the theorem of //library/core:core; 162s linux-sandbox ... (4 actions, 1 running)
+[69 / 119] Checking the theorem of //library/core:core; 201s linux-sandbox ... (4 actions, 2 running)
+[69 / 119] Checking the theorem of //library/core:core; 203s linux-sandbox ... (4 actions, 3 running)
+[71 / 119] Checking the theorem of //library/std:std; 1s linux-sandbox ... (4 actions, 1 running)
+[71 / 119] Checking the theorem of //library/std:std; 12s linux-sandbox ... (4 actions, 1 running)
+[71 / 119] Checking the theorem of //library/std:std; 42s linux-sandbox ... (4 actions, 1 running)
+[71 / 119] Checking the theorem of //library/std:std; 103s linux-sandbox ... (4 actions, 1 running)
+[71 / 119] Checking the theorem of //library/std:std; 163s linux-sandbox ... (4 actions, 1 running)
+[71 / 119] Checking the theorem of //library/std:std; 180s linux-sandbox ... (4 actions, 3 running)
+[72 / 119] Checking the theorem of //library/std:std; 182s linux-sandbox ... (3 actions running)
+[73 / 119] Checking the theorem of //library/std:std; 183s linux-sandbox ... (3 actions, 2 running)
+[74 / 119] Checking the typing of //library/core:core; 4s linux-sandbox ... (4 actions, 3 running)
+[75 / 119] Checking the typing of //library/core:core; 5s linux-sandbox ... (4 actions, 2 running)
+[75 / 119] Checking the typing of //library/core:core; 7s linux-sandbox ... (4 actions, 3 running)
+[76 / 119] Checking the typing of //library/core:core; 9s linux-sandbox ... (4 actions, 3 running)
+[77 / 119] Checking the typing of //library/core:core; 12s linux-sandbox ... (4 actions, 2 running)
+[77 / 119] Checking the typing of //library/core:core; 13s linux-sandbox ... (4 actions, 2 running)
+[77 / 119] Checking the typing of //library/core:core; 15s linux-sandbox ... (4 actions, 3 running)
+[78 / 119] Checking the typing of //library/std:std; 8s linux-sandbox ... (4 actions, 3 running)
+[79 / 119] Checking the typing of //library/std:std; 9s linux-sandbox ... (4 actions, 2 running)
+[79 / 119] Checking the typing of //library/std:std; 13s linux-sandbox ... (4 actions, 3 running)
+[82 / 119] Checking the typing of //library/std:std; 15s linux-sandbox ... (4 actions, 3 running)
+[82 / 119] Checking the typing of //library/std:std; 16s linux-sandbox ... (4 actions, 3 running)
+[84 / 119] Checking the theorem of //third_party/adler2/checksum:checksum; 3s linux-sandbox ... (4 actions, 3 running)
+[85 / 119] Checking the theorem of //third_party/adler2/checksum:checksum; 5s linux-sandbox ... (4 actions running)
+[89 / 119] Checking the theorem of //examples/zlib/bytes:bytes; 2s linux-sandbox ... (4 actions running)
+[91 / 119] Checking the theorem of //examples/zlib/common:common; 2s linux-sandbox ... (4 actions running)
+[92 / 119] Checking the theorem of //examples/zlib/common:common; 3s linux-sandbox ... (4 actions, 3 running)
+[94 / 119] Checking the theorem of //examples/zlib/common:common; 4s linux-sandbox ... (4 actions, 3 running)
+[95 / 119] Checking the theorem of //examples/zlib/common:common; 5s linux-sandbox ... (4 actions, 2 running)
+[97 / 119] Checking the theorem of //examples/zlib/inflate:inflate; 2s linux-sandbox ... (4 actions running)
+[98 / 119] Checking the theorem of //examples/zlib/inflate:inflate; 4s linux-sandbox ... (4 actions, 3 running)
+[98 / 119] Checking the theorem of //examples/zlib/inflate:inflate; 5s linux-sandbox ... (4 actions, 3 running)
+[99 / 119] Checking the theorem of //examples/zlib/inflate:inflate; 6s linux-sandbox ... (4 actions, 2 running)
+[99 / 119] Checking the theorem of //examples/zlib/inflate:inflate; 17s linux-sandbox ... (4 actions, 2 running)
+[99 / 119] Checking the theorem of //examples/zlib/inflate:inflate; 23s linux-sandbox ... (4 actions, 3 running)
+[101 / 119] Checking the theorem of //examples/zlib/blocks:blocks; 22s linux-sandbox ... (4 actions running)
+[102 / 119] Checking the theorem of //examples/zlib/blocks:blocks; 23s linux-sandbox ... (4 actions, 3 running)
+[103 / 119] Checking the theorem of //examples/zlib/blocks:blocks; 24s linux-sandbox ... (4 actions, 2 running)
+[104 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 4s linux-sandbox ... (4 actions, 3 running)
+[105 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 5s linux-sandbox ... (4 actions running)
+[106 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 6s linux-sandbox ... (4 actions, 3 running)
+[107 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 8s linux-sandbox ... (4 actions, 2 running)
+[107 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 9s linux-sandbox ... (4 actions, 3 running)
+[110 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 10s linux-sandbox ... (4 actions, 2 running)
+[110 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 12s linux-sandbox ... (4 actions, 2 running)
+[110 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 14s linux-sandbox ... (4 actions, 3 running)
+[112 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 16s linux-sandbox ... (3 actions running)
+[113 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 18s linux-sandbox ... (2 actions running)
+[114 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 22s linux-sandbox
+[114 / 119] Checking the theorem of //examples/zlib/deflate:deflate; 33s linux-sandbox
+[115 / 119] [Prepa] Checking the typing of //examples/zlib/deflate:deflate
+[116 / 119] Checking the verdict of //examples/zlib/benchmark/drivers/rattle:driver; 0s linux-sandbox
+INFO: From Checking the verdict of //examples/zlib/benchmark/drivers/rattle:driver:
+note: this verdict is for `--processor x86-64-v4+vbmi2+vnni+vpopcntdq`, which needs VBMI too, and says nothing of others
+[117 / 119] [Prepa] RattlePublish examples/zlib/benchmark/drivers/rattle/driver
+INFO: Found 1 target...
+Target //examples/zlib/benchmark/drivers/rattle:driver up-to-date:
+  bazel-bin/examples/zlib/benchmark/drivers/rattle/driver
+INFO: Elapsed time: 629.719s, Critical Path: 530.50s
+INFO: 119 processes: 5 internal, 114 linux-sandbox.
+INFO: Build completed successfully, 119 total actions

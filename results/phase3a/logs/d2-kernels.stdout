@@ -1,0 +1,17 @@
+kernel matmul
+kernel prefix
+kernel sort_hash
+{
+  "matmul": {
+    "proved": false,
+    "error": "proved build failed: kernel NotNan goals for f64 mul/add, and main NotNan goal for the checksum add. See logs/d2-matmul-prove-failure.stderr"
+  },
+  "prefix": {
+    "proved": true,
+    "error": null
+  },
+  "sort_hash": {
+    "proved": true,
+    "error": null
+  }
+}

@@ -1,0 +1,7 @@
+=== BUILD //prefix:prefix ===
+exit:1
+=== BUILD //sort_hash:sort_hash ===
+exit:1
+=== BUILD //matmul:matmul ===
+exit:1
+DONE

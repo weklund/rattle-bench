@@ -1,0 +1,35 @@
+    306f:	lea    0x32a2a(%rip),%rdi        # 35aa0 <heap::alloc::HEAPS>
+    3076:	mov    $0x186a00,%esi
+    307b:	mov    $0x8,%edx
+    3080:	call   39f0 <heap::alloc::impl-Heaps::allocate_slowly>
+    3085:	mov    %rax,%rbx
+    3088:	test   %rax,%rax
+    308b:	je     35d7 <sorthash::main+0x5c7>
+    3091:	xor    %ecx,%ecx
+    3093:	mov    $0x186a00,%edx
+    3098:	mov    %rdx,%r8
+    309b:	sub    %rcx,%r8
+    309e:	cmp    $0x4,%r8
+    30a2:	jae    30e1 <sorthash::main+0xd1>
+    30a4:	movb   $0x0,(%rbx,%rcx,1)
+    30a8:	inc    %rcx
+    30ab:	cmp    $0x186a00,%rcx
+
+----
+
+    3085:	mov    %rax,%rbx
+    3088:	test   %rax,%rax
+    308b:	je     35d7 <sorthash::main+0x5c7>
+    3091:	xor    %ecx,%ecx
+    3093:	mov    $0x186a00,%edx
+    3098:	mov    %rdx,%r8
+    309b:	sub    %rcx,%r8
+    309e:	cmp    $0x4,%r8
+    30a2:	jae    30e1 <sorthash::main+0xd1>
+    30a4:	movb   $0x0,(%rbx,%rcx,1)
+    30a8:	inc    %rcx
+    30ab:	cmp    $0x186a00,%rcx
+    30b2:	jb     30a4 <sorthash::main+0x94>
+    30b4:	jmp    314c <sorthash::main+0x13c>
+    30b9:	lea    0x329e0(%rip),%rdi        # 35aa0 <heap::alloc::HEAPS>
+    30c0:	mov    $0x186a00,%esi

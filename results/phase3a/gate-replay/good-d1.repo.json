@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "failures": [],
+  "record": {
+    "mismatches": 0,
+    "repeats": 10,
+    "hash_failures": 0
+  }
+}

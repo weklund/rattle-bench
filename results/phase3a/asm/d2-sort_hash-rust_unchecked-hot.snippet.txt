@@ -1,0 +1,14 @@
+   11289:	shr    $0x7,%rsi
+   1128d:	xor    %rdx,%rsi
+   11290:	mov    %rsi,%rcx
+   11293:	shl    $0x11,%rcx
+   11297:	xor    %rsi,%rcx
+   1129a:	mov    %rcx,(%rbx,%rax,8)
+   1129e:	add    $0x5,%rax
+   112a2:	cmp    $0x30d44,%rax
+   112a8:	jne    111f0 <_RNvCs9a1VVJ8qoaN_4main4main+0x40>
+   112ae:	movabs $0x100000001b3,%r14
+   112b8:	call   48c80 <_RNvMNtCs6ZjlLoI6YmX_3std4timeNtB2_7Instant3now>
+   112bd:	mov    %rax,0x58(%rsp)
+   112c2:	mov    %edx,0x60(%rsp)
+   112c6:	mov    %rbx,%rdi

@@ -1,0 +1,123 @@
+0000000000038e30 <deflate::passes::hash_pass::asm-code>:
+   38e30:	movabs $0x706050403020100,%rax
+   38e3a:	vpbroadcastq %rax,%zmm2
+   38e40:	vpmovzxbw %ymm2,%zmm1
+   38e46:	vpmovzxwd %ymm1,%zmm1
+   38e4c:	vpmovzxdq %ymm1,%zmm1
+   38e52:	movabs $0x101010101010101,%rax
+   38e5c:	vpbroadcastq %rax,%zmm3
+   38e62:	vpmullq %zmm1,%zmm3,%zmm3
+   38e68:	vpaddq %zmm3,%zmm2,%zmm2
+   38e6e:	vpbroadcastq %rdx,%zmm3
+   38e74:	vpaddq %zmm3,%zmm1,%zmm1
+   38e7a:	vpbroadcastq %rcx,%zmm3
+   38e80:	mov    $0x8,%eax
+   38e85:	vpbroadcastq %rax,%zmm4
+   38e8b:	add    %rdx,%rdi
+   38e8e:	mov    $0x0,%eax
+   38e93:	vpermb (%rdi,%rax,1),%zmm2,%zmm0
+
+----
+
+0000000000038ed0 <deflate::passes::next_pass::asm-code>:
+   38ed0:	movabs $0x706050403020100,%rax
+   38eda:	vpbroadcastq %rax,%zmm13
+   38ee0:	vpmovzxbw %ymm13,%zmm13
+   38ee6:	vpmovzxwd %ymm13,%zmm13
+   38eec:	vpmovzxdq %ymm13,%zmm13
+   38ef2:	mov    $0x20002,%eax
+   38ef7:	vpbroadcastd %eax,%zmm12
+   38efd:	vpmullq %zmm12,%zmm13,%zmm13
+   38f03:	movabs $0x401840104008400,%rax
+   38f0d:	vpbroadcastq %rax,%zmm12
+   38f13:	vpaddq %zmm12,%zmm13,%zmm13
+   38f19:	mov    $0x100010,%eax
+   38f1e:	vpbroadcastd %eax,%zmm12
+   38f24:	mov    $0x8000,%eax
+   38f29:	vpbroadcastd %eax,%zmm14
+   38f2f:	mov    $0xffffffff,%eax
+   38f34:	vpbroadcastd %eax,%zmm15
+
+----
+
+0000000000038d30 <deflate::wide_plan::measure::asm-code>:
+   38d30:	vmovups (%rcx),%zmm4
+   38d36:	vmovups 0x40(%rcx),%zmm5
+   38d40:	vmovups 0x80(%rcx),%ymm6
+   38d48:	mov    $0x0,%ecx
+   38d4d:	movzwl (%rdx,%rcx,2),%eax
+   38d51:	vmovups (%rdi,%rax,1),%xmm1
+   38d56:	movzwl 0x2(%rdx,%rcx,2),%eax
+   38d5b:	vinserti32x4 $0x1,0x1(%rdi,%rax,1),%zmm1,%zmm1
+   38d67:	movzwl 0x4(%rdx,%rcx,2),%eax
+   38d6c:	vinserti32x4 $0x2,0x2(%rdi,%rax,1),%zmm1,%zmm1
+   38d78:	movzwl 0x6(%rdx,%rcx,2),%eax
+   38d7d:	vinserti32x4 $0x3,0x3(%rdi,%rax,1),%zmm1,%zmm1
+   38d89:	vpermb 0x8000(%rdi),%zmm4,%zmm3
+   38d93:	vxorps %zmm3,%zmm1,%zmm1
+   38d99:	vpshufb %zmm5,%zmm1,%zmm1
+   38d9f:	vplzcntq %zmm1,%zmm1
+   38da5:	movzwl 0x8(%rdx,%rcx,2),%eax
+
+----
+
+0000000000038ba0 <deflate::wide_plan::choose::asm-code>:
+   38ba0:	vmovups (%rsi),%zmm16
+   38ba6:	vmovups 0x40(%rsi),%zmm17
+   38bb0:	vmovups 0x80(%rsi),%zmm18
+   38bba:	vmovups 0xc0(%rsi),%zmm19
+   38bc4:	vmovups (%rdx),%zmm20
+   38bca:	vmovups 0x40(%rdx),%zmm21
+   38bd4:	mov    $0x80000000,%eax
+   38bd9:	vpbroadcastd %eax,%zmm22
+   38bdf:	mov    $0x78080000,%eax
+   38be4:	vpbroadcastd %eax,%zmm23
+   38bea:	mov    $0x70100000,%eax
+   38bef:	vpbroadcastd %eax,%zmm24
+   38bf5:	mov    $0x68180000,%eax
+   38bfa:	vpbroadcastd %eax,%zmm25
+   38c00:	mov    $0x80f8ffff,%eax
+   38c05:	vpbroadcastd %eax,%zmm26
+   38c0b:	mov    $0x7fff,%eax
+
+----
+
+00000000000387f0 <blocks::wide::put_wide::asm-code>:
+   387f0:	mov    $0x40,%eax
+   387f5:	vpbroadcastw %eax,%zmm16
+   387fb:	mov    $0x80,%eax
+   38800:	vpbroadcastw %eax,%zmm17
+   38806:	mov    $0x100,%eax
+   3880b:	vpbroadcastw %eax,%zmm18
+   38811:	mov    $0xffff,%eax
+   38816:	vpbroadcastd %eax,%zmm19
+   3881c:	mov    $0x1f,%eax
+   38821:	vpbroadcastd %eax,%zmm20
+   38827:	mov    $0x20,%eax
+   3882c:	vpbroadcastd %eax,%zmm21
+   38832:	mov    $0xffffffff,%eax
+   38837:	vpbroadcastq %rax,%zmm22
+   3883d:	mov    $0x38,%eax
+   38842:	vpbroadcastq %rax,%zmm23
+   38848:	mov    $0x7,%eax
+
+----
+
+0000000000038ff0 <checksum::block::asm-code>:
+   38ff0:	movabs $0x706050403020100,%rax
+   38ffa:	vpbroadcastq %rax,%zmm0
+   39000:	vpmovzxbw %ymm0,%zmm0
+   39006:	vpmovzxwd %ymm0,%zmm0
+   3900c:	vpmovzxdq %ymm0,%zmm0
+   39012:	movabs $0x808080808080808,%rax
+   3901c:	vpbroadcastq %rax,%zmm1
+   39022:	vpmullq %zmm1,%zmm0,%zmm0
+   39028:	movabs $0x393a3b3c3d3e3f40,%rax
+   39032:	vpbroadcastq %rax,%zmm2
+   39038:	vpsubq %zmm0,%zmm2,%zmm2
+   3903e:	mov    $0x1010101,%eax
+   39043:	vpbroadcastd %eax,%zmm3
+   39049:	vxorps %zmm0,%zmm0,%zmm0
+   3904f:	vxorps %zmm1,%zmm1,%zmm1
+   39055:	mov    $0x0,%eax
+   3905a:	lea    0x40(%rax),%rcx

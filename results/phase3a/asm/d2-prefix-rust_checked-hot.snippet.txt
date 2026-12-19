@@ -1,0 +1,14 @@
+   1035e:	jmp    10368 <_RNvCs9a1VVJ8qoaN_4main4main+0x238>
+   10360:	mov    %rdi,%r8
+   10363:	cmp    %r8,%rsi
+   10366:	jae    10390 <_RNvCs9a1VVJ8qoaN_4main4main+0x260>
+   10368:	lea    (%r8,%rsi,1),%r9
+   1036c:	mov    %r9,%rdi
+   1036f:	shr    $1,%rdi
+   10372:	cmp    $0x1fffff,%r9
+   10379:	ja     10555 <_RNvCs9a1VVJ8qoaN_4main4main+0x425>
+   1037f:	cmp    %rcx,(%r14,%rdi,8)
+   10383:	jae    10360 <_RNvCs9a1VVJ8qoaN_4main4main+0x230>
+   10385:	inc    %rdi
+   10388:	mov    %rdi,%rsi
+   1038b:	cmp    %r8,%rsi

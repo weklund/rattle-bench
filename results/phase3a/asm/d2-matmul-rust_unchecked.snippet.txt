@@ -1,0 +1,35 @@
+   10e12:	je     10e28 <register_tm_clones+0x38>
+   10e14:	mov    0x43355(%rip),%rax        # 54170 <_ITM_registerTMCloneTable>
+   10e1b:	test   %rax,%rax
+   10e1e:	je     10e28 <register_tm_clones+0x38>
+   10e20:	jmp    *%rax
+   10e22:	nopw   0x0(%rax,%rax,1)
+   10e28:	ret
+   10e29:	nopl   0x0(%rax)
+
+0000000000010e30 <__do_global_dtors_aux>:
+   10e30:	endbr64
+   10e34:	cmpb   $0x0,0x44ecd(%rip)        # 55d08 <completed.0>
+   10e3b:	jne    10e68 <__do_global_dtors_aux+0x38>
+   10e3d:	push   %rbp
+   10e3e:	cmpq   $0x0,0x43332(%rip)        # 54178 <__cxa_finalize@GLIBC_2.2.5>
+   10e46:	mov    %rsp,%rbp
+
+----
+
+   110e7:	vpshufd $0xf5,%xmm14,%xmm16
+   110ee:	vpmuludq %xmm2,%xmm16,%xmm16
+   110f4:	vpermt2d %xmm16,%xmm3,%xmm15
+   110fa:	vpsrld $0x5,%xmm15,%xmm15
+   11100:	vpmulld %xmm4,%xmm15,%xmm15
+   11105:	vpsubd %xmm15,%xmm14,%xmm14
+   1110a:	vcvtdq2pd %xmm14,%ymm14
+   1110f:	vdivpd %ymm8,%ymm14,%ymm14
+   11114:	vmovupd %ymm14,(%r14,%rax,8)
+   1111a:	vpaddd %xmm0,%xmm13,%xmm0
+   1111e:	add    $0xc,%rax
+   11122:	cmp    $0x9008,%rax
+   11128:	jne    10f80 <_RNvCs9a1VVJ8qoaN_4main4main+0xf0>
+   1112e:	vzeroupper
+   11131:	call   4d7b0 <_RNvMNtCs6ZjlLoI6YmX_3std4timeNtB2_7Instant3now>
+   11136:	mov    %rax,0x40(%rsp)

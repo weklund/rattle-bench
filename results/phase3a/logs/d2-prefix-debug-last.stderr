@@ -1,0 +1,13 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase3a_d2/prefix_dbg:prefix_dbg (0 packages loaded, 0 targets configured)
+Analyzing: target //phase3a_d2/prefix_dbg:prefix_dbg (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase3a_d2/prefix_dbg:prefix_dbg (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target //phase3a_d2/prefix_dbg:prefix_dbg up-to-date:
+  bazel-bin/phase3a_d2/prefix_dbg/prefix_dbg
+INFO: Elapsed time: 2.049s, Critical Path: 1.88s
+INFO: 4 processes: 1 action cache hit, 1 internal, 3 linux-sandbox.
+INFO: Build completed successfully, 4 total actions

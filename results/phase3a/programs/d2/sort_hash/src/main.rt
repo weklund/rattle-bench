@@ -1,0 +1,37 @@
+//! Proved native Rattle sort and hash. Same inputs and checksum as Experiment C.
+
+#![targets("x86_64-linux")]
+
+const N: usize = 200_000;
+
+fn hash_all(xs: &[u64]) -> u64
+    requires { length xs.now ≡ types.N }
+{
+    let mut h = 0xcbf29ce484222325u64;
+    let mut i = 0;
+    while i < N {
+        h ^= xs[i];
+        h = h.wrapping_mul(0x100000001b3);
+        i += 1;
+    }
+    h
+}
+
+#[unconfined]
+fn main() {
+    let mut xs = vec![0u64; N];
+    let mut x = 0x123456789abcdef0u64;
+    let mut i = 0;
+    while i < N {
+        x ^= x.wrapping_shl(13);
+        x ^= x.wrapping_shr(7);
+        x ^= x.wrapping_shl(17);
+        xs[i] = x;
+        i += 1;
+    }
+    let start = std::time::Instant::now();
+    xs.as_mut_slice().sort_unstable();
+    let h = hash_all(&xs);
+    let ns = start.elapsed().as_nanos();
+    println!("{} {} {}", xs[0], h, ns);
+}

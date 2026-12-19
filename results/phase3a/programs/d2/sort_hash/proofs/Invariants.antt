@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.sort_hash.crate.given use hash_all-given, main-given
+from Rattle.sort_hash.types use N
+from Prim.Native.Nat use ℕ, ◌≤◌
+from native.List use length
+from std.Path use ◌≡◌
+
+abbrev pub hash_all {𝓁} : hash_all-given {𝓁, _}
+hash_all = record {
+  loop-i = λ now. (now.i ≤ N) × (length now.xs.now ≡ N);
+}
+
+abbrev pub main {𝓁} : main-given {𝓁, _}
+main = record {
+  loop-i = λ now. (now.i ≤ N) × (length now.xs ≡ N);
+}

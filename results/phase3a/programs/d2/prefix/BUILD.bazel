@@ -1,0 +1,14 @@
+load("//bazel:rules.bzl", "rattle_binary")
+
+# Built inside the Rattle workspace so //:bootstrapped can copy build/rattle.
+rattle_binary(
+    name = "prefix",
+    o3 = True,
+    whole_program = True,
+    deps = ["//library/std"],
+)
+
+rattle_binary(
+    name = "prefix_debug",
+    deps = ["//library/std"],
+)

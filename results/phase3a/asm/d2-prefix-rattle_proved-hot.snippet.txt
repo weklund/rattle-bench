@@ -1,0 +1,14 @@
+    305d:	call   37f0 <std::vec::reusing::from_zero#98759601ca0fa869>
+    3062:	mov    %rax,%rbx
+    3065:	mov    %rdx,0xf8(%rsp)
+    306d:	mov    %rcx,%r12
+    3070:	movabs $0x51d07eae2f8151d1,%r11
+    307a:	mov    $0xc0ffee01,%edx
+    307f:	xor    %r9d,%r9d
+    3082:	cmp    $0xffffc,%r9
+    3089:	jae    31b8 <prefix::main+0x1b8>
+    308f:	mov    %rdx,%r8
+    3092:	shl    $0xd,%r8
+    3096:	xor    %r8,%rdx
+    3099:	mov    %rdx,%r8
+    309c:	shr    $0x7,%r8
