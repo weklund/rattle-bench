@@ -1,0 +1,34 @@
+built g1_parse rattle True
+built g1_format rattle True
+built g1_format_manual rattle True
+built g1_parse_prealloc rattle True
+built g1_alloc rattle True
+built g2_chase rattle True
+built g3_threads rattle True
+built g3_thread_repro rattle True
+built g1_parse_bump rust-only
+built g1_alloc_bump rust-only
+bench g1_parse rattle
+bench g1_parse rust
+bench g1_format rattle
+bench g1_format rust
+bench g1_format_manual rattle
+bench g1_format_manual rust
+bench g1_parse_prealloc rattle
+bench g1_parse_prealloc rust
+bench g1_parse_bump rust
+bench g1_alloc rattle
+bench g1_alloc rust
+bench g1_alloc_bump rust
+bench g2_chase_l3 rattle
+bench g2_chase_l3 rust
+bench g2_chase_past_l3 rattle
+bench g2_chase_past_l3 rust
+bench g3_threads_1 rattle
+bench g3_threads_1 rust
+bench g3_threads_2 rattle
+bench g3_threads_2 rust
+bench g3_threads_4 rattle
+bench g3_threads_4 rust
+wrote g
+EXIT:0

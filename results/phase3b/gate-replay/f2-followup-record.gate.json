@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "failures": [],
+  "record": {
+    "name": "phase3b-f2-followup",
+    "mismatches": 0,
+    "repeats": 10,
+    "hash_failures": 0
+  }
+}

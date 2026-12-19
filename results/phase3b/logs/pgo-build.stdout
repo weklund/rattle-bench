@@ -1,0 +1,7 @@
+generate gcc-pgo
+use gcc-pgo
+generate clang-pgo
+use clang-pgo
+generate zlib-rs
+pgo builds done
+EXIT:0
