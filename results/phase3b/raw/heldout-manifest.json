@@ -1,0 +1,100 @@
+{
+  "corpus": "/tmp/phase3b-heldout",
+  "files": 13,
+  "bytes": 121237984,
+  "silesia_hash_overlap": [],
+  "note": "Local held-out corpus. Not Silesia and not Anthropic's 42-file held-out set. Anthropic's list is recorded in raw/anthropic-held-out-list.txt and was inspected, not downloaded.",
+  "entries": [
+    {
+      "name": "elf-libc.so.6",
+      "kind": "elf",
+      "origin": "/lib/x86_64-linux-gnu/libc.so.6",
+      "bytes": 2129424,
+      "sha256": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf"
+    },
+    {
+      "name": "elf-gcc-13",
+      "kind": "elf",
+      "origin": "/usr/bin/gcc-13",
+      "bytes": 1023032,
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26"
+    },
+    {
+      "name": "elf-rustc",
+      "kind": "elf",
+      "origin": "rustc 1.98.0 binary",
+      "bytes": 645016,
+      "sha256": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2"
+    },
+    {
+      "name": "elf-system-bundle.bin",
+      "kind": "elf",
+      "origin": "concatenated system ELFs: /usr/bin/FileCheck-18,/usr/bin/Thunar,/usr/bin/Xtigervnc,/usr/bin/Xvfb,/usr/bin/Xvnc,/usr/bin/as,/usr/bin/bash,/usr/bin/bugpoint,/usr/bin/bugpoint-18,/usr/bin/cmake",
+      "bytes": 16777216,
+      "sha256": "bd7aadea6195cf5556eb7374f51ee6906f90173b3423b537acdd419a44f808a5"
+    },
+    {
+      "name": "source-rattle-compiler.rt",
+      "kind": "source",
+      "origin": "concatenated rattle compiler .rt files",
+      "bytes": 16777216,
+      "sha256": "7c32a4b8f599cddd03ad45152eaf30c34f605e76f9bf5d6f0c93654031728a80"
+    },
+    {
+      "name": "text-generated.txt",
+      "kind": "text",
+      "origin": "deterministic word stream",
+      "bytes": 10485760,
+      "sha256": "f8223b4599257179cdb56fef7272ab41f73a8502082c6735c10a06d24e29551d"
+    },
+    {
+      "name": "json-records.json",
+      "kind": "json",
+      "origin": "deterministic JSON records",
+      "bytes": 10485760,
+      "sha256": "364842f41fb2a9f739ff35790517fb468f0584c7b9e3503445ba7d20ad640cc6"
+    },
+    {
+      "name": "xml-records.xml",
+      "kind": "xml",
+      "origin": "deterministic XML records",
+      "bytes": 10485760,
+      "sha256": "bfe6fad47f0d9255727d8e5202494d69a2df10f35cc69d893e1a95ebbb40a3b2"
+    },
+    {
+      "name": "csv-metrics.csv",
+      "kind": "csv",
+      "origin": "deterministic CSV rows",
+      "bytes": 10485760,
+      "sha256": "658a075138dfa9ed99d2327920ee5feea8549280063435a3600a775e136c9663"
+    },
+    {
+      "name": "logs-app.log",
+      "kind": "log",
+      "origin": "deterministic log lines",
+      "bytes": 10485760,
+      "sha256": "67e44ca0bc29185c1d0224fb7e67d046d89c47facddf51665a93217c56958a7a"
+    },
+    {
+      "name": "random-xorshift.bin",
+      "kind": "incompressible",
+      "origin": "xorshift64",
+      "bytes": 10485760,
+      "sha256": "f87c92fc90eb983be5be2f3180d87757d11eb15f5630650405717a2cf8de3574"
+    },
+    {
+      "name": "mixed-blocks.bin",
+      "kind": "mixed",
+      "origin": "alternating text and xorshift blocks",
+      "bytes": 10485760,
+      "sha256": "bbfb4ec09f0885944d84b119f145c3f61e27f79ce061d39173bb5c5a86d0d796"
+    },
+    {
+      "name": "html-pages.html",
+      "kind": "html",
+      "origin": "deterministic HTML",
+      "bytes": 10485760,
+      "sha256": "be833a8ebe16d7b40834df14fd565b4013854a5c3d1198b8c658f564bd817d7c"
+    }
+  ]
+}

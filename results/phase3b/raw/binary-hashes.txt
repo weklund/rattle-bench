@@ -1,0 +1,20 @@
+utc 2026-12-19T16:41:01Z
+uname Linux cursor 6.12.120+ #1 SMP PREEMPT_DYNAMIC Thu Dec 17 16:12:49 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+gcc gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+clang Ubuntu clang version 18.1.3 (1ubuntu1)
+rustc_default rustc 1.83.0 (90b35a623 2024-11-26)
+rustc_1.98.0 rustc 1.98.0 (88d9e12ae 2026-08-18)
+llvm-profdata Ubuntu LLVM version 18.1.3
+strace strace -- version 6.8
+l3_bytes 335544320
+nproc 4
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  /tmp/rattle-src/rattle/build/rattle
+8cd9c9f6383acd2ce65a82634cf020cef479115abbe2eeae9b266d799378c823  /tmp/phase3a-bin/rattle-assembly-proved
+f179ed931ab9c90de26d2d00a7514784503b94ce2f7bc66fce7cfe570172febe  /tmp/phase3a-bin/rattle-faster
+19f07be2a771ad14860e9152c2dd5adb77a11f13c9c22a7edbf5ced6395b9787  /tmp/phase3a-bin/libdeflate-gcc
+57e084efe43af92e83cdae176ed09973168df2dbee7021a18cb01f3eb8fcebba  /tmp/phase3a-bin/libdeflate-clang
+b58e6d3d6098751f7138bc3b152b272ac6669dd5c1311dcb7b12805561b3c8fd  /tmp/phase3a-bin/zlib-rs
+07f71ac5e6346b37e54571c15da216441dc62b79ea0c334e4fad3382ddc30072  /tmp/phase3b-bin/libdeflate-gcc-pgo
+63feb57c74986664972cd67804b7b22bfaff6a24042503f08b5a0a467e81056e  /tmp/phase3b-bin/libdeflate-clang-pgo
+3bfb3527f330cd780428cca163c68d312f540431b0ed66ec75edadefeaf7e7ec  /tmp/phase3b-bin/zlib-rs-pgo
+d2aefc9f221c449a88759579bc31d7ee0b9965562333ef84c2d60901c41b0c9c  /tmp/phase3b-bin/libdeflate-gcc-nodummy

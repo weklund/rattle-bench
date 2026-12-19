@@ -1,0 +1,10 @@
+rattle-assembly-proved {'compress-zlib': 174.31, 'decompress-zlib': 1892.99}
+rattle-faster {'compress-zlib': 173.19, 'decompress-zlib': 1809.13}
+libdeflate-gcc {'compress-zlib': 103.1, 'decompress-zlib': 1304.59}
+libdeflate-clang {'compress-zlib': 103.4, 'decompress-zlib': 1326.54}
+libdeflate-gcc-pgo {'compress-zlib': 102.0, 'decompress-zlib': 1311.92}
+libdeflate-clang-pgo {'compress-zlib': 105.43, 'decompress-zlib': 1312.59}
+zlib-rs {'compress-zlib': 77.39, 'decompress-zlib': 926.67}
+zlib-rs-pgo {'compress-zlib': 79.7, 'decompress-zlib': 970.08}
+wrote f1
+EXIT:0

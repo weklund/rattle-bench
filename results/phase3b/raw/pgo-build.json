@@ -1,0 +1,36 @@
+{
+  "training_corpus": "/tmp/bench-corpus/silesia",
+  "training_files": [
+    "dickens",
+    "mozilla",
+    "mr",
+    "nci",
+    "ooffice",
+    "osdb",
+    "reymont",
+    "samba",
+    "sao",
+    "webster",
+    "x-ray",
+    "xml"
+  ],
+  "builds": {
+    "gcc-pgo": {
+      "path": "/tmp/phase3b-bin/libdeflate-gcc-pgo",
+      "profile": "-fprofile-use=/tmp/phase3b-pgo/prof-gcc-pgo",
+      "compiler": "gcc"
+    },
+    "clang-pgo": {
+      "path": "/tmp/phase3b-bin/libdeflate-clang-pgo",
+      "profile": "-fprofile-use=/tmp/phase3b-pgo/prof-clang-pgo/merged.profdata",
+      "compiler": "clang"
+    },
+    "zlib-rs-pgo": {
+      "path": "/tmp/phase3b-bin/zlib-rs-pgo",
+      "profile": "/tmp/phase3b-pgo/prof-zlib-rs/merged.profdata",
+      "profraw_files": 1,
+      "rustc": "1.98.0",
+      "features": "zlib-rs 0.6.8 avx512"
+    }
+  }
+}
