@@ -1,0 +1,6 @@
+57e084efe43af92e83cdae176ed09973168df2dbee7021a18cb01f3eb8fcebba  /tmp/phase3a-bin/libdeflate-clang
+19f07be2a771ad14860e9152c2dd5adb77a11f13c9c22a7edbf5ced6395b9787  /tmp/phase3a-bin/libdeflate-gcc
+396e457f9ff7ed903b90dd9734565449e6599d553996de2d071a2bcc526986fc  /tmp/phase3a-bin/rattle-assembly
+8cd9c9f6383acd2ce65a82634cf020cef479115abbe2eeae9b266d799378c823  /tmp/phase3a-bin/rattle-assembly-proved
+f179ed931ab9c90de26d2d00a7514784503b94ce2f7bc66fce7cfe570172febe  /tmp/phase3a-bin/rattle-faster
+b58e6d3d6098751f7138bc3b152b272ac6669dd5c1311dcb7b12805561b3c8fd  /tmp/phase3a-bin/zlib-rs

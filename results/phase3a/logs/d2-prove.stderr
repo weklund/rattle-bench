@@ -1,0 +1,54 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //prefix:prefix (1 packages loaded, 0 targets configured)
+Analyzing: target //prefix:prefix (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //prefix:prefix (1 packages loaded, 4 targets configured).
+ERROR: /home/ubuntu/.cache/bazel/_bazel_ubuntu/9a0ebc1076180e42f9b5c349dc34042a/external/rattle+/BUILD.bazel:5:8: Executing genrule @@rattle+//:bootstrapped failed: (Exit 1): bash failed: error executing Genrule command (from genrule rule target @@rattle+//:bootstrapped) /bin/bash -c 'source external/bazel_tools/tools/genrule/genrule-setup.sh; cp external/rattle+/build/rattle bazel-out/k8-fastbuild/bin/external/rattle+/rattle'
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+cp: cannot stat 'external/rattle+/build/rattle': No such file or directory
+Target //prefix:prefix failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.258s, Critical Path: 0.02s
+INFO: 3 processes: 3 action cache hit, 3 internal.
+ERROR: Build did NOT complete successfully
+Command exited with non-zero status 1
+elapsed 0.27
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //sort_hash:sort_hash (0 packages loaded, 0 targets configured)
+Analyzing: target //sort_hash:sort_hash (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //sort_hash:sort_hash (0 packages loaded, 0 targets configured).
+ERROR: /home/ubuntu/.cache/bazel/_bazel_ubuntu/9a0ebc1076180e42f9b5c349dc34042a/external/rattle+/BUILD.bazel:5:8: Executing genrule @@rattle+//:bootstrapped failed: (Exit 1): bash failed: error executing Genrule command (from genrule rule target @@rattle+//:bootstrapped) /bin/bash -c 'source external/bazel_tools/tools/genrule/genrule-setup.sh; cp external/rattle+/build/rattle bazel-out/k8-fastbuild/bin/external/rattle+/rattle'
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+cp: cannot stat 'external/rattle+/build/rattle': No such file or directory
+Target //sort_hash:sort_hash failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.180s, Critical Path: 0.01s
+INFO: 3 processes: 3 internal.
+ERROR: Build did NOT complete successfully
+Command exited with non-zero status 1
+elapsed 0.19
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //matmul:matmul (0 packages loaded, 0 targets configured)
+Analyzing: target //matmul:matmul (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //matmul:matmul (0 packages loaded, 0 targets configured).
+ERROR: /home/ubuntu/.cache/bazel/_bazel_ubuntu/9a0ebc1076180e42f9b5c349dc34042a/external/rattle+/BUILD.bazel:5:8: Executing genrule @@rattle+//:bootstrapped failed: (Exit 1): bash failed: error executing Genrule command (from genrule rule target @@rattle+//:bootstrapped) /bin/bash -c 'source external/bazel_tools/tools/genrule/genrule-setup.sh; cp external/rattle+/build/rattle bazel-out/k8-fastbuild/bin/external/rattle+/rattle'
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+cp: cannot stat 'external/rattle+/build/rattle': No such file or directory
+Target //matmul:matmul failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.160s, Critical Path: 0.02s
+INFO: 3 processes: 3 internal.
+ERROR: Build did NOT complete successfully
+Command exited with non-zero status 1
+elapsed 0.17

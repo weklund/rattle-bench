@@ -1,0 +1,121 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase3a_d2/matmul:matmul (0 packages loaded, 0 targets configured)
+Analyzing: target //phase3a_d2/matmul:matmul (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase3a_d2/matmul:matmul (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase3a_d2/matmul:matmul; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase3a_d2/matmul/BUILD.bazel:3:14: Checking the theorem of //phase3a_d2/matmul:matmul failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase3a_d2/matmul:matmul) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name matmul --output bazel-out/k8-fastbuild/bin/phase3a_d2/matmul/matmul.theorem --threads 12 --logic-hashes ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `kernel` has goals that its tactic doesn't prove
+ --> phase3a_d2/matmul/src/main.rt:8:1
+  |
+8 | fn kernel(a: &[f64], b: &[f64], c: &mut [f64])
+  | ^
+    given loop-i : kernel-loop-i → Type κ
+    given loop-k : kernel-loop-k → Type κ
+    given loop-j : kernel-loop-j → Type κ
+      -- kernel-loop-i is { this-call : ThisCall; args : { a : slice-RefSlice-Value Float; b : slice-RefSlice-Value Float; c : slice-MutSlice-Value Float; }; a : slice-RefSlice-Value Float; b : slice-RefSlice-Value Float; c : slice-MutSlice-Value Float; c-initial : slice-MutSlice-Value Float; i : ℕ; i-initial : ℕ; target : Target; }
+      -- kernel-loop-k is { this-call : ThisCall; args : { a : slice-RefSlice-Value Float; b : slice-RefSlice-Value Float; c : slice-MutSlice-Value Float; }; a : slice-RefSlice-Value Float; b : slice-RefSlice-Value Float; c : slice-MutSlice-Value Float; c-initial : slice-MutSlice-Value Float; i : ℕ; k : ℕ; k-initial : ℕ; target : Target; }
+      -- kernel-loop-j is { this-call : ThisCall; args : { a : slice-RefSlice-Value Float; b : slice-RefSlice-Value Float; c : slice-MutSlice-Value Float; }; a : slice-RefSlice-Value Float; b : slice-RefSlice-Value Float; c : slice-MutSlice-Value Float; c-initial : slice-MutSlice-Value Float; i : ℕ; k : ℕ; aik : Float; j : ℕ; j-initial : ℕ; target : Target; }
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value Float; b : slice-RefSlice-Value Float; c : slice-MutSlice-Value Float; }
+      requires : ⟦(length a.now ≡ types.CELLS) × (length b.now ≡ types.CELLS) × (length c.old ≡ types.CELLS)⟧ where a = args.a, b = args.b, c = args.c
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem Float (λ item. InRange (floats (plain_float binary64)) item) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem Float (λ item. InRange (floats (plain_float binary64)) item) args.b.now; c-last_length : length args.c.new ≡ length args.c.old; c-length : (2 * (length args.c.old)) < (address_space target); c-items : EachItem Float (λ item. InRange (floats (plain_float binary64)) item) args.c.old; }
+      loop-i : { c : List Float; i : ℕ; c-keeps_length : length loop-i.c ≡ length args.c.old; invariant : kernel.loop-i { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-i.c; new = args.c.new; }; i = loop-i.i; c-initial = args.c; i-initial = 0; target = target; }; }
+      ranges-loop-i : { c-length; c-items; i : loop-i.i < (address_space target); }
+      loop-i-test : { is : loop-i.i < 192; }
+      loop-k : { c : List Float; k : ℕ; c-keeps_length : length loop-k.c ≡ length loop-i.c; invariant : kernel.loop-k { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-k.c; new = args.c.new; }; i = loop-i.i; k = loop-k.k; c-initial = { old = loop-i.c; new = args.c.new; }; k-initial = 0; target = target; }; }
+      ranges-loop-k : { c-length; c-items; k : loop-k.k < (address_space target); }
+      loop-k-test : { is : loop-k.k < 192; }
+      element-a : { value : Float; is : get_elem? args.a.now ((loop-i.i * 192) + loop-k.k) ≡ Some element-a.value; }
+      ranges-aik : { aik : InRange (floats (plain_float binary64)) element-a.value; }
+      loop-j : { c : List Float; j : ℕ; c-keeps_length : length loop-j.c ≡ length loop-k.c; invariant : kernel.loop-j { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-j.c; new = args.c.new; }; i = loop-i.i; k = loop-k.k; aik = element-a.value; j = loop-j.j; c-initial = { old = loop-k.c; new = args.c.new; }; j-initial = 0; target = target; }; }
+      ranges-loop-j : { c-length; c-items; j : loop-j.j < (address_space target); }
+      loop-j-test : { is : loop-j.j < 192; }
+      element-b : { value : Float; is : get_elem? args.b.now ((loop-k.k * 192) + loop-j.j) ≡ Some element-b.value; }
+      ranges-b : { value : InRange (floats (plain_float binary64)) element-b.value; }
+    goal not_nan_mul-c, line 20 : NotNan (float_mul binary64 element-a.value element-b.value)
+      element-c : { value : Float; is : get_elem? loop-j.c ((loop-i.i * 192) + loop-j.j) ≡ Some element-c.value; }
+      ranges-c : { value : InRange (floats (plain_float binary64)) element-c.value; }
+    goal not_nan_add-c, line 20 : NotNan (float_add binary64 element-c.value (float_mul binary64 element-a.value element-b.value))
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.matmul.crate.needs use kernel-not_nan_mul-c-goal
+      pub kernel-not_nan_mul-c {𝓁} : kernel-not_nan_mul-c-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      kernel-not_nan_mul-c known = grind_qf
+
+error: `main` has goals that its tactic doesn't prove
+  --> phase3a_d2/matmul/src/main.rt:30:1
+   |
+30 | fn main() {
+   | ^
+    given loop-i : main-loop-i → Type κ
+    given loop-v : main-loop-v → Type κ
+      -- main-loop-i is { this-call : ThisCall; args : { }; a : vec-Vec-Value Float alloc-Global-Value; a-initial : vec-Vec-Value Float alloc-Global-Value; b : vec-Vec-Value Float alloc-Global-Value; b-initial : vec-Vec-Value Float alloc-Global-Value; c : vec-Vec-Value Float alloc-Global-Value; i : ℕ; i-initial : ℕ; target : Target; }
+      -- main-loop-v is { this-call : ThisCall; args : { }; a : vec-Vec-Value Float alloc-Global-Value; b : vec-Vec-Value Float alloc-Global-Value; c : vec-Vec-Value Float alloc-Global-Value; i : ℕ; start : time-instant-Instant-Value; ns : ℕ; checksum : Float; checksum-initial : Float; v : ℕ; v-initial : ℕ; target : Target; }
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      enter_main : { result : ⊤; }
+      vec!from_zero-a : { result : vec-Vec-Value Float alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = float_of_bits binary64 0, len = 36864, result = vec!from_zero-a.result; range-facts : vec-Vec-facts Float alloc-Global-Value target (λ item. InRange (floats (plain_float binary64)) item) (λ item. NoFact) vec!from_zero-a.result; }
+      vec!from_zero-b : { result : vec-Vec-Value Float alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = float_of_bits binary64 0, len = 36864, result = vec!from_zero-b.result; range-facts; }
+      vec!from_zero-c : { result : vec-Vec-Value Float alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = float_of_bits binary64 0, len = 36864, result = vec!from_zero-c.result; range-facts; }
+      loop-i : { a : vec-Vec-Value Float alloc-Global-Value; b : vec-Vec-Value Float alloc-Global-Value; i : ℕ; invariant : main.loop-i { this-call = this-call; args = args; a = loop-i.a; b = loop-i.b; c = vec!from_zero-c.result; i = loop-i.i; a-initial = vec!from_zero-a.result; b-initial = vec!from_zero-b.result; i-initial = 0; target = target; }; }
+      ranges-loop-i : { a-facts : vec-Vec-facts Float alloc-Global-Value target (λ item. InRange (floats (plain_float binary64)) item) (λ item. NoFact) loop-i.a; b-facts : vec-Vec-facts Float alloc-Global-Value target (λ item. InRange (floats (plain_float binary64)) item) (λ item. NoFact) loop-i.b; i : loop-i.i < (address_space target); }
+      loop-i-test : { is : loop-i.i < 36864; }
+      borrow-deref_mut : { new : vec-Vec-Value Float alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value Float; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = loop-i.a; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length : (2 * (length deref_mut.result.old)) < (address_space target); range-items : EachItem Float (λ item. InRange (floats (plain_float binary64)) item) deref_mut.result.old; }
+      element-value : { value : Float; is : get_elem? deref_mut.result.old loop-i.i ≡ Some element-value.value; }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old loop-i.i (float_div binary64 (converted exactly (sort_of target ty_usize) (floats (plain_float binary64)) (((loop-i.i * 17) + 3) % 100)).result (float_of_bits binary64 4636737291354636288))
+      ranges-returned-a : { a-facts; }
+      borrow-deref_mut-2 : { new : vec-Vec-Value Float alloc-Global-Value; }
+      deref_mut-2 : { result : slice-MutSlice-Value Float; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = loop-i.b; new = borrow-deref_mut-2.new; }, result = deref_mut-2.result; range-last_length; range-length; range-items; }
+      element-value-2 : { value : Float; is : get_elem? deref_mut-2.result.old loop-i.i ≡ Some element-value-2.value; }
+      end-value-2 : deref_mut-2.result.new ≡ set deref_mut-2.result.old loop-i.i (float_div binary64 (converted exactly (sort_of target ty_usize) (floats (plain_float binary64)) (((loop-i.i * 29) + 7) % 100)).result (float_of_bits binary64 4632233691727265792))
+      ranges-returned-b : { b-facts; }
+      i : { result : ℕ; is : i.result ≡ loop-i.i + 1; range : i.result < (address_space target); }
+      -- no longer known: loop-i-test, borrow-deref_mut, deref_mut, element-value, end-value, ranges-returned-a, borrow-deref_mut-2, deref_mut-2, element-value-2, end-value-2, ranges-returned-b, i
+      loop-i-test : { is : 36864 ≤ loop-i.i; }
+      now-start : { result : time-instant-Instant-Value; }
+      deref : { result : slice-RefSlice-Value Float; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = loop-i.a; }, result = deref.result; }; range-length; range-items; }
+      deref-2 : { result : slice-RefSlice-Value Float; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = loop-i.b; }, result = deref-2.result; }; range-length; range-items; }
+      borrow-deref_mut-3 : { new : vec-Vec-Value Float alloc-Global-Value; }
+      deref_mut-3 : { result : slice-MutSlice-Value Float; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = vec!from_zero-c.result; new = borrow-deref_mut-3.new; }, result = deref_mut-3.result; range-last_length; range-length; range-items; }
+      kernel : { result : ⊤; }
+      ranges-returned-c : { c-facts : vec-Vec-facts Float alloc-Global-Value target (λ item. InRange (floats (plain_float binary64)) item) (λ item. NoFact) borrow-deref_mut-3.new; }
+      elapsed : { result : time-Duration-Value; range-invariant : time-Duration-invariant-as-written elapsed.result; }
+      as_nanos-ns : { result : ℕ; ensures : { value : ⟦result ≡ specs.duration.nanos self.now⟧ where self = { now = elapsed.result; }, result = as_nanos-ns.result; }; range : as_nanos-ns.result < (2 ^ 128); }
+      loop-v : { checksum : Float; v : ℕ; invariant : main.loop-v { this-call = this-call; args = args; a = loop-i.a; b = loop-i.b; c = borrow-deref_mut-3.new; i = loop-i.i; start = now-start.result; ns = as_nanos-ns.result; checksum = loop-v.checksum; v = loop-v.v; checksum-initial = float_of_bits binary64 0; v-initial = 0; target = target; }; }
+      ranges-loop-v : { checksum : InRange (floats (plain_float binary64)) loop-v.checksum; v : loop-v.v < (address_space target); }
+      loop-v-test : { is : loop-v.v < 36864; }
+      deref-3 : { result : slice-RefSlice-Value Float; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = borrow-deref_mut-3.new; }, result = deref-3.result; }; range-length; range-items; }
+      element-value : { value : Float; is : get_elem? deref-3.result.now loop-v.v ≡ Some element-value.value; }
+      ranges-value : { value : InRange (floats (plain_float binary64)) element-value.value; }
+    goal not_nan_add-checksum, line 46 : NotNan (float_add binary64 loop-v.checksum element-value.value)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.matmul.crate.needs use main-not_nan_add-checksum-goal
+      pub main-not_nan_add-checksum {𝓁} : main-not_nan_add-checksum-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-not_nan_add-checksum known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase3a_d2/matmul:matmul failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.809s, Critical Path: 3.62s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

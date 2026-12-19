@@ -1,0 +1,58 @@
+//! Proved native Rattle prefix sum plus binary search. Same inputs and checksum as Experiment C.
+
+#![targets("x86_64-linux")]
+
+const N: usize = 1 << 20;
+
+fn prefix(src: &[u64], dst: &mut [u64])
+    requires { (length src.now ≡ types.N) × (length dst.old ≡ types.N) }
+{
+    let mut acc = 0u64;
+    let mut i = 0;
+    while i < N {
+        acc = acc.wrapping_add(src[i]);
+        dst[i] = acc;
+        i += 1;
+    }
+}
+
+fn search(dst: &[u64], key: u64) -> usize
+    requires { length dst.now ≡ types.N }
+{
+    let mut lo = 0usize;
+    let mut hi = dst.len();
+    while lo < hi {
+        let mid = (lo + hi) / 2;
+        if dst[mid] < key {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    lo
+}
+
+#[unconfined]
+fn main() {
+    let mut src = vec![0u64; N];
+    let mut dst = vec![0u64; N];
+    let mut x = 0xC0FFEE01u64;
+    let mut i = 0;
+    while i < N {
+        x ^= x.wrapping_shl(13);
+        x ^= x.wrapping_shr(7);
+        x ^= x.wrapping_shl(17);
+        src[i] = (x % 97) + 1;
+        i += 1;
+    }
+    let start = std::time::Instant::now();
+    prefix(&src, &mut dst);
+    let mut hits = 0usize;
+    let mut k = 0u64;
+    while k < 4096 {
+        hits = hits.wrapping_add(search(&dst, k.wrapping_mul(1234567)));
+        k += 1;
+    }
+    let ns = start.elapsed().as_nanos();
+    println!("{} {} {}", dst[N - 1], hits, ns);
+}

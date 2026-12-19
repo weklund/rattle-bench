@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "failures": [
+    {
+      "gate": "outputs_correct",
+      "value": 1,
+      "threshold": 0
+    }
+  ],
+  "record": {
+    "mismatches": 1,
+    "repeats": 10,
+    "hash_failures": 0
+  }
+}

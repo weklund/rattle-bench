@@ -1,0 +1,34 @@
+{
+  "command": "bazel build //examples/zlib/benchmark/drivers/rattle:driver --define=variant=assembly",
+  "cwd": "/tmp/rattle-src/rattle",
+  "proved": true,
+  "unproved_flag": false,
+  "processor": "x86-64-v4+vbmi2+vnni+vpopcntdq",
+  "bazel_elapsed_s": 629.719,
+  "bazel_critical_path_s": 530.50,
+  "wall_clock": "10:30.42",
+  "exit": 0,
+  "binary": "/tmp/phase3a-bin/rattle-assembly-proved",
+  "sha256": "8cd9c9f6383acd2ce65a82634cf020cef479115abbe2eeae9b266d799378c823",
+  "bytes": 298168,
+  "zmm_instruction_lines": 261,
+  "ymm_instruction_lines": 3288,
+  "asm_fn_encoder_kernels": [
+    "hash_pass",
+    "next_pass",
+    "measure",
+    "choose",
+    "put_wide"
+  ],
+  "zmm_by_symbol": {
+    "blocks::wide::put_wide::asm-code": 113,
+    "deflate::wide_plan::choose::asm-code": 46,
+    "deflate::passes::next_pass::asm-code": 35,
+    "checksum::block::asm-code": 34,
+    "deflate::wide_plan::measure::asm-code": 17,
+    "deflate::passes::hash_pass::asm-code": 16
+  },
+  "unproved_rattle_assembly_zmm": 0,
+  "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+  "verdict_note": "this verdict is for `--processor x86-64-v4+vbmi2+vnni+vpopcntdq`, which needs VBMI too, and says nothing of others"
+}

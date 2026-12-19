@@ -1,0 +1,21 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.matmul.crate.given use kernel-given, main-given
+from Rattle.matmul.types use CELLS
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌
+from native.List use length
+from std.Path use ◌≡◌
+
+abbrev pub kernel {𝓁} : kernel-given {𝓁, _}
+kernel = record {
+  loop-i = λ now. (now.i ≤ 192) × (length now.a.now ≡ CELLS) × (length now.b.now ≡ CELLS) × (length now.c.old ≡ CELLS);
+  loop-k = λ now. (now.k ≤ 192) × (now.i < 192) × (length now.a.now ≡ CELLS) × (length now.b.now ≡ CELLS) × (length now.c.old ≡ CELLS);
+  loop-j = λ now. (now.j ≤ 192) × (now.i < 192) × (now.k < 192) × (length now.a.now ≡ CELLS) × (length now.b.now ≡ CELLS) × (length now.c.old ≡ CELLS);
+}
+
+abbrev pub main {𝓁} : main-given {𝓁, _}
+main = record {
+  loop-i = λ now. (now.i ≤ CELLS) × (length now.a ≡ CELLS) × (length now.b ≡ CELLS);
+  loop-v = λ now. (now.v ≤ CELLS) × (length now.c ≡ CELLS);
+}

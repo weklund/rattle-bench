@@ -1,0 +1,14 @@
+   10255:	vmovq  %rsi,%xmm2
+   1025a:	vmovq  %rax,%xmm3
+   1025f:	vpunpcklqdq %xmm2,%xmm3,%xmm2
+   10263:	vinserti128 $0x1,%xmm1,%ymm2,%ymm1
+   10269:	vpsubq %ymm0,%ymm1,%ymm1
+   1026d:	vmovdqu %ymm1,(%rbx,%r9,8)
+   10273:	add    $0x4,%r9
+   10277:	cmp    $0x100000,%r9
+   1027e:	jne    10150 <_RNvCs9a1VVJ8qoaN_4main4main+0x60>
+   10284:	vzeroupper
+   10287:	call   47d10 <_RNvMNtCs6ZjlLoI6YmX_3std4timeNtB2_7Instant3now>
+   1028c:	mov    %rax,0x40(%rsp)
+   10291:	mov    %edx,0x48(%rsp)
+   10295:	mov    $0x7,%eax

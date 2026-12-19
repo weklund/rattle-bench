@@ -1,0 +1,13 @@
+{
+  "matmul": {
+    "unproved_incremental": 2.1567749990936136
+  },
+  "prefix": {
+    "unproved_incremental": 2.134306998414104,
+    "proved_dev_incremental": 1561.7503404992021
+  },
+  "sort_hash": {
+    "unproved_incremental": 2.3501044997829013,
+    "proved_dev_incremental": 1490.3519895015052
+  }
+}

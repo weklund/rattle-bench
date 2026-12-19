@@ -1,0 +1,2 @@
+-- Default tactic for every goal this crate leaves open.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic

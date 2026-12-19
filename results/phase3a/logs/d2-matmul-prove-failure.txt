@@ -1,0 +1,1 @@
+proved build failed: kernel NotNan goals for f64 mul/add, and main NotNan goal for the checksum add. See logs/d2-matmul-prove-failure.stderr

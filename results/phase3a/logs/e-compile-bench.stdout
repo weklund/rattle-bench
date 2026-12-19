@@ -1,0 +1,14 @@
+scale small
+small release n 10 probe_ms {'rattle': 590.6025479998789, 'cargo': 2772.913344000699, 'rustc': 2761.758413998905}
+scale medium
+medium release n 10 probe_ms {'rattle': 664.4102259997453, 'cargo': 2834.763249997195, 'rustc': 2807.5515070013353}
+scale large
+large release n 10 probe_ms {'rattle': 592.4856609999551, 'cargo': 3195.1987390020804, 'rustc': 3256.765395999537}
+scale k25
+k25 release n 10 probe_ms {'rattle': 718.3099840003706, 'cargo': 3704.476358998363, 'rustc': 3642.6242609995825}
+scale k50
+k50 release n 10 probe_ms {'rattle': 879.677561999415, 'cargo': 4681.4474649982, 'rustc': 4615.504687000794}
+scale k100
+k100 release n 10 probe_ms {'rattle': 1242.251291001594, 'cargo': 6675.425788998837, 'rustc': 6612.7181249976275}
+wrote experiment E
+EXIT:0

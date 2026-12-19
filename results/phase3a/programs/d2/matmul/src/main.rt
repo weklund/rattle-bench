@@ -1,0 +1,50 @@
+//! Proved native Rattle matmul, n=192. Same inputs and checksum as Experiment C.
+
+#![targets("x86_64-linux")]
+
+const N: usize = 192;
+const CELLS: usize = N * N;
+
+fn kernel(a: &[f64], b: &[f64], c: &mut [f64])
+    requires {
+        (length a.now ≡ types.CELLS) × (length b.now ≡ types.CELLS) × (length c.old ≡ types.CELLS)
+    }
+{
+    let mut i = 0;
+    while i < N {
+        let mut k = 0;
+        while k < N {
+            let aik = a[i * N + k];
+            let mut j = 0;
+            while j < N {
+                c[i * N + j] += aik * b[k * N + j];
+                j += 1;
+            }
+            k += 1;
+        }
+        i += 1;
+    }
+}
+
+#[unconfined]
+fn main() {
+    let mut a = vec![0.0f64; CELLS];
+    let mut b = vec![0.0f64; CELLS];
+    let mut c = vec![0.0f64; CELLS];
+    let mut i = 0;
+    while i < CELLS {
+        a[i] = ((i * 17 + 3) % 100) as f64 / 100.0;
+        b[i] = ((i * 29 + 7) % 100) as f64 / 50.0;
+        i += 1;
+    }
+    let start = std::time::Instant::now();
+    kernel(&a, &b, &mut c);
+    let ns = start.elapsed().as_nanos();
+    let mut checksum = 0.0f64;
+    let mut v = 0;
+    while v < CELLS {
+        checksum += c[v];
+        v += 1;
+    }
+    println!("{checksum:.6} {ns}");
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "k25",
+    "modules": 96,
+    "fns_per_mod": 36,
+    "loc": 24877
+  },
+  {
+    "name": "k50",
+    "modules": 193,
+    "fns_per_mod": 36,
+    "loc": 50000
+  },
+  {
+    "name": "k100",
+    "modules": 386,
+    "fns_per_mod": 36,
+    "loc": 99987
+  }
+]

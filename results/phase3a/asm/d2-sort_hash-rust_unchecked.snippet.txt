@@ -1,0 +1,35 @@
+   10162:	je     10178 <register_tm_clones+0x38>
+   10164:	mov    0x3f27d(%rip),%rax        # 4f3e8 <_ITM_registerTMCloneTable>
+   1016b:	test   %rax,%rax
+   1016e:	je     10178 <register_tm_clones+0x38>
+   10170:	jmp    *%rax
+   10172:	nopw   0x0(%rax,%rax,1)
+   10178:	ret
+   10179:	nopl   0x0(%rax)
+
+0000000000010180 <__do_global_dtors_aux>:
+   10180:	endbr64
+   10184:	cmpb   $0x0,0x40df5(%rip)        # 50f80 <completed.0>
+   1018b:	jne    101b8 <__do_global_dtors_aux+0x38>
+   1018d:	push   %rbp
+   1018e:	cmpq   $0x0,0x3f25a(%rip)        # 4f3f0 <__cxa_finalize@GLIBC_2.2.5>
+   10196:	mov    %rsp,%rbp
+
+----
+
+   101db:	int3
+   101dc:	int3
+   101dd:	int3
+   101de:	int3
+   101df:	int3
+
+00000000000101e0 <_RINvNtNtNtCsc36rpYXAlPq_4core5slice4sort8unstable7ipnsortyNvYyNtNtB8_3cmp10PartialOrd2ltECs9a1VVJ8qoaN_4main>:
+   101e0:	mov    (%rdi),%rax
+   101e3:	mov    0x8(%rdi),%rcx
+   101e7:	mov    $0xa,%edx
+   101ec:	mov    %rcx,%rsi
+   101ef:	cmp    %rax,%rcx
+   101f2:	jae    10290 <_RINvNtNtNtCsc36rpYXAlPq_4core5slice4sort8unstable7ipnsortyNvYyNtNtB8_3cmp10PartialOrd2ltECs9a1VVJ8qoaN_4main+0xb0>
+   101f8:	mov    -0x40(%rdi,%rdx,8),%r8
+   101fd:	cmp    %rsi,%r8
+   10200:	jae    10323 <_RINvNtNtNtCsc36rpYXAlPq_4core5slice4sort8unstable7ipnsortyNvYyNtNtB8_3cmp10PartialOrd2ltECs9a1VVJ8qoaN_4main+0x143>

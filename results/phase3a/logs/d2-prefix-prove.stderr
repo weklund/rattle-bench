@@ -1,0 +1,16 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase3a_d2/prefix:prefix (0 packages loaded, 0 targets configured)
+Analyzing: target //phase3a_d2/prefix:prefix (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase3a_d2/prefix:prefix (0 packages loaded, 0 targets configured).
+[3 / 6] [Prepa] Checking the verdict of //phase3a_d2/prefix:prefix
+[3 / 6] Checking the verdict of //phase3a_d2/prefix:prefix; 1s linux-sandbox
+[4 / 6] [Prepa] RattlePublish phase3a_d2/prefix/prefix
+INFO: Found 1 target...
+Target //phase3a_d2/prefix:prefix up-to-date:
+  bazel-bin/phase3a_d2/prefix/prefix
+INFO: Elapsed time: 5.343s, Critical Path: 5.17s
+INFO: 6 processes: 2 internal, 4 linux-sandbox.
+INFO: Build completed successfully, 6 total actions

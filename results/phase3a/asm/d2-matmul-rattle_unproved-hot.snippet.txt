@@ -1,0 +1,14 @@
+    60da:	mov    %rdx,0x160(%rsp)
+    60e2:	lea    0x807(%rip),%rcx        # 68f0 <matmul::main+0x8e0>
+    60e9:	vmovsd 0x10(%rcx),%xmm2
+    60ee:	vmovsd 0x18(%rcx),%xmm1
+    60f3:	vmovups 0x10(%rcx),%xmm3
+    60f8:	movabs $0x28f5c28f5c28f5d,%r10
+    6102:	xor    %ecx,%ecx
+    6104:	cmp    $0x8ffc,%rcx
+    610b:	jae    6250 <matmul::main+0x240>
+    6111:	mov    %rcx,%r8
+    6114:	shl    $0x4,%r8
+    6118:	add    %rcx,%r8
+    611b:	lea    0x3(%r8),%rdx
+    611f:	mulx   %r10,%r9,%r9

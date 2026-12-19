@@ -1,0 +1,14 @@
+   11100:	vpmulld %xmm4,%xmm15,%xmm15
+   11105:	vpsubd %xmm15,%xmm14,%xmm14
+   1110a:	vcvtdq2pd %xmm14,%ymm14
+   1110f:	vdivpd %ymm8,%ymm14,%ymm14
+   11114:	vmovupd %ymm14,(%r14,%rax,8)
+   1111a:	vpaddd %xmm0,%xmm13,%xmm0
+   1111e:	add    $0xc,%rax
+   11122:	cmp    $0x9008,%rax
+   11128:	jne    10f80 <_RNvCs9a1VVJ8qoaN_4main4main+0xf0>
+   1112e:	vzeroupper
+   11131:	call   4d7b0 <_RNvMNtCs6ZjlLoI6YmX_3std4timeNtB2_7Instant3now>
+   11136:	mov    %rax,0x40(%rsp)
+   1113b:	mov    %edx,0x48(%rsp)
+   1113f:	xor    %eax,%eax

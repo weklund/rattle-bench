@@ -1,0 +1,268 @@
+{
+  "method": "Hot function is the inlined Rattle main or the Rust user main. A bounds-check branch is a conditional jump whose target reaches a panic helper within a few instructions, or a jump to _panic or _input_bounds. jo counts integer overflow checks. Rattle <_overflow> is the stack check, counted separately. rustc 1.98.0 release builds leave overflow-checks off, matching the requested flags.",
+  "matmul": {
+    "rattle_unproved": {
+      "instructions": 496,
+      "bounds_check_branches": 0,
+      "panic_calls": 0,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 1,
+      "ud2": 0,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [],
+      "jo_lines": [],
+      "stack_overflow_lines": [
+        "601b:\tjl     1ba70 <_overflow>"
+      ],
+      "symbol": "0000000000006010 <matmul::main>:",
+      "binary": "/tmp/phase3a-bin/d2-matmul-unproved-o3"
+    },
+    "rust_checked": {
+      "instructions": 650,
+      "bounds_check_branches": 0,
+      "panic_calls": 2,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 0,
+      "ud2": 1,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [
+        "11cad:\tcall   12cf0 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>",
+        "11db1:\tcall   12cf0 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>"
+      ],
+      "jo_lines": [],
+      "stack_overflow_lines": [],
+      "symbol": "0000000000010e90 <_RNvCs9a1VVJ8qoaN_4main4main>:",
+      "binary": "/tmp/phase3a-bin/d2-matmul-rust-checked"
+    },
+    "rust_unchecked": {
+      "instructions": 650,
+      "bounds_check_branches": 0,
+      "panic_calls": 2,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 0,
+      "ud2": 1,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [
+        "11cad:\tcall   12cf0 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>",
+        "11db1:\tcall   12cf0 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>"
+      ],
+      "jo_lines": [],
+      "stack_overflow_lines": [],
+      "symbol": "0000000000010e90 <_RNvCs9a1VVJ8qoaN_4main4main>:",
+      "binary": "/tmp/phase3a-bin/d2-matmul-rust-unchecked"
+    }
+  },
+  "prefix": {
+    "rattle_proved": {
+      "instructions": 470,
+      "bounds_check_branches": 0,
+      "panic_calls": 0,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 1,
+      "ud2": 0,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [],
+      "jo_lines": [],
+      "stack_overflow_lines": [
+        "300b:\tjl     14850 <_overflow>"
+      ],
+      "symbol": "0000000000003000 <prefix::main>:",
+      "binary": "/tmp/phase3a-bin/d2-prefix-proved-o3"
+    },
+    "rattle_unproved": {
+      "instructions": 470,
+      "bounds_check_branches": 0,
+      "panic_calls": 0,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 1,
+      "ud2": 0,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [],
+      "jo_lines": [],
+      "stack_overflow_lines": [
+        "301b:\tjl     14850 <_overflow>"
+      ],
+      "symbol": "0000000000003010 <prefix::main>:",
+      "binary": "/tmp/phase3a-bin/d2-prefix-unproved-o3"
+    },
+    "rust_checked": {
+      "instructions": 414,
+      "bounds_check_branches": 4,
+      "panic_calls": 3,
+      "panic_bounds_check_calls": 1,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 0,
+      "ud2": 1,
+      "bounds_check_branch_lines": [
+        "10379:\tja     10555 <_RNvCs9a1VVJ8qoaN_4main4main+0x425>",
+        "103c9:\tja     10555 <_RNvCs9a1VVJ8qoaN_4main4main+0x425>",
+        "10419:\tja     10555 <_RNvCs9a1VVJ8qoaN_4main4main+0x425>",
+        "1046d:\tja     10555 <_RNvCs9a1VVJ8qoaN_4main4main+0x425>"
+      ],
+      "panic_call_lines": [
+        "10561:\tcall   1288a <_RNvNtCsc36rpYXAlPq_4core9panicking18panic_bounds_check>",
+        "1063d:\tcall   11680 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>",
+        "10739:\tcall   11680 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>"
+      ],
+      "jo_lines": [],
+      "stack_overflow_lines": [],
+      "symbol": "0000000000010130 <_RNvCs9a1VVJ8qoaN_4main4main>:",
+      "binary": "/tmp/phase3a-bin/d2-prefix-rust-checked"
+    },
+    "rust_unchecked": {
+      "instructions": 400,
+      "bounds_check_branches": 0,
+      "panic_calls": 2,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 0,
+      "ud2": 1,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [
+        "105bd:\tcall   11600 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>",
+        "106b9:\tcall   11600 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>"
+      ],
+      "jo_lines": [],
+      "stack_overflow_lines": [],
+      "symbol": "00000000000100f0 <_RNvCs9a1VVJ8qoaN_4main4main>:",
+      "binary": "/tmp/phase3a-bin/d2-prefix-rust-unchecked"
+    }
+  },
+  "sort_hash": {
+    "rattle_proved": {
+      "instructions": 342,
+      "bounds_check_branches": 0,
+      "panic_calls": 0,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 1,
+      "ud2": 1,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [],
+      "jo_lines": [],
+      "stack_overflow_lines": [
+        "300b:\tjl     13d70 <_overflow>"
+      ],
+      "symbol": "0000000000003000 <sort_hash::main>:",
+      "binary": "/tmp/phase3a-bin/d2-sort_hash-proved-o3",
+      "sort_hot": {
+        "instructions": 449,
+        "bounds_check_branches": 0,
+        "panic_calls": 0,
+        "panic_bounds_check_calls": 0,
+        "jo_overflow_checks": 0,
+        "stack_overflow_checks": 1,
+        "ud2": 0,
+        "bounds_check_branch_lines": [],
+        "panic_call_lines": [],
+        "jo_lines": [],
+        "stack_overflow_lines": [
+          "bca8:\tjl     13d70 <_overflow>"
+        ],
+        "symbol": "000000000000bca0 <core::slice::sort::unstable::quicksort#74fcf98abb79b5a1>:"
+      }
+    },
+    "rattle_unproved": {
+      "instructions": 342,
+      "bounds_check_branches": 0,
+      "panic_calls": 0,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 1,
+      "ud2": 1,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [],
+      "jo_lines": [],
+      "stack_overflow_lines": [
+        "301b:\tjl     13d70 <_overflow>"
+      ],
+      "symbol": "0000000000003010 <sorthash::main>:",
+      "binary": "/tmp/phase3a-bin/d2-sort_hash-unproved-o3",
+      "sort_hot": {
+        "instructions": 449,
+        "bounds_check_branches": 0,
+        "panic_calls": 0,
+        "panic_bounds_check_calls": 0,
+        "jo_overflow_checks": 0,
+        "stack_overflow_checks": 1,
+        "ud2": 0,
+        "bounds_check_branch_lines": [],
+        "panic_call_lines": [],
+        "jo_lines": [],
+        "stack_overflow_lines": [
+          "bcb8:\tjl     13d70 <_overflow>"
+        ],
+        "symbol": "000000000000bcb0 <core::slice::sort::unstable::quicksort#74fcf98abb79b5a1>:"
+      }
+    },
+    "rust_checked": {
+      "instructions": 307,
+      "bounds_check_branches": 0,
+      "panic_calls": 2,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 0,
+      "ud2": 1,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [
+        "1151d:\tcall   12560 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>",
+        "1160d:\tcall   12560 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>"
+      ],
+      "jo_lines": [],
+      "stack_overflow_lines": [],
+      "symbol": "00000000000111b0 <_RNvCs9a1VVJ8qoaN_4main4main>:",
+      "binary": "/tmp/phase3a-bin/d2-sort_hash-rust-checked",
+      "sort_hot": {
+        "instructions": 179,
+        "bounds_check_branches": 0,
+        "panic_calls": 0,
+        "panic_bounds_check_calls": 0,
+        "jo_overflow_checks": 0,
+        "stack_overflow_checks": 0,
+        "ud2": 0,
+        "bounds_check_branch_lines": [],
+        "panic_call_lines": [],
+        "jo_lines": [],
+        "stack_overflow_lines": [],
+        "symbol": "00000000000101e0 <_RINvNtNtNtCsc36rpYXAlPq_4core5slice4sort8unstable7ipnsortyNvYyNtNtB8_3cmp10PartialOrd2ltECs9a1VVJ8qoaN_4main>:"
+      }
+    },
+    "rust_unchecked": {
+      "instructions": 302,
+      "bounds_check_branches": 0,
+      "panic_calls": 2,
+      "panic_bounds_check_calls": 0,
+      "jo_overflow_checks": 0,
+      "stack_overflow_checks": 0,
+      "ud2": 1,
+      "bounds_check_branch_lines": [],
+      "panic_call_lines": [
+        "11530:\tcall   12570 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>",
+        "11622:\tcall   12570 <_RNvNtCsc36rpYXAlPq_4core9panicking9panic_fmt>"
+      ],
+      "jo_lines": [],
+      "stack_overflow_lines": [],
+      "symbol": "00000000000111b0 <_RNvCs9a1VVJ8qoaN_4main4main>:",
+      "binary": "/tmp/phase3a-bin/d2-sort_hash-rust-unchecked",
+      "sort_hot": {
+        "instructions": 179,
+        "bounds_check_branches": 0,
+        "panic_calls": 0,
+        "panic_bounds_check_calls": 0,
+        "jo_overflow_checks": 0,
+        "stack_overflow_checks": 0,
+        "ud2": 0,
+        "bounds_check_branch_lines": [],
+        "panic_call_lines": [],
+        "jo_lines": [],
+        "stack_overflow_lines": [],
+        "symbol": "00000000000101e0 <_RINvNtNtNtCsc36rpYXAlPq_4core5slice4sort8unstable7ipnsortyNvYyNtNtB8_3cmp10PartialOrd2ltECs9a1VVJ8qoaN_4main>:"
+      }
+    }
+  }
+}
