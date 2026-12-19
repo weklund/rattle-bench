@@ -22,6 +22,16 @@ Every benchmark run is pinned to CPU core 0 (except multi-threaded scaling), use
 | **613-line Rust CLI rewrite** | L | Unmodified 4-module `logpulse` CLI compiled with **0 edits**, ran **1.45x faster** than `rustc` (29.9 vs 43.3 ms), and shrank **8.7x** (262 KB vs 2.27 MB). Proving in Bazel failed on 11 functions (10 left after auto-tactic) |
 | **Tooling & safety** | M | No Cargo/crates.io, no LSP/IDE, no linter, no DWARF debug info or backtraces, Linux `x86_64` only. Unproved native `.rt` silently returns `0` on out-of-bounds array indexing |
 
+## Visual Charts
+
+| Compile Speed Scaling | Four-Language Zlib Showdown |
+|---|---|
+| ![Compile Speed Scaling](assets/chart-compile-scaling.png) | ![Four-Language Zlib Showdown](assets/chart-zlib-languages.png) |
+
+| Runtime Showdown (11 Workloads) | Inside the 11x Integer Math Cliff |
+|---|---|
+| ![Runtime Showdown](assets/chart-runtime-showdown.png) | ![Inside the 11x Integer Math Cliff](assets/chart-overflow-cliff.png) |
+
 ## Reports & Raw Artifacts
 
 - [Claim Audit](claim-audit.md) — line-by-line audit of Anthropic's published Rattle claims
