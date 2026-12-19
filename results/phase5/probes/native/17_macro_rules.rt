@@ -1,0 +1,6 @@
+#![targets("x86_64-linux")]
+macro_rules! twice {
+    ($x:expr) => { $x.wrapping_add($x) };
+}
+#[unconfined]
+fn main() { println!("{}", twice!(6u32)); }

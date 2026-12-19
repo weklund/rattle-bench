@@ -1,0 +1,7 @@
+returncode=-4
+stdout:
+
+stderr:
+panicked at /tmp/phase5-m/crash.rs:4:20:
+index out of bounds
+

@@ -1,0 +1,7 @@
+#![targets("x86_64-linux")]
+#[unconfined]
+fn main() {
+    let text = String::from("moved");
+    let _taken = text;
+    println!("{}", text);
+}

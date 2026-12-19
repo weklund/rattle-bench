@@ -1,0 +1,10 @@
+#![targets("x86_64-linux")]
+use std::ffi::CString;
+unsafe extern "C" { fn strlen(text: *const core::ffi::c_char) -> usize; }
+// Native and dialect builds of a foreign call need an image; the harness records the plain build.
+#[unconfined]
+fn main() {
+    let text = CString::new("rattle").unwrap();
+    let n = unsafe { strlen(text.as_ptr()) };
+    println!("{}", n);
+}

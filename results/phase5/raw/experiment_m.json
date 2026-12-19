@@ -1,0 +1,192 @@
+{
+  "help_returncode": 0,
+  "cargo_rustc": {
+    "returncode": 0,
+    "stderr_tail": "   Compiling cargo-demo v0.1.0 (/tmp/phase5-m/cargo-demo)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s\n"
+  },
+  "cargo_rattle": {
+    "cmd": [
+      "/tmp/rattle-src/rattle/build/rattle",
+      "build",
+      "--unproved",
+      "--crate-name",
+      "cargodemo",
+      "--output",
+      "/tmp/phase5-m/cargo-demo-bin",
+      "/tmp/phase5-m/cargo-demo/Cargo.toml"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "error: expected NAME=PATH, and found `/tmp/phase5-m/cargo-demo/Cargo.toml`\n"
+  },
+  "inventory": {
+    "formatter": {
+      "path": "tools/format/README.md",
+      "exists": true,
+      "cli": "bazel run //tools/format/cli:rattle_format"
+    },
+    "frames": {
+      "path": "tools/frames/README.md",
+      "exists": true
+    },
+    "tracer": {
+      "path": "tools/tracer",
+      "exists": true
+    },
+    "profile": {
+      "path": "tools/profile",
+      "exists": true
+    },
+    "stack_depth": {
+      "path": "tools/stack-depth",
+      "exists": true
+    },
+    "searches": {
+      "language_server": [],
+      "tree_sitter": [],
+      "vscode": [],
+      "rust_analyzer": [
+        "/tmp/rattle-src/rattle/NOTICE",
+        "/tmp/rattle-src/rattle/RELATED_WORK.md"
+      ],
+      "clippy": [
+        "/tmp/rattle-src/rattle/MODULE.bazel",
+        "/tmp/rattle-src/rattle/bazel/foreign.bzl",
+        "/tmp/rattle-src/rattle/compiler/syntax/expand/src/erase/attribute.rt",
+        "/tmp/rattle-src/rattle/compiler/syntax/specs/Hints.antt",
+        "/tmp/rattle-src/rattle/compiler/syntax/tests/src/items.rt",
+        "/tmp/rattle-src/rattle/compiler/syntax/src/parser/hints.rt",
+        "/tmp/rattle-src/rattle/compiler/antt-facade/src/project.rs"
+      ],
+      "rustdoc": []
+    },
+    "root_cargo_toml": false,
+    "root_module_bazel": true,
+    "gdb": null,
+    "addr2line": "/usr/bin/addr2line",
+    "nm": "/usr/bin/nm"
+  },
+  "debug": {
+    "rustc": {
+      "build_returncode": 0,
+      "build_stderr": "",
+      "debug_sections": [
+        "[13] .debug_gdb_s[...] PROGBITS         000000000000ddf8  0000ddf8",
+        "[33] .debug_abbrev     PROGBITS         0000000000000000  00056198",
+        "[34] .debug_info       PROGBITS         0000000000000000  00057431",
+        "[35] .debug_aranges    PROGBITS         0000000000000000  0016c6d4",
+        "[36] .debug_ranges     PROGBITS         0000000000000000  00174394",
+        "[37] .debug_str        PROGBITS         0000000000000000  001f26b4",
+        "[38] .debug_line       PROGBITS         0000000000000000  003c6bd3"
+      ],
+      "has_debug_info": true,
+      "nm_symbol_lines": 1127
+    },
+    "dialect": {
+      "build_returncode": 0,
+      "build_stderr": "note: this build checks no proof, so no theorem covers it\n",
+      "debug_sections": [],
+      "has_debug_info": false,
+      "nm_symbol_lines": 209
+    },
+    "native": {
+      "build_returncode": 0,
+      "build_stderr": "note: this build checks no proof, so no theorem covers it\n",
+      "debug_sections": [],
+      "has_debug_info": false,
+      "nm_symbol_lines": 207
+    }
+  },
+  "crashes": {
+    "rustc": {
+      "returncode": 101,
+      "stdout": "",
+      "stderr": "\nthread 'main' (551073) panicked at /tmp/phase5-m/crash.rs:4:20:\nindex out of bounds: the len is 3 but the index is 9\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+      "nm_main": "0000000000015ed0 T main\n"
+    },
+    "dialect": {
+      "returncode": -4,
+      "stdout": "",
+      "stderr": "panicked at /tmp/phase5-m/crash.rs:4:20:\nindex out of bounds\n",
+      "nm_main": ""
+    },
+    "native": {
+      "returncode": 0,
+      "stdout": "0\n",
+      "stderr": "",
+      "nm_main": ""
+    }
+  },
+  "diagnostics": {
+    "type_mismatch": {
+      "rustc_returncode": 1,
+      "dialect_returncode": 1
+    },
+    "undefined_variable": {
+      "rustc_returncode": 1,
+      "dialect_returncode": 1
+    },
+    "use_after_move": {
+      "rustc_returncode": 1,
+      "dialect_returncode": 1
+    },
+    "non_exhaustive_match": {
+      "rustc_returncode": 1,
+      "dialect_returncode": 1
+    },
+    "syntax_error": {
+      "rustc_returncode": 1,
+      "dialect_returncode": 1
+    }
+  },
+  "targets": {
+    "x86_64_linux_hits": [
+      "/tmp/rattle-src/rattle/phase5_logpulse/src/main.rt",
+      "/tmp/rattle-src/rattle/phase4_utf8/src/main.rt",
+      "/tmp/rattle-src/rattle/tests/generate/src/main.rt",
+      "/tmp/rattle-src/rattle/tests/alignment/realign/src/main.rt",
+      "/tmp/rattle-src/rattle/tests/random/src/main.rt",
+      "/tmp/rattle-src/rattle/tests/deep/src/main.rt",
+      "/tmp/rattle-src/rattle/compiler/body/tests/scribe/src/lib.rt",
+      "/tmp/rattle-src/rattle/compiler/body/tests/src/lib.rt",
+      "/tmp/rattle-src/rattle/compiler/body/src/lib.rt",
+      "/tmp/rattle-src/rattle/compiler/known/src/lib.rt",
+      "/tmp/rattle-src/rattle/compiler/base/shallow/tests/src/lib.rt",
+      "/tmp/rattle-src/rattle/compiler/base/shallow/src/lib.rt",
+      "/tmp/rattle-src/rattle/compiler/base/walk/src/lib.rt",
+      "/tmp/rattle-src/rattle/compiler/base/memo/tests/src/lib.rt",
+      "/tmp/rattle-src/rattle/compiler/base/memo/src/lib.rt"
+    ],
+    "aarch64_hits": [
+      "/tmp/rattle-src/rattle/MODULE.bazel",
+      "/tmp/rattle-src/rattle/bootstrap/LICENSE-MUSL",
+      "/tmp/rattle-src/rattle/tests/errors/foreign/assembly.stderr",
+      "/tmp/rattle-src/rattle/tests/errors/foreign/assembly.rt",
+      "/tmp/rattle-src/rattle/logic/semantics/README.md"
+    ],
+    "windows_hits": [
+      "/tmp/rattle-src/rattle/examples/ray_tracer/scenes/src/room/walls.rs",
+      "/tmp/rattle-src/rattle/examples/ray_tracer/scenes/src/hall/plants.rs",
+      "/tmp/rattle-src/rattle/NOTICE",
+      "/tmp/rattle-src/rattle/compiler/resolve/tests/src/interfaces.rt",
+      "/tmp/rattle-src/rattle/compiler/resolve/tests/src/saved_paths.rt",
+      "/tmp/rattle-src/rattle/compiler/antt-facade/tests/pieces.rs",
+      "/tmp/rattle-src/rattle/tests/errors/tests/malformed.stderr",
+      "/tmp/rattle-src/rattle/tests/errors/tests/malformed.rs",
+      "/tmp/rattle-src/rattle/tests/dialect/conditions/modules/src/main.rs",
+      "/tmp/rattle-src/rattle/tests/dialect/conditions/src/shapes/corners.rs",
+      "/tmp/rattle-src/rattle/tests/dialect/conditions/src/shapes/mod.rs",
+      "/tmp/rattle-src/rattle/tests/dialect/conditions/src/main.rs",
+      "/tmp/rattle-src/rattle/tests/dialect/iterators/src/main.rt",
+      "/tmp/rattle-src/rattle/tests/runner/expectations/src/lib.rs",
+      "/tmp/rattle-src/rattle/tests/random/src/topics/lifetimes.rt"
+    ],
+    "macos_hits": [],
+    "processor_help": "x86-64-v3 (default) or x86-64-v4+vbmi2+vnni+vpopcntdq"
+  },
+  "module_counts": {
+    "core": 394,
+    "std": 336,
+    "alloc": 40
+  }
+}

@@ -1,0 +1,669 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase5_logpulse:logpulse (1 packages loaded, 0 targets configured)
+Analyzing: target //phase5_logpulse:logpulse (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase5_logpulse:logpulse (3 packages loaded, 177 targets configured).
+[54 / 58] Checking the theorem of //phase5_logpulse:logpulse; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase5_logpulse/BUILD.bazel:3:14: Checking the theorem of //phase5_logpulse:logpulse failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase5_logpulse:logpulse) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name logpulse --output bazel-out/k8-fastbuild/bin/phase5_logpulse/logpulse.theorem --threads 12 --logic-hashes ... (remaining 105 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `index-impl-Aggregator-for-ServiceIndex-observe` has goals that proofs/ doesn't answer
+  --> phase5_logpulse/src/index.rt:34:5
+   |
+34 |     fn observe(&mut self, record: &LogRecord) {
+   |     ^
+      this-call : ThisCall
+      args : { self : MutValue index-ServiceIndex-Value; record : RefValue model-LogRecord-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-total : args.self.old.total < (2 ^ 64); self-errors : args.self.old.errors < (2 ^ 64); self-first_timestamp-variants : { Some : (this-field-0 : string-String-Value) → (args.self.old.first_timestamp ≡ option-Option-make-Some string-String-Value this-field-0) → string-String-facts target this-field-0; }; self-last_timestamp-variants : { Some : (this-field-0 : string-String-Value) → (args.self.old.last_timestamp ≡ option-Option-make-Some string-String-Value this-field-0) → string-String-facts target this-field-0; }; record-timestamp-facts : string-String-facts target args.record.now.timestamp; record-service-facts : string-String-facts target args.record.now.service; record-latency_ms : args.record.now.latency_ms < (2 ^ 32); record-status : args.record.now.status < (2 ^ 16); record-message-facts : string-String-facts target args.record.now.message; }
+    goal overflow_add-total, line 35 : (args.self.old.total + 1) < (2 ^ 64)
+      is_error : { result : Bool; }
+      if-is_error : { is : is_error.result ≡ true; }
+    goal overflow_add-errors, line 37 : (args.self.old.errors + 1) < (2 ^ 64)
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use index-impl-Aggregator-for-ServiceIndex-observe-overflow_add-total-goal
+      pub index-impl-Aggregator-for-ServiceIndex-observe-overflow_add-total {𝓁} : index-impl-Aggregator-for-ServiceIndex-observe-overflow_add-total-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      index-impl-Aggregator-for-ServiceIndex-observe-overflow_add-total known = grind_qf
+
+error: `index-impl-Report-to_json` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/index.rt:102:5
+    |
+102 |     pub fn to_json(&self) -> String {
+    |     ^
+    given loop-index : index-impl-Report-to_json-loop-index → Type κ
+      -- index-impl-Report-to_json-loop-index is { this-call : ThisCall; args : { self : RefValue index-Report-Value; }; self : RefValue index-Report-Value; body : string-String-Value; body-initial : string-String-Value; index-iterator : iter-counting-Enumerate-Value (slice-iter-Iter-Value index-ServiceRow-Value); index-iterator-initial : iter-counting-Enumerate-Value (slice-iter-Iter-Value index-ServiceRow-Value); target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { self : RefValue index-Report-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-lines : args.self.now.lines < (2 ^ 64); self-errors : args.self.now.errors < (2 ^ 64); self-services-facts : vec-Vec-facts index-ServiceRow-Value alloc-Global-Value target (λ item. BothFacts (string-String-facts target item.service) (BothFacts (item.count < (2 ^ 64)) (BothFacts (item.errors < (2 ^ 64)) (BothFacts (InRange (floats (plain_float binary64)) item.error_rate) (BothFacts (InRange (floats (plain_float binary64)) item.mean_latency_ms) (BothFacts (item.p95_latency_ms < (2 ^ 32)) (BothFacts (item.max_latency_ms < (2 ^ 32)) (BothFacts (length item.levels ≡ 4) (EachItem ℕ (λ item. item < (2 ^ 64)) item.levels))))))))) (λ item. NoFact) args.self.now.services; self-first_timestamp-facts : string-String-facts target args.self.now.first_timestamp; self-last_timestamp-facts : string-String-facts target args.self.now.last_timestamp; }
+      new-body : { result : string-String-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-body.result; }; range-facts : string-String-facts target new-body.result; }
+      borrow-push : { new : string-String-Value; }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ specs.utf8.encode character⟧ where self = { old = new-body.result; new = borrow-push.new; }, character = 123; }; }
+      ranges-returned-body : { body-facts : string-String-facts target borrow-push.new; }
+      format!new : { result : fmt-eager-Arguments-Value; ensures : { value : ⟦(result.is_ok ≡ true) × (result.is_plain ≡ true) × (result.text ≡ start.now)⟧ where start = str-RefStr-make-RefStr (&index-impl-Report-to_json-string-0), result = format!new.result; }; }
+      format!display : { result : fmt-eager-Arguments-Value; ensures : { value : ⟦specs.fmt.Fills (T-Display.shows value.now) after.now self result⟧ where self = format!new.result, value = { now = args.self.now.lines; }, after = str-RefStr-make-RefStr (&index-impl-Report-to_json-string-1), result = format!display.result; }; }
+      format!format : { result : string-String-Value; ensures : { value : ⟦result ≡ arguments.text⟧ where arguments = format!display.result, result = format!format.result; }; range-facts; }
+      deref : { result : str-RefStr-Value; ensures : { value : ⟦has_text self.now result.now⟧ where self = { now = format!format.result; }, result = deref.result; }; range-facts; }
+      borrow-push_str : { new : string-String-Value; }
+      push_str : { result : ⊤; ensures : ⟦value : self.new ≡ self.old ++ text.now; is_utf8 : specs.utf8.IsUtf8 text.now⟧ where self = { old = borrow-push.new; new = borrow-push_str.new; }, text = deref.result; }
+      ranges-returned-body-2 : { body-facts; }
+      drop-value : ⟦dropped self⟧ where self = format!format.result
+      format!new-2 : { result : fmt-eager-Arguments-Value; ensures : { value : ⟦(result.is_ok ≡ true) × (result.is_plain ≡ true) × (result.text ≡ start.now)⟧ where start = str-RefStr-make-RefStr (&index-impl-Report-to_json-string-2), result = format!new-2.result; }; }
+      format!display-2 : { result : fmt-eager-Arguments-Value; ensures : { value : ⟦specs.fmt.Fills (T-Display.shows value.now) after.now self result⟧ where self = format!new-2.result, value = { now = args.self.now.errors; }, after = str-RefStr-make-RefStr (&index-impl-Report-to_json-string-1), result = format!display-2.result; }; }
+      format!format-2 : { result : string-String-Value; ensures : { value : ⟦result ≡ arguments.text⟧ where arguments = format!display-2.result, result = format!format-2.result; }; range-facts; }
+      deref-2 : { result : str-RefStr-Value; ensures : { value : ⟦has_text self.now result.now⟧ where self = { now = format!format-2.result; }, result = deref-2.result; }; range-facts; }
+      borrow-push_str-2 : { new : string-String-Value; }
+      push_str-2 : { result : ⊤; ensures : ⟦value : self.new ≡ self.old ++ text.now; is_utf8 : specs.utf8.IsUtf8 text.now⟧ where self = { old = borrow-push_str.new; new = borrow-push_str-2.new; }, text = deref-2.result; }
+      ranges-returned-body-3 : { body-facts; }
+      drop-value-2 : ⟦dropped self⟧ where self = format!format-2.result
+      format!if-lines-eq0 : { is : ¬ (args.self.now.lines ≡ 0); }
+    goal format!cast-errors-else-lines-eq0, line 107 : (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.errors).Defined
+    goal format!cast-lines-else-lines-eq0, line 107 : (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.lines).Defined
+    goal format!not_nan_div-errors-else-lines-eq0, line 107 : NotNan (float_div binary64 (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.errors).result (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.lines).result)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.given use index-impl-Report-to_json-given
+      abbrev pub index-impl-Report-to_json {𝓁} : index-impl-Report-to_json-given {𝓁, _}
+      index-impl-Report-to_json = record { loop-index = ..; }
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use index-impl-Report-to_json-format!cast-errors-else-lines-eq0-goal
+      pub index-impl-Report-to_json-format!cast-errors-else-lines-eq0 {𝓁} : index-impl-Report-to_json-format!cast-errors-else-lines-eq0-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      index-impl-Report-to_json-format!cast-errors-else-lines-eq0 known = grind_qf
+
+error: `index-aggregate-closure-1-FnMut-call_mut` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/index.rt:166:27
+    |
+166 |     records.iter().filter(|record| keep(record)).for_each(|record| aggregator.observe(record));
+    |                           ^
+    -- this closure is passed as `Unconditional`, as to `map` or `filter`, or has a `prove!`, so its goals have to hold at any argument
+    -- a `for` loop or `fold` knows which items it is given
+      this-call : ThisCall
+      args : { self : MutValue (index-aggregate-closure-1-Value generics.A.Value generics.F.Value (MutValue generics.F.Value)); parameter-1 : TupleOf (cons (RefValue (RefValue model-LogRecord-Value)) nil); }
+      requires : ⟦pre self.old arguments⟧ where self = args.self, arguments = args.parameter-1
+      ranges : { parameter-1-field-0-latency_ms : args.parameter-1.now.now.latency_ms < (2 ^ 32); parameter-1-field-0-status : args.parameter-1.now.now.status < (2 ^ 16); }
+      borrow-keep : { new : generics.F.Value; }
+    goal keep-requires, line 166 : ⟦pre self.old arguments⟧ where self = { old = args.self.old.keep.old; new = borrow-keep.new; }, arguments = { now = args.parameter-1.now.now; }
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use index-aggregate-closure-1-FnMut-call_mut-keep-requires-goal
+      from Rattle.std.contracts use string-String-read-Hidden
+      pub index-aggregate-closure-1-FnMut-call_mut-keep-requires {𝓁} : ⦃the-string-String-read : string-String-read-Hidden {𝓁}⦄ → index-aggregate-closure-1-FnMut-call_mut-keep-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      index-aggregate-closure-1-FnMut-call_mut-keep-requires generics known = grind_qf
+
+error: `model-impl-ServiceStats-record` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/model.rt:121:5
+    |
+121 |     pub fn record(&mut self, record: &LogRecord) {
+    |     ^
+      this-call : ThisCall
+      args : { self : MutValue model-ServiceStats-Value; record : RefValue model-LogRecord-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-count : args.self.old.count < (2 ^ 64); self-errors : args.self.old.errors < (2 ^ 64); self-latency_sum : args.self.old.latency_sum < (2 ^ 64); self-latencies-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 32)) (λ item. NoFact) args.self.old.latencies; self-max_latency : args.self.old.max_latency < (2 ^ 32); self-levels-length : length args.self.old.levels ≡ 4; self-levels-items : EachItem ℕ (λ item. item < (2 ^ 64)) args.self.old.levels; record-timestamp-facts : string-String-facts target args.record.now.timestamp; record-service-facts : string-String-facts target args.record.now.service; record-latency_ms : args.record.now.latency_ms < (2 ^ 32); record-status : args.record.now.status < (2 ^ 16); record-message-facts : string-String-facts target args.record.now.message; }
+    goal overflow_add-count, line 122 : (args.self.old.count + 1) < (2 ^ 64)
+      is_error : { result : Bool; }
+      if-is_error : { is : is_error.result ≡ true; }
+    goal overflow_add-errors, line 124 : (args.self.old.errors + 1) < (2 ^ 64)
+      -- no longer known: if-is_error
+      if-is_error : { self-errors : ℕ; branch :
+      | inl way
+        if-is_error : { is : is_error.result ≡ true; }
+        self-errors-is : if-is_error.self-errors ≡ args.self.old.errors + 1
+      | inr way
+        if-is_error : { is : is_error.result ≡ false; }
+        self-errors-is : if-is_error.self-errors ≡ args.self.old.errors
+      }
+      ranges-if-is_error : { self-errors : if-is_error.self-errors < (2 ^ 64); }
+      from : { result : ℕ; ensures : { value : ⟦from_gives value result⟧ where value = args.record.now.latency_ms, result = from.result; }; range : from.result < (2 ^ 64); }
+    goal overflow_add-latency_sum, line 126 : (args.self.old.latency_sum + from.result) < (2 ^ 64)
+      borrow-push : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = args.self.old.latencies; new = borrow-push.new; }, value = args.record.now.latency_ms; }; }
+      ranges-returned-self-latencies : { self-latencies-facts; }
+      if-latency_ms-max_latency : { self-max_latency : ℕ; branch :
+      | inl way
+        if-latency_ms-max_latency : { is : args.self.old.max_latency < args.record.now.latency_ms; }
+        self-max_latency-is : if-latency_ms-max_latency.self-max_latency ≡ args.record.now.latency_ms
+      | inr way
+        if-latency_ms-max_latency : { is : args.record.now.latency_ms ≤ args.self.old.max_latency; }
+        self-max_latency-is : if-latency_ms-max_latency.self-max_latency ≡ args.self.old.max_latency
+      }
+      ranges-if-latency_ms-max_latency : { self-max_latency : if-latency_ms-max_latency.self-max_latency < (2 ^ 32); }
+      match-level : { slot : ℕ; branch :
+      | inl way
+        in-Debug : { is : args.record.now.level ≡ model-Level-make-Debug; }
+        slot-is : match-level.slot ≡ 0
+      | inr (inl way)
+        in-Info : { is : args.record.now.level ≡ model-Level-make-Info; }
+        slot-is : match-level.slot ≡ 1
+      | inr (inr (inl way))
+        in-Warn : { is : args.record.now.level ≡ model-Level-make-Warn; }
+        slot-is : match-level.slot ≡ 2
+      | inr (inr (inr way))
+        in-Error : { is : args.record.now.level ≡ model-Level-make-Error; }
+        slot-is : match-level.slot ≡ 3
+      }
+      ranges-match-level : { slot : match-level.slot < (address_space target); }
+    goal in_bounds-self-levels, line 137 : match-level.slot < 4
+      element-self-levels : { value : ℕ; is : get_elem? args.self.old.levels match-level.slot ≡ Some element-self-levels.value; }
+      ranges-self-levels : { value : element-self-levels.value < (2 ^ 64); }
+    goal overflow_add-levels, line 137 : (element-self-levels.value + 1) < (2 ^ 64)
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use model-impl-ServiceStats-record-overflow_add-count-goal
+      pub model-impl-ServiceStats-record-overflow_add-count {𝓁} : model-impl-ServiceStats-record-overflow_add-count-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      model-impl-ServiceStats-record-overflow_add-count known = grind_qf
+
+error: `model-impl-ServiceStats-error_rate` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/model.rt:140:5
+    |
+140 |     pub fn error_rate(&self) -> f64 {
+    |     ^
+      this-call : ThisCall
+      args : { self : RefValue model-ServiceStats-Value; }
+      ranges : { self-count : args.self.now.count < (2 ^ 64); self-errors : args.self.now.errors < (2 ^ 64); self-latency_sum : args.self.now.latency_sum < (2 ^ 64); self-max_latency : args.self.now.max_latency < (2 ^ 32); self-levels-length : length args.self.now.levels ≡ 4; self-levels-items : EachItem ℕ (λ item. item < (2 ^ 64)) args.self.now.levels; }
+      if-count-eq0 : { is : ¬ (args.self.now.count ≡ 0); }
+    goal cast-result, line 144 : (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.errors).Defined
+    goal cast-result-else-count-eq0, line 144 : (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.count).Defined
+    goal not_nan_div-result, line 144 : NotNan (float_div binary64 (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.errors).result (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.count).result)
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use model-impl-ServiceStats-error_rate-cast-result-goal
+      pub model-impl-ServiceStats-error_rate-cast-result {𝓁} : model-impl-ServiceStats-error_rate-cast-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      model-impl-ServiceStats-error_rate-cast-result known = grind_qf
+
+error: `model-impl-ServiceStats-mean_latency` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/model.rt:148:5
+    |
+148 |     pub fn mean_latency(&self) -> f64 {
+    |     ^
+      this-call : ThisCall
+      args : { self : RefValue model-ServiceStats-Value; }
+      ranges : { self-count : args.self.now.count < (2 ^ 64); self-errors : args.self.now.errors < (2 ^ 64); self-latency_sum : args.self.now.latency_sum < (2 ^ 64); self-max_latency : args.self.now.max_latency < (2 ^ 32); self-levels-length : length args.self.now.levels ≡ 4; self-levels-items : EachItem ℕ (λ item. item < (2 ^ 64)) args.self.now.levels; }
+      if-count-eq0 : { is : ¬ (args.self.now.count ≡ 0); }
+    goal cast-result, line 152 : (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.latency_sum).Defined
+    goal cast-result-else-count-eq0, line 152 : (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.count).Defined
+    goal not_nan_div-result, line 152 : NotNan (float_div binary64 (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.latency_sum).result (converted exactly (int_sort u64) (floats (plain_float binary64)) args.self.now.count).result)
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use model-impl-ServiceStats-mean_latency-cast-result-goal
+      pub model-impl-ServiceStats-mean_latency-cast-result {𝓁} : model-impl-ServiceStats-mean_latency-cast-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      model-impl-ServiceStats-mean_latency-cast-result known = grind_qf
+
+error: `model-percentile` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/model.rt:158:1
+    |
+158 | pub fn percentile(sorted: &[u32], pct: u32) -> u32 {
+    | ^
+      this-call : ThisCall
+      args : { sorted : slice-RefSlice-Value ℕ; pct : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { sorted-length : (2 * (length args.sorted.now)) < (address_space target); sorted-items : EachItem ℕ (λ item. item < (2 ^ 32)) args.sorted.now; pct : args.pct < (2 ^ 32); }
+      is_empty : { result : Bool; ensures : { value : ⟦result ≡ eqb (length self.now) 0⟧ where self = args.sorted, result = is_empty.result; }; }
+      if-is_empty : { is : is_empty.result ≡ false; }
+    goal cast-rank, line 162 : args.pct < (2 ^ 64)
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.sorted, result = len.result; }; range : len.result < (address_space target); }
+    goal cast-rank-2, line 162 : len.result < (2 ^ 64)
+    goal overflow_mul-rank, line 162 : (args.pct * len.result) < (2 ^ 64)
+      div_ceil-rank : { result : ℕ; ensures : ⟦value : result ≡ specs.unsigned.div_ceil self other; nonzero : 0 < other⟧ where self = args.pct * len.result, other = 100, result = div_ceil-rank.result; range : div_ceil-rank.result < (2 ^ 64); }
+      saturating_sub : { result : ℕ; ensures : { value : ⟦result ≡ self - other⟧ where self = div_ceil-rank.result, other = 1, result = saturating_sub.result; }; range : saturating_sub.result < (2 ^ 64); }
+    goal cast-index, line 163 : saturating_sub.result < (address_space target)
+      index : { result : ℕ; is : index.result ≡ saturating_sub.result; range : index.result < (address_space target); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = args.sorted, result = len-2.result; }; range : len-2.result < (address_space target); }
+    goal overflow_sub-len, line 164 : 1 ≤ len-2.result
+      min : { result : ℕ; ensures : { value : ⟦result ≡ min self other⟧ where self = index.result, other = len-2.result - 1, result = min.result; }; range : min.result < (address_space target); }
+    goal in_bounds-sorted, line 164 : min.result < (length args.sorted.now)
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use model-percentile-cast-rank-goal
+      pub model-percentile-cast-rank {𝓁} : model-percentile-cast-rank-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      model-percentile-cast-rank known = grind_qf
+
+error: `parser-validate_timestamp` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/parser.rt:110:1
+    |
+110 | fn validate_timestamp(text: &str) -> Result<(), ParseError> {
+    | ^
+    -- the contract of `parser-validate_timestamp-closure-1-Fn-call`, from its body:
+      this-call : ThisCall
+      args : { self : RefValue (parser-validate_timestamp-closure-1-Value (slice-RefSlice-Value ℕ)); parameter-1 : TupleOf (cons ℕ nil); }
+      requires : ⟦pre self.now arguments⟧ where self = args.self, arguments = args.parameter-1
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-bytes-length : (2 * (length args.self.now.bytes.now)) < (address_space target); self-bytes-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.self.now.bytes.now; parameter-1-field-0 : args.parameter-1 < (address_space target); }
+    requires in_bounds-value-bytes, line 115 : args.parameter-1 < (length args.self.now.bytes.now)
+      element-value-bytes : { value : ℕ; is : get_elem? args.self.now.bytes.now args.parameter-1 ≡ Some element-value-bytes.value; }
+      ranges-value-bytes : { value : element-value-bytes.value < (2 ^ 8); }
+      is_ascii_digit : { result : Bool; ensures : { value : ⟦result ≡ specs.char.is_ascii_digit self.now⟧ where self = { now = element-value-bytes.value; }, result = is_ascii_digit.result; }; }
+    returns, line 115 : is_ascii_digit.result
+    -- the goals of `parser-validate_timestamp`:
+      this-call : ThisCall
+      args : { text : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { text-facts : str-RefStr-facts target args.text; }
+      as_bytes-bytes : { result : slice-RefSlice-Value ℕ; ensures : ⟦same : result.now ≡ self.now; is_utf8 : specs.utf8.IsUtf8 self.now⟧ where self = args.text, result = as_bytes-bytes.result; range-length : (2 * (length as_bytes-bytes.result.now)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 8)) as_bytes-bytes.result.now; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = as_bytes-bytes.result, result = len.result; }; range : len.result < (address_space target); }
+      if-len-ne19 : { is : len.result ≡ 19; }
+    goal digit-requires-in_bounds-value-bytes, line 116 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 0
+      digit : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 0, result = digit.result; }; }
+      if-digit : { is : digit.result ≡ true; }
+    goal digit-then-digit-requires-in_bounds-value-bytes, line 117 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 1
+      digit-then-digit : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 1, result = digit-then-digit.result; }; }
+      if-digit-then-digit : { is : digit-then-digit.result ≡ true; }
+    goal digit-then-digit-2-requires-in_bounds-value-bytes, line 118 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 2
+      digit-then-digit-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 2, result = digit-then-digit-2.result; }; }
+      if-digit-then-digit-2 : { is : digit-then-digit-2.result ≡ true; }
+    goal digit-then-digit-3-requires-in_bounds-value-bytes, line 119 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 3
+      digit-then-digit-3 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 3, result = digit-then-digit-3.result; }; }
+      if-digit-then-digit-3 : { is : digit-then-digit-3.result ≡ true; }
+    goal in_bounds-bytes, line 120 : 4 < (length as_bytes-bytes.result.now)
+      element-bytes : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 4 ≡ Some element-bytes.value; }
+      ranges-bytes : { value : element-bytes.value < (2 ^ 8); }
+      if-bytes-eq45 : { is : element-bytes.value ≡ 45; }
+    goal digit-then-bytes-eq45-requires-in_bounds-value-bytes, line 121 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 5
+      digit-then-bytes-eq45 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 5, result = digit-then-bytes-eq45.result; }; }
+      if-digit-then-bytes-eq45 : { is : digit-then-bytes-eq45.result ≡ true; }
+    goal digit-then-digit-4-requires-in_bounds-value-bytes, line 122 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 6
+      digit-then-digit-4 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 6, result = digit-then-digit-4.result; }; }
+      if-digit-then-digit-4 : { is : digit-then-digit-4.result ≡ true; }
+    goal in_bounds-bytes-2, line 123 : 7 < (length as_bytes-bytes.result.now)
+      element-bytes-2 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 7 ≡ Some element-bytes-2.value; }
+      ranges-bytes-2 : { value : element-bytes-2.value < (2 ^ 8); }
+      if-bytes-eq45-then-digit : { is : element-bytes-2.value ≡ 45; }
+    goal digit-then-bytes-eq45-2-requires-in_bounds-value-bytes, line 124 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 8
+      digit-then-bytes-eq45-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 8, result = digit-then-bytes-eq45-2.result; }; }
+      if-digit-then-bytes-eq45-2 : { is : digit-then-bytes-eq45-2.result ≡ true; }
+    goal digit-then-digit-5-requires-in_bounds-value-bytes, line 125 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 9
+      digit-then-digit-5 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 9, result = digit-then-digit-5.result; }; }
+      if-digit-then-digit-5 : { is : digit-then-digit-5.result ≡ true; }
+    goal in_bounds-bytes-3, line 126 : 10 < (length as_bytes-bytes.result.now)
+      element-bytes-3 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 10 ≡ Some element-bytes-3.value; }
+      ranges-bytes-3 : { value : element-bytes-3.value < (2 ^ 8); }
+      if-bytes-eq84 : { is : element-bytes-3.value ≡ 84; }
+    goal digit-then-bytes-eq84-requires-in_bounds-value-bytes, line 127 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 11
+      digit-then-bytes-eq84 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 11, result = digit-then-bytes-eq84.result; }; }
+      if-digit-then-bytes-eq84 : { is : digit-then-bytes-eq84.result ≡ true; }
+    goal digit-then-digit-6-requires-in_bounds-value-bytes, line 128 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 12
+      digit-then-digit-6 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 12, result = digit-then-digit-6.result; }; }
+      if-digit-then-digit-6 : { is : digit-then-digit-6.result ≡ true; }
+    goal in_bounds-bytes-4, line 129 : 13 < (length as_bytes-bytes.result.now)
+      element-bytes-4 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 13 ≡ Some element-bytes-4.value; }
+      ranges-bytes-4 : { value : element-bytes-4.value < (2 ^ 8); }
+      if-bytes-eq58 : { is : element-bytes-4.value ≡ 58; }
+    goal digit-then-bytes-eq58-requires-in_bounds-value-bytes, line 130 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 14
+      digit-then-bytes-eq58 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 14, result = digit-then-bytes-eq58.result; }; }
+      if-digit-then-bytes-eq58 : { is : digit-then-bytes-eq58.result ≡ true; }
+    goal digit-then-digit-7-requires-in_bounds-value-bytes, line 131 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 15
+      digit-then-digit-7 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 15, result = digit-then-digit-7.result; }; }
+      if-digit-then-digit-7 : { is : digit-then-digit-7.result ≡ true; }
+    goal in_bounds-bytes-5, line 132 : 16 < (length as_bytes-bytes.result.now)
+      element-bytes-5 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 16 ≡ Some element-bytes-5.value; }
+      ranges-bytes-5 : { value : element-bytes-5.value < (2 ^ 8); }
+      if-bytes-eq58-then-digit : { is : element-bytes-5.value ≡ 58; }
+    goal digit-then-bytes-eq58-2-requires-in_bounds-value-bytes, line 133 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 17
+      digit-then-bytes-eq58-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 17, result = digit-then-bytes-eq58-2.result; }; }
+      if-digit-then-bytes-eq58-2 : { is : digit-then-bytes-eq58-2.result ≡ true; }
+    goal digit-then-digit-8-requires-in_bounds-value-bytes, line 134 : parser-validate_timestamp-closure-1-Fn-call-pre-in_bounds-value-bytes { } { bytes = as_bytes-bytes.result; } 18
+      -- no longer known: if-digit, digit-then-digit, if-digit-then-digit, digit-then-digit-2, if-digit-then-digit-2, digit-then-digit-3, if-digit-then-digit-3, element-bytes, ranges-bytes, if-bytes-eq45, digit-then-bytes-eq45, if-digit-then-bytes-eq45, digit-then-digit-4, if-digit-then-digit-4, element-bytes-2, ranges-bytes-2, if-bytes-eq45-then-digit, digit-then-bytes-eq45-2, if-digit-then-bytes-eq45-2, digit-then-digit-5, if-digit-then-digit-5, element-bytes-3, ranges-bytes-3, if-bytes-eq84, digit-then-bytes-eq84, if-digit-then-bytes-eq84, digit-then-digit-6, if-digit-then-digit-6, element-bytes-4, ranges-bytes-4, if-bytes-eq58, digit-then-bytes-eq58, if-digit-then-bytes-eq58, digit-then-digit-7, if-digit-then-digit-7, element-bytes-5, ranges-bytes-5, if-bytes-eq58-then-digit, digit-then-bytes-eq58-2, if-digit-then-bytes-eq58-2
+      after-if-digit : { shape : Bool; branch :
+      | inl way
+        if-digit : { is : digit.result ≡ true; }
+        digit-then-digit : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 1, result = digit-then-digit.result; }; }
+        if-digit-then-digit : { is : digit-then-digit.result ≡ true; }
+        digit-then-digit-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 2, result = digit-then-digit-2.result; }; }
+        if-digit-then-digit-2 : { is : digit-then-digit-2.result ≡ true; }
+        digit-then-digit-3 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 3, result = digit-then-digit-3.result; }; }
+        if-digit-then-digit-3 : { is : digit-then-digit-3.result ≡ true; }
+        element-bytes : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 4 ≡ Some element-bytes.value; }
+        ranges-bytes : { value : element-bytes.value < (2 ^ 8); }
+        if-bytes-eq45 : { is : element-bytes.value ≡ 45; }
+        digit-then-bytes-eq45 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 5, result = digit-then-bytes-eq45.result; }; }
+        if-digit-then-bytes-eq45 : { is : digit-then-bytes-eq45.result ≡ true; }
+        digit-then-digit-4 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 6, result = digit-then-digit-4.result; }; }
+        if-digit-then-digit-4 : { is : digit-then-digit-4.result ≡ true; }
+        element-bytes-2 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 7 ≡ Some element-bytes-2.value; }
+        ranges-bytes-2 : { value : element-bytes-2.value < (2 ^ 8); }
+        if-bytes-eq45-then-digit : { is : element-bytes-2.value ≡ 45; }
+        digit-then-bytes-eq45-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 8, result = digit-then-bytes-eq45-2.result; }; }
+        if-digit-then-bytes-eq45-2 : { is : digit-then-bytes-eq45-2.result ≡ true; }
+        digit-then-digit-5 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 9, result = digit-then-digit-5.result; }; }
+        if-digit-then-digit-5 : { is : digit-then-digit-5.result ≡ true; }
+        element-bytes-3 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 10 ≡ Some element-bytes-3.value; }
+        ranges-bytes-3 : { value : element-bytes-3.value < (2 ^ 8); }
+        if-bytes-eq84 : { is : element-bytes-3.value ≡ 84; }
+        digit-then-bytes-eq84 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 11, result = digit-then-bytes-eq84.result; }; }
+        if-digit-then-bytes-eq84 : { is : digit-then-bytes-eq84.result ≡ true; }
+        digit-then-digit-6 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 12, result = digit-then-digit-6.result; }; }
+        if-digit-then-digit-6 : { is : digit-then-digit-6.result ≡ true; }
+        element-bytes-4 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 13 ≡ Some element-bytes-4.value; }
+        ranges-bytes-4 : { value : element-bytes-4.value < (2 ^ 8); }
+        if-bytes-eq58 : { is : element-bytes-4.value ≡ 58; }
+        digit-then-bytes-eq58 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 14, result = digit-then-bytes-eq58.result; }; }
+        if-digit-then-bytes-eq58 : { is : digit-then-bytes-eq58.result ≡ true; }
+        digit-then-digit-7 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 15, result = digit-then-digit-7.result; }; }
+        if-digit-then-digit-7 : { is : digit-then-digit-7.result ≡ true; }
+        element-bytes-5 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 16 ≡ Some element-bytes-5.value; }
+        ranges-bytes-5 : { value : element-bytes-5.value < (2 ^ 8); }
+        if-bytes-eq58-then-digit : { is : element-bytes-5.value ≡ 58; }
+        digit-then-bytes-eq58-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 17, result = digit-then-bytes-eq58-2.result; }; }
+        if-digit-then-bytes-eq58-2 : { is : digit-then-bytes-eq58-2.result ≡ true; }
+        digit-then-digit-8 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 18, result = digit-then-digit-8.result; }; }
+        if-digit-then-digit-8 : { is : digit-then-digit-8.result ≡ true; }
+        shape-is : after-if-digit.shape ≡ true
+      | inr way
+        not-then-digit : { branch :
+        | inl way
+          if-digit : { is : digit.result ≡ false; }
+        | inr (inl way)
+          if-digit : { is : digit.result ≡ true; }
+          digit-then-digit : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 1, result = digit-then-digit.result; }; }
+          if-digit-then-digit : { is : digit-then-digit.result ≡ false; }
+        | inr (inr (inl way))
+          -- as in the way before, through digit-then-digit
+          if-digit-then-digit : { is : digit-then-digit.result ≡ true; }
+          digit-then-digit-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 2, result = digit-then-digit-2.result; }; }
+          if-digit-then-digit-2 : { is : digit-then-digit-2.result ≡ false; }
+        | inr (inr (inr (inl way)))
+          -- as in the way before, through digit-then-digit-2
+          if-digit-then-digit-2 : { is : digit-then-digit-2.result ≡ true; }
+          digit-then-digit-3 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 3, result = digit-then-digit-3.result; }; }
+          if-digit-then-digit-3 : { is : digit-then-digit-3.result ≡ false; }
+        | inr (inr (inr (inr (inl way))))
+          -- as in the way before, through digit-then-digit-3
+          if-digit-then-digit-3 : { is : digit-then-digit-3.result ≡ true; }
+          element-bytes : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 4 ≡ Some element-bytes.value; }
+          ranges-bytes : { value : element-bytes.value < (2 ^ 8); }
+          if-bytes-eq45 : { is : ¬ (element-bytes.value ≡ 45); }
+        | inr (inr (inr (inr (inr (inl way)))))
+          -- as in the way before, through ranges-bytes
+          if-bytes-eq45 : { is : element-bytes.value ≡ 45; }
+          digit-then-bytes-eq45 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 5, result = digit-then-bytes-eq45.result; }; }
+          if-digit-then-bytes-eq45 : { is : digit-then-bytes-eq45.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inl way))))))
+          -- as in the way before, through digit-then-bytes-eq45
+          if-digit-then-bytes-eq45 : { is : digit-then-bytes-eq45.result ≡ true; }
+          digit-then-digit-4 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 6, result = digit-then-digit-4.result; }; }
+          if-digit-then-digit-4 : { is : digit-then-digit-4.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inr (inl way)))))))
+          -- as in the way before, through digit-then-digit-4
+          if-digit-then-digit-4 : { is : digit-then-digit-4.result ≡ true; }
+          element-bytes-2 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 7 ≡ Some element-bytes-2.value; }
+          ranges-bytes-2 : { value : element-bytes-2.value < (2 ^ 8); }
+          if-bytes-eq45-then-digit : { is : ¬ (element-bytes-2.value ≡ 45); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))
+          -- as in the way before, through ranges-bytes-2
+          if-bytes-eq45-then-digit : { is : element-bytes-2.value ≡ 45; }
+          digit-then-bytes-eq45-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 8, result = digit-then-bytes-eq45-2.result; }; }
+          if-digit-then-bytes-eq45-2 : { is : digit-then-bytes-eq45-2.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))
+          -- as in the way before, through digit-then-bytes-eq45-2
+          if-digit-then-bytes-eq45-2 : { is : digit-then-bytes-eq45-2.result ≡ true; }
+          digit-then-digit-5 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 9, result = digit-then-digit-5.result; }; }
+          if-digit-then-digit-5 : { is : digit-then-digit-5.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))
+          -- as in the way before, through digit-then-digit-5
+          if-digit-then-digit-5 : { is : digit-then-digit-5.result ≡ true; }
+          element-bytes-3 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 10 ≡ Some element-bytes-3.value; }
+          ranges-bytes-3 : { value : element-bytes-3.value < (2 ^ 8); }
+          if-bytes-eq84 : { is : ¬ (element-bytes-3.value ≡ 84); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))
+          -- as in the way before, through ranges-bytes-3
+          if-bytes-eq84 : { is : element-bytes-3.value ≡ 84; }
+          digit-then-bytes-eq84 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 11, result = digit-then-bytes-eq84.result; }; }
+          if-digit-then-bytes-eq84 : { is : digit-then-bytes-eq84.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))
+          -- as in the way before, through digit-then-bytes-eq84
+          if-digit-then-bytes-eq84 : { is : digit-then-bytes-eq84.result ≡ true; }
+          digit-then-digit-6 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 12, result = digit-then-digit-6.result; }; }
+          if-digit-then-digit-6 : { is : digit-then-digit-6.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))))
+          -- as in the way before, through digit-then-digit-6
+          if-digit-then-digit-6 : { is : digit-then-digit-6.result ≡ true; }
+          element-bytes-4 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 13 ≡ Some element-bytes-4.value; }
+          ranges-bytes-4 : { value : element-bytes-4.value < (2 ^ 8); }
+          if-bytes-eq58 : { is : ¬ (element-bytes-4.value ≡ 58); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))))
+          -- as in the way before, through ranges-bytes-4
+          if-bytes-eq58 : { is : element-bytes-4.value ≡ 58; }
+          digit-then-bytes-eq58 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 14, result = digit-then-bytes-eq58.result; }; }
+          if-digit-then-bytes-eq58 : { is : digit-then-bytes-eq58.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))))))
+          -- as in the way before, through digit-then-bytes-eq58
+          if-digit-then-bytes-eq58 : { is : digit-then-bytes-eq58.result ≡ true; }
+          digit-then-digit-7 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 15, result = digit-then-digit-7.result; }; }
+          if-digit-then-digit-7 : { is : digit-then-digit-7.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))))))
+          -- as in the way before, through digit-then-digit-7
+          if-digit-then-digit-7 : { is : digit-then-digit-7.result ≡ true; }
+          element-bytes-5 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 16 ≡ Some element-bytes-5.value; }
+          ranges-bytes-5 : { value : element-bytes-5.value < (2 ^ 8); }
+          if-bytes-eq58-then-digit : { is : ¬ (element-bytes-5.value ≡ 58); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))))))))
+          -- as in the way before, through ranges-bytes-5
+          if-bytes-eq58-then-digit : { is : element-bytes-5.value ≡ 58; }
+          digit-then-bytes-eq58-2 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 17, result = digit-then-bytes-eq58-2.result; }; }
+          if-digit-then-bytes-eq58-2 : { is : digit-then-bytes-eq58-2.result ≡ false; }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr way)))))))))))))))))
+          -- as in the way before, through digit-then-bytes-eq58-2
+          if-digit-then-bytes-eq58-2 : { is : digit-then-bytes-eq58-2.result ≡ true; }
+          digit-then-digit-8 : { result : Bool; ensures : { value : ⟦post self.now arguments result⟧ where self = { now = { bytes = as_bytes-bytes.result; }; }, arguments = 18, result = digit-then-digit-8.result; }; }
+          if-digit-then-digit-8 : { is : digit-then-digit-8.result ≡ false; }
+        }
+        shape-is : after-if-digit.shape ≡ false
+      }
+      if-not-shape : { is : after-if-digit.shape ≡ true; }
+    goal in_bounds-bytes-6, line 138 : 5 < (length as_bytes-bytes.result.now)
+      element-bytes : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 5 ≡ Some element-bytes.value; }
+      ranges-bytes : { value : element-bytes.value < (2 ^ 8); }
+    goal in_bounds-bytes-7, line 138 : 6 < (length as_bytes-bytes.result.now)
+      element-bytes-2 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 6 ≡ Some element-bytes-2.value; }
+      ranges-bytes-2 : { value : element-bytes-2.value < (2 ^ 8); }
+      two_digits-month : { result : ℕ; range : two_digits-month.result < (2 ^ 32); }
+    goal in_bounds-bytes-8, line 139 : 8 < (length as_bytes-bytes.result.now)
+      element-bytes-3 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 8 ≡ Some element-bytes-3.value; }
+      ranges-bytes-3 : { value : element-bytes-3.value < (2 ^ 8); }
+    goal in_bounds-bytes-9, line 139 : 9 < (length as_bytes-bytes.result.now)
+      element-bytes-4 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 9 ≡ Some element-bytes-4.value; }
+      ranges-bytes-4 : { value : element-bytes-4.value < (2 ^ 8); }
+      two_digits-day : { result : ℕ; range : two_digits-day.result < (2 ^ 32); }
+    goal in_bounds-bytes-10, line 140 : 11 < (length as_bytes-bytes.result.now)
+      element-bytes-5 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 11 ≡ Some element-bytes-5.value; }
+      ranges-bytes-5 : { value : element-bytes-5.value < (2 ^ 8); }
+    goal in_bounds-bytes-11, line 140 : 12 < (length as_bytes-bytes.result.now)
+      element-bytes-6 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 12 ≡ Some element-bytes-6.value; }
+      ranges-bytes-6 : { value : element-bytes-6.value < (2 ^ 8); }
+      two_digits-hour : { result : ℕ; range : two_digits-hour.result < (2 ^ 32); }
+    goal in_bounds-bytes-12, line 141 : 14 < (length as_bytes-bytes.result.now)
+      element-bytes-7 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 14 ≡ Some element-bytes-7.value; }
+      ranges-bytes-7 : { value : element-bytes-7.value < (2 ^ 8); }
+    goal in_bounds-bytes-13, line 141 : 15 < (length as_bytes-bytes.result.now)
+      element-bytes-8 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 15 ≡ Some element-bytes-8.value; }
+      ranges-bytes-8 : { value : element-bytes-8.value < (2 ^ 8); }
+      two_digits-minute : { result : ℕ; range : two_digits-minute.result < (2 ^ 32); }
+    goal in_bounds-bytes-14, line 142 : 17 < (length as_bytes-bytes.result.now)
+      element-bytes-9 : { value : ℕ; is : get_elem? as_bytes-bytes.result.now 17 ≡ Some element-bytes-9.value; }
+      ranges-bytes-9 : { value : element-bytes-9.value < (2 ^ 8); }
+    goal in_bounds-bytes-15, line 142 : 18 < (length as_bytes-bytes.result.now)
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use parser-validate_timestamp-digit-requires-in_bounds-value-bytes-goal
+      pub parser-validate_timestamp-digit-requires-in_bounds-value-bytes {𝓁} : parser-validate_timestamp-digit-requires-in_bounds-value-bytes-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parser-validate_timestamp-digit-requires-in_bounds-value-bytes known = grind_qf
+
+error: `parser-two_digits` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/parser.rt:149:1
+    |
+149 | fn two_digits(tens: u8, ones: u8) -> u32 {
+    | ^
+      this-call : ThisCall
+      args : { tens : ℕ; ones : ℕ; }
+      ranges : { tens : args.tens < (2 ^ 8); ones : args.ones < (2 ^ 8); }
+    goal overflow_sub-result, line 150 : 48 ≤ args.tens
+      from : { result : ℕ; ensures : { value : ⟦from_gives value result⟧ where value = args.tens - 48, result = from.result; }; range : from.result < (2 ^ 32); }
+    goal overflow_mul-result, line 150 : (from.result * 10) < (2 ^ 32)
+    goal overflow_sub-result-2, line 150 : 48 ≤ args.ones
+      from-2 : { result : ℕ; ensures : { value : ⟦from_gives value result⟧ where value = args.ones - 48, result = from-2.result; }; range : from-2.result < (2 ^ 32); }
+    goal overflow_add-result, line 150 : ((from.result * 10) + from-2.result) < (2 ^ 32)
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use parser-two_digits-overflow_sub-result-goal
+      pub parser-two_digits-overflow_sub-result {𝓁} : parser-two_digits-overflow_sub-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parser-two_digits-overflow_sub-result known = grind_qf
+
+error: `parser-parse_all` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/parser.rt:172:1
+    |
+172 | pub fn parse_all<P: LineParser>(parser: &P, text: &str) -> Result<Vec<LogRecord>, ParseError> {
+    | ^
+    -- the contract of `parser-parse_all-closure-1-FnOnce-call_once`, from its body:
+      this-call : ThisCall
+      args : { self : parser-parse_all-closure-1-Value generics.P.Value (RefValue ℕ); parameter-1 : TupleOf (cons model-ParseError-Value nil); }
+      requires : ⟦pre self arguments⟧ where self = args.self, arguments = args.parameter-1
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { self-index : args.self.index.now < (address_space target); }
+    requires overflow_add-result, line 175 : (args.self.index.now + 1) < (address_space target)
+      at_line : { result : model-ParseError-Value; }
+    returns, line 175 : at_line.result
+    -- the goals of `parser-parse_all`:
+    given loop-index : (parser-parse_all-loop-index generics) → Type κ
+      -- parser-parse_all-loop-index generics is { this-call : ThisCall; args : { parser : RefValue generics.P.Value; text : str-RefStr-Value; }; parser : RefValue generics.P.Value; text : str-RefStr-Value; records : vec-Vec-Value model-LogRecord-Value alloc-Global-Value; records-initial : vec-Vec-Value model-LogRecord-Value alloc-Global-Value; index-iterator : iter-counting-Enumerate-Value str-split-Lines-Value; index-iterator-initial : iter-counting-Enumerate-Value str-split-Lines-Value; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { parser : RefValue generics.P.Value; text : str-RefStr-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { text-facts : str-RefStr-facts target args.text; }
+      new-records : { result : vec-Vec-Value model-LogRecord-Value alloc-Global-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-records.result; }; range-facts : vec-Vec-facts model-LogRecord-Value alloc-Global-Value target (λ item. BothFacts (string-String-facts target item.timestamp) (BothFacts (string-String-facts target item.service) (BothFacts (item.latency_ms < (2 ^ 32)) (BothFacts (item.status < (2 ^ 16)) (string-String-facts target item.message))))) (λ item. NoFact) new-records.result; }
+      lines : { result : str-split-Lines-Value; ensures : { value : ⟦result ≡ self.now⟧ where self = args.text, result = lines.result; }; }
+      enumerate : { result : iter-counting-Enumerate-Value str-split-Lines-Value; ensures : { value : ⟦result ≡ record { source = self; count = 0 }⟧ where self = lines.result, result = enumerate.result; }; }
+      loop-index : { records : vec-Vec-Value model-LogRecord-Value alloc-Global-Value; index-iterator : iter-counting-Enumerate-Value str-split-Lines-Value; invariant : ⊤; }
+      ranges-loop-index : { records-facts : vec-Vec-facts model-LogRecord-Value alloc-Global-Value target (λ item. BothFacts (string-String-facts target item.timestamp) (BothFacts (string-String-facts target item.service) (BothFacts (item.latency_ms < (2 ^ 32)) (BothFacts (item.status < (2 ^ 16)) (string-String-facts target item.message))))) (λ item. NoFact) loop-index.records; }
+      borrow-next : { new : iter-counting-Enumerate-Value str-split-Lines-Value; }
+      next : { result : option-Option-Value (TupleOf (cons ℕ (cons str-RefStr-Value nil))); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-index.index-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : TupleOf (cons ℕ (cons str-RefStr-Value nil))) → (next.result ≡ option-Option-make-Some (TupleOf (cons ℕ (cons str-RefStr-Value nil))) this-field-0) → BothFacts (this-field-0.0 < (address_space target)) (str-RefStr-facts target this-field-0.1); }; }
+      in-Some : { field-0 : TupleOf (cons ℕ (cons str-RefStr-Value nil)); is : next.result ≡ option-Option-make-Some (TupleOf (cons ℕ (cons str-RefStr-Value nil))) in-Some.field-0; }
+      ranges-value-field-0-field-0 : { index : in-Some.field-0.0 < (address_space target); }
+      ranges-line : { line-facts : str-RefStr-facts target in-Some.field-0.1; }
+      parse_line : { result : result-Result-Value model-LogRecord-Value model-ParseError-Value; range-variants; }
+    goal map_err-record-requires-overflow_add-result, line 175 : ⟦(error : E) (_ : self ≡ Err error) → F-FnOnce.pre f error⟧ where self = parse_line.result, f = { index = { now = in-Some.field-0.0; }; }
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.given use parser-parse_all-given
+      from Rattle.std.contracts use string-String-read-Hidden
+      abbrev pub parser-parse_all {𝓁} : ⦃the-string-String-read : string-String-read-Hidden {𝓁}⦄ → (generics : _) → parser-parse_all-given {𝓁, _} generics
+      parser-parse_all generics = record { loop-index = ..; }
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use parser-parse_all-map_err-record-requires-overflow_add-result-goal
+      from Rattle.std.contracts use string-String-read-Hidden
+      pub parser-parse_all-map_err-record-requires-overflow_add-result {𝓁} : ⦃the-string-String-read : string-String-read-Hidden {𝓁}⦄ → parser-parse_all-map_err-record-requires-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parser-parse_all-map_err-record-requires-overflow_add-result generics known = grind_qf
+
+error: `parser-count_levels` has goals that proofs/ doesn't answer
+   --> phase5_logpulse/src/parser.rt:181:1
+    |
+181 | pub fn count_levels(records: &[LogRecord]) -> [u64; 4] {
+    | ^
+    given loop-record : parser-count_levels-loop-record → Type κ
+      -- parser-count_levels-loop-record is { this-call : ThisCall; args : { records : slice-RefSlice-Value model-LogRecord-Value; }; records : slice-RefSlice-Value model-LogRecord-Value; counts : List ℕ; counts-initial : List ℕ; record-iterator : slice-iter-Iter-Value model-LogRecord-Value; record-iterator-initial : slice-iter-Iter-Value model-LogRecord-Value; target : Target; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      args : { records : slice-RefSlice-Value model-LogRecord-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { records-length : (length args.records.now) < (address_space target); records-items-timestamp-facts : EachItem model-LogRecord-Value (λ item. string-String-facts target item.timestamp) args.records.now; records-items-service-facts : EachItem model-LogRecord-Value (λ item. string-String-facts target item.service) args.records.now; records-items-latency_ms : EachItem model-LogRecord-Value (λ item. item.latency_ms < (2 ^ 32)) args.records.now; records-items-status : EachItem model-LogRecord-Value (λ item. item.status < (2 ^ 16)) args.records.now; records-items-message-facts : EachItem model-LogRecord-Value (λ item. string-String-facts target item.message) args.records.now; }
+      into_iter : { result : slice-iter-Iter-Value model-LogRecord-Value; ensures : { value : ⟦into_iter_gives self result⟧ where self = args.records, result = into_iter.result; }; }
+      loop-record : { counts : List ℕ; record-iterator : slice-iter-Iter-Value model-LogRecord-Value; invariant : ⊤; }
+      ranges-loop-record : { counts-length : length loop-record.counts ≡ 4; counts-items : EachItem ℕ (λ item. item < (2 ^ 64)) loop-record.counts; }
+      borrow-next : { new : slice-iter-Iter-Value model-LogRecord-Value; }
+      next : { result : option-Option-Value (RefValue model-LogRecord-Value); ensures : { value : ⟦next_gives self.old result self.new⟧ where self = { old = loop-record.record-iterator; new = borrow-next.new; }, result = next.result; }; range-variants : { Some : (this-field-0 : RefValue model-LogRecord-Value) → (next.result ≡ option-Option-make-Some (RefValue model-LogRecord-Value) this-field-0) → BothFacts (string-String-facts target this-field-0.now.timestamp) (BothFacts (string-String-facts target this-field-0.now.service) (BothFacts (this-field-0.now.latency_ms < (2 ^ 32)) (BothFacts (this-field-0.now.status < (2 ^ 16)) (string-String-facts target this-field-0.now.message)))); }; }
+      in-Some : { field-0 : RefValue model-LogRecord-Value; is : next.result ≡ option-Option-make-Some (RefValue model-LogRecord-Value) in-Some.field-0; }
+      ranges-record : { record-timestamp-facts : string-String-facts target in-Some.field-0.now.timestamp; record-service-facts : string-String-facts target in-Some.field-0.now.service; record-latency_ms : in-Some.field-0.now.latency_ms < (2 ^ 32); record-status : in-Some.field-0.now.status < (2 ^ 16); record-message-facts : string-String-facts target in-Some.field-0.now.message; }
+      level_index : { result : ℕ; range : level_index.result < (address_space target); }
+    goal in_bounds-counts, line 184 : level_index.result < 4
+      element-counts : { value : ℕ; is : get_elem? loop-record.counts level_index.result ≡ Some element-counts.value; }
+      ranges-counts : { value : element-counts.value < (2 ^ 64); }
+    goal overflow_add-counts, line 184 : (element-counts.value + 1) < (2 ^ 64)
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.given use parser-count_levels-given
+      abbrev pub parser-count_levels {𝓁} : parser-count_levels-given {𝓁, _}
+      parser-count_levels = record { loop-record = ..; }
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.logpulse.crate.needs use parser-count_levels-in_bounds-counts-goal
+      pub parser-count_levels-in_bounds-counts {𝓁} : parser-count_levels-in_bounds-counts-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      parser-count_levels-in_bounds-counts known = grind_qf
+
+found 11 errors
+INFO: Found 1 target...
+Target //phase5_logpulse:logpulse failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.576s, Critical Path: 5.74s
+INFO: 7 processes: 48 action cache hit, 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully
+EXIT:1

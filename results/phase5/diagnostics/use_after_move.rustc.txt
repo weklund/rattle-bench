@@ -1,0 +1,17 @@
+error[E0382]: borrow of moved value: `text`
+ --> /tmp/phase5-m/use_after_move.rs:1:81
+  |
+1 | fn main() { let text = String::from("moved"); let _taken = text; println!("{}", text); }
+  |                 ----                                       ----                 ^^^^ value borrowed here after move
+  |                 |                                          |
+  |                 |                                          value moved here
+  |                 move occurs because `text` has type `String`, which does not implement the `Copy` trait
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+1 | fn main() { let text = String::from("moved"); let _taken = text.clone(); println!("{}", text); }
+  |                                                                ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.

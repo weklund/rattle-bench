@@ -1,0 +1,2 @@
+   Compiling cargo-demo v0.1.0 (/tmp/phase5-m/cargo-demo)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s

@@ -1,0 +1,6 @@
+#![targets("x86_64-linux")]
+fn identity<T>(value: T) -> T { value }
+#[unconfined]
+fn main() {
+    println!("{}", identity(7u32).wrapping_add(identity(5u32)));
+}

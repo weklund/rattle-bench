@@ -1,0 +1,13 @@
+error[E0499]: cannot borrow `value` as mutable more than once at a time
+ --> /workspace/results/phase5/probes/negative/07_alias_mut.rs:4:13
+  |
+3 |     let a = &mut value;
+  |             ---------- first mutable borrow occurs here
+4 |     let b = &mut value;
+  |             ^^^^^^^^^^ second mutable borrow occurs here
+5 |     *a += 1;
+  |     ------- first borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.

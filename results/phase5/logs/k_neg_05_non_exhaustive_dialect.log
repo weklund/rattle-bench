@@ -1,0 +1,7 @@
+error: this `match` doesn't cover `Token::Word`
+ --> /workspace/results/phase5/probes/negative/05_non_exhaustive.rs:3:11
+  |
+3 |     match token {
+  |           ^^^^^
+
+found 1 error

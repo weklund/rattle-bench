@@ -1,0 +1,44 @@
+[
+  {
+    "crate": "core",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "crate": "os",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "crate": "access",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "crate": "global",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "crate": "alloc",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "crate": "heap",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "crate": "std",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  }
+]

@@ -1,0 +1,10 @@
+#![targets("x86_64-linux")]
+#[unconfined]
+fn main() {
+    let mut value = 1u32;
+    let a = &mut value;
+    let b = &mut value;
+    *a = a.wrapping_add(1);
+    *b = b.wrapping_add(1);
+    println!("{}", value);
+}

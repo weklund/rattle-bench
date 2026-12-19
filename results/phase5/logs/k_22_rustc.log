@@ -1,0 +1,6 @@
+compile_rc=0
+--- compile stdout ---
+--- compile stderr ---
+--- run stdout ---
+18
+--- run stderr ---

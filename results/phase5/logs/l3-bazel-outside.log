@@ -1,0 +1,24 @@
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //:logpulse (5 packages loaded, 6 targets configured)
+Analyzing: target //:logpulse (5 packages loaded, 6 targets configured)
+
+Analyzing: target //:logpulse (57 packages loaded, 4502 targets configured)
+
+Analyzing: target //:logpulse (159 packages loaded, 7886 targets configured)
+
+INFO: Analyzed target //:logpulse (174 packages loaded, 8304 targets configured).
+[3 / 57] [Prepa] Creating runfiles tree bazel-out/k8-fastbuild/bin/logpulse.runfiles
+ERROR: /home/ubuntu/.cache/bazel/_bazel_ubuntu/b88cb99646bfea671dfeab122856864e/external/rattle+/bazel/BUILD.bazel:36:6: Action external/rattle+/bazel/compiler_logic.hashes failed: (Exit 127): bash failed: error executing Action command (from logic rule target @@rattle+//bazel:compiler_logic) /bin/bash -c ... (remaining 1 argument skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+bash: external/rattle+/bazel/hash_library.sh: No such file or directory
+Target //:logpulse failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 7.392s, Critical Path: 0.06s
+INFO: 5 processes: 5 internal.
+ERROR: Build did NOT complete successfully
+EXIT:1

@@ -1,0 +1,8 @@
+#![targets("x86_64-linux")]
+fn first<'a>(left: &'a str, _right: &'a str) -> &'a str { left }
+#[unconfined]
+fn main() {
+    let a = String::from("alpha");
+    let b = String::from("beta");
+    println!("{}", first(&a, &b));
+}

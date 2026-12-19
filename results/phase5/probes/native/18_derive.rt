@@ -1,0 +1,9 @@
+#![targets("x86_64-linux")]
+#[derive(Debug, Clone, PartialEq, Drop)]
+struct Point { x: u32, y: u32 }
+#[unconfined]
+fn main() {
+    let a = Point { x: 1, y: 2 };
+    let b = a.clone();
+    println!("{:?} {}", a, a == b);
+}

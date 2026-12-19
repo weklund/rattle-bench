@@ -1,0 +1,46 @@
+{
+  "outside_module": {
+    "path": "/tmp/phase5-proof",
+    "result": "failed before theorem check",
+    "log": "results/phase5/logs/l3-bazel-outside.log",
+    "error": "bash: external/rattle+/bazel/hash_library.sh: No such file or directory"
+  },
+  "in_tree_binary": {
+    "target": "//phase5_logpulse:logpulse",
+    "result": "theorem check failed",
+    "log": "results/phase5/logs/l3-bazel-proof.log",
+    "error_count": 11,
+    "functions": [
+      "index-impl-Aggregator-for-ServiceIndex-observe",
+      "index-impl-Report-to_json",
+      "index-aggregate-closure-1-FnMut-call_mut",
+      "model-impl-ServiceStats-record",
+      "model-impl-ServiceStats-error_rate",
+      "model-impl-ServiceStats-mean_latency",
+      "model-percentile",
+      "parser-validate_timestamp",
+      "parser-two_digits",
+      "parser-parse_all",
+      "parser-count_levels"
+    ]
+  },
+  "default_tactic": {
+    "file": "proofs/Lib.antt",
+    "line": "pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic",
+    "result": "theorem check failed",
+    "log": "results/phase5/logs/l3-bazel-proof-auto.log",
+    "error_count": 10,
+    "functions": [
+      "index-impl-Aggregator-for-ServiceIndex-observe",
+      "index-impl-Report-to_json",
+      "index-aggregate-closure-1-FnMut-call_mut",
+      "model-impl-ServiceStats-record",
+      "model-impl-ServiceStats-error_rate",
+      "model-impl-ServiceStats-mean_latency",
+      "model-percentile",
+      "parser-two_digits",
+      "parser-parse_all",
+      "parser-count_levels"
+    ]
+  }
+}
