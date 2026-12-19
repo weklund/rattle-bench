@@ -1,0 +1,131 @@
+
+/tmp/full-suite-bin/rattle-prefix:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000003000 <alloc::alloc::impl-Allocator-for-Global::allocate_zeroed>:
+    3000:	ud2
+    3002:	int3
+    3003:	int3
+    3004:	int3
+    3005:	int3
+    3006:	int3
+    3007:	int3
+    3008:	int3
+    3009:	int3
+    300a:	int3
+    300b:	int3
+    300c:	int3
+    300d:	int3
+    300e:	int3
+    300f:	int3
+
+0000000000003010 <prefix::main>:
+    3010:	lea    -0x150(%rsp),%rax
+    3018:	cmp    %r15,%rax
+    301b:	jl     14c70 <_overflow>
+    3021:	push   %rbx
+    3022:	push   %rbp
+    3023:	push   %r12
+    3025:	push   %r13
+    3027:	lea    -0x128(%rsp),%rsp
+    302f:	lea    0x1b12a(%rip),%r13        # 1e160 <std::io::shared_stream::OUTPUT>
+    3036:	lea    0x434(%r13),%rax
+    303d:	mov    %rax,0x118(%rsp)
+    3045:	mov    %rax,%rdi
+    3048:	mov    $0x1,%esi
+    304d:	mov    %esi,(%rdi)
+    304f:	xor    %edi,%edi
+    3051:	mov    $0x100000,%esi
+    3056:	call   39b0 <std::vec::reusing::from_zero#98759601ca0fa869>
+
+----
+
+    300f:	int3
+
+0000000000003010 <prefix::main>:
+    3010:	lea    -0x150(%rsp),%rax
+    3018:	cmp    %r15,%rax
+    301b:	jl     14c70 <_overflow>
+    3021:	push   %rbx
+    3022:	push   %rbp
+    3023:	push   %r12
+    3025:	push   %r13
+    3027:	lea    -0x128(%rsp),%rsp
+    302f:	lea    0x1b12a(%rip),%r13        # 1e160 <std::io::shared_stream::OUTPUT>
+    3036:	lea    0x434(%r13),%rax
+    303d:	mov    %rax,0x118(%rsp)
+    3045:	mov    %rax,%rdi
+    3048:	mov    $0x1,%esi
+    304d:	mov    %esi,(%rdi)
+    304f:	xor    %edi,%edi
+    3051:	mov    $0x100000,%esi
+    3056:	call   39b0 <std::vec::reusing::from_zero#98759601ca0fa869>
+    305b:	mov    %rax,%rbx
+    305e:	mov    %rdx,0xf0(%rsp)
+    3066:	mov    %rcx,0x110(%rsp)
+    306e:	xor    %edi,%edi
+    3070:	mov    $0x100000,%esi
+    3075:	call   39b0 <std::vec::reusing::from_zero#98759601ca0fa869>
+    307a:	mov    %rax,%rbp
+    307d:	mov    %rdx,0x100(%rsp)
+    3085:	mov    %rcx,%r12
+    3088:	mov    0x110(%rsp),%r8
+    3090:	cmp    $0x100001,%r8
+    3097:	mov    $0x100000,%eax
+    309c:	cmovb  %r8,%rax
+    30a0:	mov    $0xc0ffee01,%edx
+    30a5:	xor    %r9d,%r9d
+    30a8:	test   %rax,%rax
+    30ab:	mov    %r8,%rcx
+    30ae:	jne    3119 <prefix::main+0x109>
+    30b0:	mov    %rdx,%r8
+    30b3:	shl    $0xd,%r8
+    30b7:	xor    %r8,%rdx
+    30ba:	mov    %rdx,%r8
+
+----
+
+    30a8:	test   %rax,%rax
+    30ab:	mov    %r8,%rcx
+    30ae:	jne    3119 <prefix::main+0x109>
+    30b0:	mov    %rdx,%r8
+    30b3:	shl    $0xd,%r8
+    30b7:	xor    %r8,%rdx
+    30ba:	mov    %rdx,%r8
+    30bd:	shr    $0x7,%r8
+    30c1:	xor    %r8,%rdx
+    30c4:	mov    %rdx,%r8
+    30c7:	shl    $0x11,%r8
+    30cb:	xor    %r8,%rdx
+    30ce:	cmp    %rcx,%r9
+    30d1:	jae    394d <prefix::main+0x93d>
+    30d7:	movabs $0x51d07eae2f8151d1,%r8
+    30e1:	mulx   %r8,%r8,%r8
+    30e6:	mov    %rdx,%r10
+    30e9:	sub    %r8,%r10
+    30ec:	shr    $0x1,%r10
+    30f0:	add    %r10,%r8
+    30f3:	shr    $0x6,%r8
+    30f7:	imul   $0x61,%r8,%r10
+    30fb:	mov    %rdx,%r8
+    30fe:	sub    %r10,%r8
+    3101:	inc    %r8
+    3104:	mov    %r8,(%rbx,%r9,8)
+    3108:	inc    %r9
+    310b:	cmp    $0x100000,%r9
+    3112:	jb     30b0 <prefix::main+0xa0>
+    3114:	jmp    32c7 <prefix::main+0x2b7>
+    3119:	movabs $0x51d07eae2f8151d1,%r11
+    3123:	cmp    $0x4,%rax
+    3127:	jbe    3256 <prefix::main+0x246>
+    312d:	mov    %rdx,%r8
+    3130:	shl    $0xd,%r8
+    3134:	xor    %r8,%rdx
+    3137:	mov    %rdx,%r8
+    313a:	shr    $0x7,%r8
+    313e:	xor    %r8,%rdx
+    3141:	mov    %rdx,%r8
+    3144:	shl    $0x11,%r8
+    3148:	xor    %r8,%rdx

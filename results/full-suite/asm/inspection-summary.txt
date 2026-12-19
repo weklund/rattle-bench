@@ -1,0 +1,35 @@
+Assembly inspection, 2026-12-19. Full objdump files were generated under /tmp and are not committed.
+
+Kernel-level SIMD and bounds checks, counted inside the user main function only:
+
+| Binary | main insns | zmm in main | ymm in main | bounds-fail calls in main |
+|---|---:|---:|---:|---:|
+| rust-matmul | 651 | 0 | 313 | 0 panic_bounds_check |
+| rust-prefix | 415 | 0 | 4 | 1 panic_bounds_check |
+| rust-prefix_unchecked | 401 | 0 | 4 | 0 panic_bounds_check |
+| rust-parse | 530 | 0 | 0 | 2 panic_bounds_check |
+| rust-sort_hash | 308 | 0 | 0 | 0 panic_bounds_check |
+| rattle-matmul | 657 | 0 | 25 | 1 out_of_bounds |
+| rattle-prefix | 568 | 0 | 0 | 1 out_of_bounds |
+| rattle-parse | 1318 | 0 | 48 | 1 out_of_bounds |
+| rattle-sort_hash | 348 | 0 | 15 | 0 out_of_bounds |
+
+Whole rust binaries contain zmm in libcore/std helpers (for example float formatting and backtrace). Those zmm counts are not evidence that the measured kernel used AVX-512.
+
+Dialect Rattle binaries contain the strings `index out of bounds` and `attempt to add with overflow`. See `strings-bounds.txt`.
+
+Prefix search:
+- checked Rust compares the index with `0x1fffff` before the load (`rust-prefix-search.snippet.txt`)
+- unchecked Rust loads with no index compare (`rust-prefix-unchecked-search.snippet.txt`)
+- Rattle compares the index with the length and branches to a fail path before the load (`rattle-prefix-search.snippet.txt`)
+
+Matmul:
+- checked and `get_unchecked` Rust sources compiled to byte-identical binaries, sha256 `8fc8d24f24b51b156c9561863890157a480105effea0e514e212cb06d86a76d6`
+- both kernels use `vmulpd` on ymm (`rust-matmul-loop.snippet.txt`, `rattle-matmul-loop.snippet.txt`)
+- rust main has 313 ymm instructions; Rattle main has 25
+
+Parse:
+- rust main calls `format_inner`
+- rattle parse binary references `heap::allocate` and does not call `format_inner`
+
+Unproved zlib drivers `rattle-lean-zip`, `rattle-faster`, and `rattle-assembly` contain no zmm instructions.

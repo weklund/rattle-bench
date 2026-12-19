@@ -1,0 +1,14 @@
+matmul rattle
+matmul rust_checked
+matmul rust_unchecked
+prefix rattle
+prefix rust_checked
+prefix rust_unchecked
+parse rattle
+parse rust_checked
+parse rust_unchecked
+sort_hash rattle
+sort_hash rust_checked
+sort_hash rust_unchecked
+wrote experiment C
+EXIT:0

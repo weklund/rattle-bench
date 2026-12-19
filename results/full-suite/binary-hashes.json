@@ -1,0 +1,21 @@
+{
+  "libdeflate-clang": "57e084efe43af92e83cdae176ed09973168df2dbee7021a18cb01f3eb8fcebba",
+  "libdeflate-gcc": "19f07be2a771ad14860e9152c2dd5adb77a11f13c9c22a7edbf5ced6395b9787",
+  "miniz_oxide": "b58e6d3d6098751f7138bc3b152b272ac6669dd5c1311dcb7b12805561b3c8fd",
+  "rattle-assembly": "396e457f9ff7ed903b90dd9734565449e6599d553996de2d071a2bcc526986fc",
+  "rattle-faster": "f179ed931ab9c90de26d2d00a7514784503b94ce2f7bc66fce7cfe570172febe",
+  "rattle-lean-zip": "7bfce265215806fa07430482b870851bb8a6f3b9e5ea9eb93d7923c59f107a79",
+  "rattle-matmul": "ac622372ff9ee9a3caef6075771595bc0c8cb77d964093876ffa03858f80b928",
+  "rattle-parse": "ceba79082a83efad4140a55fb77ee616d8c77dff9c822de3c0eb1970aeae9f79",
+  "rattle-prefix": "931c67d65cc7bc813c35d66aa6dc669bfada0c26c815565c83e25c4ba8742f52",
+  "rattle-sort_hash": "978f0735d047a086b08bf7a6f62a55e20621c353b8c449ab77f46a1c8211c160",
+  "rust-matmul": "8fc8d24f24b51b156c9561863890157a480105effea0e514e212cb06d86a76d6",
+  "rust-matmul_unchecked": "8fc8d24f24b51b156c9561863890157a480105effea0e514e212cb06d86a76d6",
+  "rust-parse": "95eb2e0c1dbba38c277a448e089fa05cfa2c9c07586ab9ffa7025e8c3f32139a",
+  "rust-parse_unchecked": "8777959d3370d5a149934bcd9a0d8f2ced4e8fd219dcfc8544735de0a8c30ad5",
+  "rust-prefix": "2cebadadb8749492dcc301e0ae66d91a4416d13ba7f3797c318ffddcf3e2a522",
+  "rust-prefix_unchecked": "170aac03fff910eae03ccd24b370525077f3db863511e8ec67fe53502dbf5eae",
+  "rust-sort_hash": "867cbc92b9d31d0f373e0f5902f6dc116e092f261a78ede2c55dca5f744b9829",
+  "rust-sort_hash_unchecked": "867cbc92b9d31d0f373e0f5902f6dc116e092f261a78ede2c55dca5f744b9829",
+  "zlib-rs": "b58e6d3d6098751f7138bc3b152b272ac6669dd5c1311dcb7b12805561b3c8fd"
+}

@@ -1,0 +1,35 @@
+0000000000010410 <_RNvCs9a1VVJ8qoaN_4main4main>:
+   10410:	push   %rbp
+   10411:	push   %r15
+   10413:	push   %r14
+   10415:	push   %r13
+   10417:	push   %r12
+   10419:	push   %rbx
+   1041a:	sub    $0xc8,%rsp
+   10421:	movq   $0x0,0x10(%rsp)
+   1042a:	movq   $0x1,0x18(%rsp)
+   10433:	movq   $0x0,0x20(%rsp)
+   1043c:	movl   $0x0,0x80(%rsp)
+   10447:	movl   $0x0,0x70(%rsp)
+   1044f:	movl   $0x0,0x90(%rsp)
+   1045a:	lea    0x80(%rsp),%rax
+   10462:	mov    %rax,0x30(%rsp)
+   10467:	lea    0x4352(%rip),%rcx        # 147c0 <_RNvXs8_NtNtNtCsc36rpYXAlPq_4core3fmt3num3impmNtB9_7Display3fmt>
+   1046e:	mov    %rcx,0x38(%rsp)
+   10473:	lea    0x70(%rsp),%rax
+   10478:	mov    %rax,0x40(%rsp)
+   1047d:	mov    %rcx,0x48(%rsp)
+   10482:	lea    0x90(%rsp),%rax
+   1048a:	mov    %rax,0x50(%rsp)
+   1048f:	mov    %rcx,0x58(%rsp)
+   10494:	lea    0xa0(%rsp),%rdi
+   1049c:	lea    0x30(%rsp),%rsi
+   104a1:	call   11990 <_RNvNvNtCscHgRw1M2fX5_5alloc3fmt6format12format_inner>
+   104a6:	mov    0xa0(%rsp),%rbx
+   104ae:	mov    0xa8(%rsp),%r12
+   104b6:	mov    0xb0(%rsp),%r13
+   104be:	test   %r13,%r13
+   104c1:	jne    10a2c <_RNvCs9a1VVJ8qoaN_4main4main+0x61c>
+   104c7:	mov    $0x1,%eax
+   104cc:	mov    %rax,0x8(%rsp)
+   104d1:	xor    %ebp,%ebp

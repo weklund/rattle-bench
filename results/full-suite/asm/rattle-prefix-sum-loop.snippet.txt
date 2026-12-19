@@ -1,0 +1,31 @@
+    3448:	add    (%rbx,%r8,8),%r9
+    344c:	cmp    %r12,%r8
+    344f:	jae    3965 <prefix::main+0x955>
+    3455:	mov    %r9,0x0(%rbp,%r8,8)
+    345a:	inc    %r8
+    345d:	cmp    %rcx,%r8
+    3460:	jb     3448 <prefix::main+0x438>
+    3462:	jmp    32ed <prefix::main+0x2dd>
+    3467:	add    (%rbx,%r8,8),%r9
+    346b:	mov    %r9,0x0(%rbp,%r8,8)
+    3470:	add    0x8(%rbx,%r8,8),%r9
+    3475:	mov    %r9,0x8(%rbp,%r8,8)
+    347a:	add    0x10(%rbx,%r8,8),%r9
+    347f:	mov    %r9,0x10(%rbp,%r8,8)
+    3484:	add    0x18(%rbx,%r8,8),%r9
+    3489:	mov    %r9,0x18(%rbp,%r8,8)
+    348e:	add    $0x4,%r8
+    3492:	add    $0xfffffffffffffffc,%r10
+    3496:	cmp    $0x4,%r10
+    349a:	ja     3467 <prefix::main+0x457>
+    349c:	add    (%rbx,%r8,8),%r9
+    34a0:	mov    %r9,0x0(%rbp,%r8,8)
+    34a5:	dec    %r10
+    34a8:	je     34bb <prefix::main+0x4ab>
+    34aa:	inc    %r8
+    34ad:	add    (%rbx,%r8,8),%r9
+    34b1:	mov    %r9,0x0(%rbp,%r8,8)
+    34b6:	dec    %r10
+    34b9:	jne    34aa <prefix::main+0x49a>
+    34bb:	inc    %r8
+    34be:	cmp    %rcx,%r8

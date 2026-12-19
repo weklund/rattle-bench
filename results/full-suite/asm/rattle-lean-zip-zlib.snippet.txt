@@ -1,0 +1,132 @@
+    400f:	int3
+
+0000000000004010 <driver::main>:
+    4010:	lea    -0x2c0(%rsp),%rax
+    4018:	cmp    %r15,%rax
+    401b:	jl     30fb0 <_overflow>
+    4021:	mov    %rsp,%rax
+    4024:	and    $0xffffffffffffffc0,%rsp
+    4028:	sub    $0x8,%rsp
+    402c:	mov    %rax,(%rsp)
+    4030:	sub    $0x278,%rsp
+    4037:	mov    %rbx,0x208(%rsp)
+    403f:	mov    %rbp,0x210(%rsp)
+    4047:	mov    %r12,0x218(%rsp)
+    404f:	mov    %r13,0x220(%rsp)
+    4057:	lea    0x36102(%rip),%r13        # 3a160 <std::io::shared_stream::OUTPUT>
+    405e:	lea    0x434(%r13),%rbp
+    4065:	mov    %rbp,%rdi
+    4068:	mov    $0x1,%esi
+    406d:	mov    %esi,(%rdi)
+    406f:	lea    0x1006b86a(%rip),%rbx        # 1006f8e0 <_input_bounds>
+    4076:	mov    (%rbx),%rsi
+    4079:	mov    0x8(%rbx),%rcx
+    407d:	sub    %rsi,%rcx
+    4080:	mov    0x18(%rbx),%rdx
+    4084:	mov    0x20(%rbx),%rax
+    4088:	sub    %rdx,%rax
+    408b:	shr    $0x3,%rax
+    408f:	dec    %rax
+    4092:	mov    %rsi,0x20(%rsp)
+    4097:	mov    %rcx,0x28(%rsp)
+    409c:	mov    %rdx,0x30(%rsp)
+    40a1:	mov    %rax,0x38(%rsp)
+    40a6:	movq   $0x0,0x40(%rsp)
+    40af:	lea    0x20(%rsp),%rdi
+    40b4:	mov    $0x1,%esi
+    40b9:	call   105c0 <core::iter::iterator::Iterator::nth#e2750f2fadae9400>
+    40be:	mov    %rax,0x1c8(%rsp)
+    40c6:	mov    %rdx,0x228(%rsp)
+    40ce:	mov    %rcx,0x1e8(%rsp)
+    40d6:	test   %rax,%rax
+    40d9:	je     6610 <driver::main+0x2600>
+
+----
+
+    40ce:	mov    %rcx,0x1e8(%rsp)
+    40d6:	test   %rax,%rax
+    40d9:	je     6610 <driver::main+0x2600>
+    40df:	mov    0x40(%rsp),%rsi
+    40e4:	test   %rsi,%rsi
+    40e7:	je     40fe <driver::main+0xee>
+    40e9:	movq   $0x0,0x40(%rsp)
+    40f2:	lea    0x20(%rsp),%rdi
+    40f7:	call   105c0 <core::iter::iterator::Iterator::nth#e2750f2fadae9400>
+    40fc:	jmp    4108 <driver::main+0xf8>
+    40fe:	lea    0x20(%rsp),%rdi
+    4103:	call   6620 <std::env::impl-Iterator-for-Args::next>
+    4108:	test   %rax,%rax
+    410b:	je     6610 <driver::main+0x2600>
+    4111:	test   %rcx,%rcx
+    4114:	je     65f9 <driver::main+0x25e9>
+    411a:	cmpb   $0x2b,(%rax)
+    411d:	je     4148 <driver::main+0x138>
+    411f:	xor    %r10d,%r10d
+    4122:	xor    %r8d,%r8d
+    4125:	movabs $0x1999999999999999,%r11
+    412f:	movzbl (%rax,%r8,1),%r12d
+    4134:	lea    -0x30(%r12),%r9
+    4139:	cmp    $0x9,%r9
+    413d:	jbe    4350 <driver::main+0x340>
+    4143:	jmp    65f9 <driver::main+0x25e9>
+    4148:	dec    %rcx
+    414b:	je     65f9 <driver::main+0x25e9>
+    4151:	xor    %r10d,%r10d
+    4154:	xor    %r8d,%r8d
+    4157:	movabs $0x1999999999999999,%r11
+    4161:	movzbl 0x1(%rax,%r8,1),%r12d
+    4167:	lea    -0x30(%r12),%r9
+    416c:	cmp    $0x9,%r9
+    4170:	jbe    41a8 <driver::main+0x198>
+    4172:	jmp    65f9 <driver::main+0x25e9>
+    4177:	ja     65f9 <driver::main+0x25e9>
+    417d:	cmp    $0x5,%r9
+    4181:	ja     65f9 <driver::main+0x25e9>
+    4187:	add    $0xffffffffffffffca,%r12
+    418b:	mov    %r12,%r10
+    418e:	cmp    %rcx,%r8
+
+----
+
+    40df:	mov    0x40(%rsp),%rsi
+    40e4:	test   %rsi,%rsi
+    40e7:	je     40fe <driver::main+0xee>
+    40e9:	movq   $0x0,0x40(%rsp)
+    40f2:	lea    0x20(%rsp),%rdi
+    40f7:	call   105c0 <core::iter::iterator::Iterator::nth#e2750f2fadae9400>
+    40fc:	jmp    4108 <driver::main+0xf8>
+    40fe:	lea    0x20(%rsp),%rdi
+    4103:	call   6620 <std::env::impl-Iterator-for-Args::next>
+    4108:	test   %rax,%rax
+    410b:	je     6610 <driver::main+0x2600>
+    4111:	test   %rcx,%rcx
+    4114:	je     65f9 <driver::main+0x25e9>
+    411a:	cmpb   $0x2b,(%rax)
+    411d:	je     4148 <driver::main+0x138>
+    411f:	xor    %r10d,%r10d
+    4122:	xor    %r8d,%r8d
+    4125:	movabs $0x1999999999999999,%r11
+    412f:	movzbl (%rax,%r8,1),%r12d
+    4134:	lea    -0x30(%r12),%r9
+    4139:	cmp    $0x9,%r9
+    413d:	jbe    4350 <driver::main+0x340>
+    4143:	jmp    65f9 <driver::main+0x25e9>
+    4148:	dec    %rcx
+    414b:	je     65f9 <driver::main+0x25e9>
+    4151:	xor    %r10d,%r10d
+    4154:	xor    %r8d,%r8d
+    4157:	movabs $0x1999999999999999,%r11
+    4161:	movzbl 0x1(%rax,%r8,1),%r12d
+    4167:	lea    -0x30(%r12),%r9
+    416c:	cmp    $0x9,%r9
+    4170:	jbe    41a8 <driver::main+0x198>
+    4172:	jmp    65f9 <driver::main+0x25e9>
+    4177:	ja     65f9 <driver::main+0x25e9>
+    417d:	cmp    $0x5,%r9
+    4181:	ja     65f9 <driver::main+0x25e9>
+    4187:	add    $0xffffffffffffffca,%r12
+    418b:	mov    %r12,%r10
+    418e:	cmp    %rcx,%r8
+    4191:	jae    41c0 <driver::main+0x1b0>
+    4193:	movzbl 0x1(%rax,%r8,1),%r12d
+    4199:	lea    -0x30(%r12),%r9

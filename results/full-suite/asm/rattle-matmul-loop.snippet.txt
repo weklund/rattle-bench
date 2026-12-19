@@ -1,0 +1,34 @@
+    65b8:	xor    %r8d,%r8d
+    65bb:	cmp    $0x30,%r9
+    65bf:	jb     6634 <matmul::main+0x624>
+    65c1:	lea    -0x10(%r9),%rdx
+    65c5:	cmp    %rdx,%r8
+    65c8:	jae    6634 <matmul::main+0x624>
+    65ca:	vmulpd (%r11,%r8,8),%ymm0,%ymm3
+    65d0:	vmovups (%r10,%r8,8),%ymm2
+    65d6:	vaddpd %ymm3,%ymm2,%ymm2
+    65da:	vmovups %ymm2,(%r10,%r8,8)
+    65e0:	vmulpd 0x20(%r11,%r8,8),%ymm0,%ymm3
+    65e7:	vmovups 0x20(%r10,%r8,8),%ymm2
+    65ee:	vaddpd %ymm3,%ymm2,%ymm2
+    65f2:	vmovups %ymm2,0x20(%r10,%r8,8)
+    65f9:	vmulpd 0x40(%r11,%r8,8),%ymm0,%ymm3
+    6600:	vmovups 0x40(%r10,%r8,8),%ymm2
+    6607:	vaddpd %ymm3,%ymm2,%ymm2
+    660b:	vmovups %ymm2,0x40(%r10,%r8,8)
+    6612:	vmulpd 0x60(%r11,%r8,8),%ymm0,%ymm3
+    6619:	vmovups 0x60(%r10,%r8,8),%ymm2
+    6620:	vaddpd %ymm3,%ymm2,%ymm2
+    6624:	vmovups %ymm2,0x60(%r10,%r8,8)
+    662b:	add    $0x10,%r8
+    662f:	cmp    %rdx,%r8
+    6632:	jb     65ca <matmul::main+0x5ba>
+    6634:	vmulpd (%r11,%r8,8),%ymm0,%ymm3
+    663a:	vmovups (%r10,%r8,8),%ymm2
+    6640:	vaddpd %ymm3,%ymm2,%ymm2
+    6644:	vmovups %ymm2,(%r10,%r8,8)
+    664a:	add    $0x4,%r8
+    664e:	cmp    %r9,%r8
+    6651:	jne    6634 <matmul::main+0x624>
+    6653:	lea    -0x1(%r9),%rdx
+    6657:	lea    -0x1(%rax),%r8

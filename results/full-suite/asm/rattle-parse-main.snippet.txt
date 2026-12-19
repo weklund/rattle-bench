@@ -1,0 +1,46 @@
+000000000000e580 <parse::main>:
+    e580:	lea    -0x200(%rsp),%rax
+    e588:	cmp    %r15,%rax
+    e58b:	jl     166b0 <_overflow>
+    e591:	push   %rbx
+    e592:	push   %rbp
+    e593:	push   %r12
+    e595:	push   %r13
+    e597:	lea    -0x1d8(%rsp),%rsp
+    e59f:	lea    0x11bba(%rip),%rax        # 20160 <std::io::shared_stream::OUTPUT>
+    e5a6:	mov    %rax,0x1c0(%rsp)
+    e5ae:	lea    0x434(%rax),%rcx
+    e5b5:	mov    %rcx,%rdi
+    e5b8:	mov    $0x1,%esi
+    e5bd:	mov    %esi,(%rdi)
+    e5bf:	movq   $0x10,0xa0(%rsp)
+    e5cb:	vxorps %xmm0,%xmm0,%xmm0
+    e5cf:	vmovups %xmm0,0xa8(%rsp)
+    e5d8:	xor    %r13d,%r13d
+    e5db:	xor    %ebp,%ebp
+    e5dd:	mov    %rcx,0x1b0(%rsp)
+    e5e5:	lea    0x1(%r13),%rax
+    e5e9:	mov    %rax,0x1a0(%rsp)
+    e5f1:	test   %r13,%r13
+    e5f4:	jne    f27d <parse::main+0xcfd>
+    e5fa:	jmp    f2aa <parse::main+0xd2a>
+    e5ff:	test   %rbp,%rbp
+    e602:	jbe    e640 <parse::main+0xc0>
+    e604:	cmp    $0x1,%rbp
+    e608:	jbe    e627 <parse::main+0xa7>
+    e60a:	lea    -0x2(%rbp),%rax
+    e60e:	movzwl (%rsi),%r8d
+    e612:	movzwl (%rsi,%rax,1),%ecx
+    e616:	mov    $0x10,%r10d
+    e61c:	mov    %r8w,(%r10)
+    e620:	mov    %cx,(%r10,%rax,1)
+    e625:	jmp    e640 <parse::main+0xc0>
+    e627:	lea    -0x1(%rbp),%rax
+    e62b:	movzbl (%rsi),%r8d
+    e62f:	movzbl (%rsi,%rax,1),%ecx
+    e633:	mov    $0x10,%r10d
+    e639:	mov    %r8b,(%r10)
+    e63c:	mov    %cl,(%r10,%rax,1)
+    e640:	mov    %rsi,0x1b8(%rsp)
+    e648:	movq   $0x0,0x110(%rsp)
+    e654:	mov    0x128(%rsp),%r8

@@ -1,0 +1,131 @@
+
+/tmp/full-suite-bin/rust-prefix_unchecked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000fff0 <_start>:
+    fff0:	endbr64
+    fff4:	xor    %ebp,%ebp
+    fff6:	mov    %rdx,%r9
+    fff9:	pop    %rsi
+    fffa:	mov    %rsp,%rdx
+    fffd:	and    $0xfffffffffffffff0,%rsp
+   10001:	push   %rax
+   10002:	push   %rsp
+   10003:	xor    %r8d,%r8d
+   10006:	xor    %ecx,%ecx
+   10008:	lea    0x731(%rip),%rdi        # 10740 <main>
+   1000f:	call   *0x3e45b(%rip)        # 4e470 <__libc_start_main@GLIBC_2.34>
+   10015:	hlt
+   10016:	int3
+   10017:	int3
+   10018:	int3
+   10019:	int3
+   1001a:	int3
+   1001b:	int3
+   1001c:	int3
+   1001d:	int3
+   1001e:	int3
+   1001f:	int3
+
+0000000000010020 <deregister_tm_clones>:
+   10020:	lea    0x3f649(%rip),%rdi        # 4f670 <__TMC_END__>
+   10027:	lea    0x3f642(%rip),%rax        # 4f670 <__TMC_END__>
+   1002e:	cmp    %rdi,%rax
+   10031:	je     10048 <deregister_tm_clones+0x28>
+   10033:	mov    0x3e446(%rip),%rax        # 4e480 <_ITM_deregisterTMCloneTable>
+   1003a:	test   %rax,%rax
+   1003d:	je     10048 <deregister_tm_clones+0x28>
+   1003f:	jmp    *%rax
+   10041:	nopl   0x0(%rax)
+
+----
+
+   10003:	xor    %r8d,%r8d
+   10006:	xor    %ecx,%ecx
+   10008:	lea    0x731(%rip),%rdi        # 10740 <main>
+   1000f:	call   *0x3e45b(%rip)        # 4e470 <__libc_start_main@GLIBC_2.34>
+   10015:	hlt
+   10016:	int3
+   10017:	int3
+   10018:	int3
+   10019:	int3
+   1001a:	int3
+   1001b:	int3
+   1001c:	int3
+   1001d:	int3
+   1001e:	int3
+   1001f:	int3
+
+0000000000010020 <deregister_tm_clones>:
+   10020:	lea    0x3f649(%rip),%rdi        # 4f670 <__TMC_END__>
+   10027:	lea    0x3f642(%rip),%rax        # 4f670 <__TMC_END__>
+   1002e:	cmp    %rdi,%rax
+   10031:	je     10048 <deregister_tm_clones+0x28>
+   10033:	mov    0x3e446(%rip),%rax        # 4e480 <_ITM_deregisterTMCloneTable>
+   1003a:	test   %rax,%rax
+   1003d:	je     10048 <deregister_tm_clones+0x28>
+   1003f:	jmp    *%rax
+   10041:	nopl   0x0(%rax)
+   10048:	ret
+   10049:	nopl   0x0(%rax)
+
+0000000000010050 <register_tm_clones>:
+   10050:	lea    0x3f619(%rip),%rdi        # 4f670 <__TMC_END__>
+   10057:	lea    0x3f612(%rip),%rsi        # 4f670 <__TMC_END__>
+   1005e:	sub    %rdi,%rsi
+   10061:	mov    %rsi,%rax
+   10064:	shr    $0x3f,%rsi
+   10068:	sar    $0x3,%rax
+   1006c:	add    %rax,%rsi
+   1006f:	sar    $1,%rsi
+   10072:	je     10088 <register_tm_clones+0x38>
+   10074:	mov    0x3e40d(%rip),%rax        # 4e488 <_ITM_registerTMCloneTable>
+   1007b:	test   %rax,%rax
+   1007e:	je     10088 <register_tm_clones+0x38>
+
+----
+
+   10006:	xor    %ecx,%ecx
+   10008:	lea    0x731(%rip),%rdi        # 10740 <main>
+   1000f:	call   *0x3e45b(%rip)        # 4e470 <__libc_start_main@GLIBC_2.34>
+   10015:	hlt
+   10016:	int3
+   10017:	int3
+   10018:	int3
+   10019:	int3
+   1001a:	int3
+   1001b:	int3
+   1001c:	int3
+   1001d:	int3
+   1001e:	int3
+   1001f:	int3
+
+0000000000010020 <deregister_tm_clones>:
+   10020:	lea    0x3f649(%rip),%rdi        # 4f670 <__TMC_END__>
+   10027:	lea    0x3f642(%rip),%rax        # 4f670 <__TMC_END__>
+   1002e:	cmp    %rdi,%rax
+   10031:	je     10048 <deregister_tm_clones+0x28>
+   10033:	mov    0x3e446(%rip),%rax        # 4e480 <_ITM_deregisterTMCloneTable>
+   1003a:	test   %rax,%rax
+   1003d:	je     10048 <deregister_tm_clones+0x28>
+   1003f:	jmp    *%rax
+   10041:	nopl   0x0(%rax)
+   10048:	ret
+   10049:	nopl   0x0(%rax)
+
+0000000000010050 <register_tm_clones>:
+   10050:	lea    0x3f619(%rip),%rdi        # 4f670 <__TMC_END__>
+   10057:	lea    0x3f612(%rip),%rsi        # 4f670 <__TMC_END__>
+   1005e:	sub    %rdi,%rsi
+   10061:	mov    %rsi,%rax
+   10064:	shr    $0x3f,%rsi
+   10068:	sar    $0x3,%rax
+   1006c:	add    %rax,%rsi
+   1006f:	sar    $1,%rsi
+   10072:	je     10088 <register_tm_clones+0x38>
+   10074:	mov    0x3e40d(%rip),%rax        # 4e488 <_ITM_registerTMCloneTable>
+   1007b:	test   %rax,%rax
+   1007e:	je     10088 <register_tm_clones+0x38>
+   10080:	jmp    *%rax
