@@ -1,0 +1,144 @@
+=== STAGE1 PREP START 2026-12-19T06:52:55Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       6.8Gi       6.3Gi        11Mi       2.8Gi       8.8Gi
+Swap:             0B          0B          0B
+MemAvailable_kB=9219256
+balloon_inflate=2621440
+balloon_deflate=1048576
+sampler_pid=7370
+=== generate_sources 2026-12-19T06:52:55Z ===
+generate_sources_status=0
+	Command being timed: "bash -c source bootstrap/steps.sh; generate_sources"
+	User time (seconds): 3.97
+	System time (seconds): 0.61
+	Percent of CPU this job got: 146%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 186452
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 352541
+	Voluntary context switches: 21029
+	Involuntary context switches: 293
+	Swaps: 0
+	File system inputs: 119888
+	File system outputs: 1904
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== mounts/generate.sh 2026-12-19T06:52:58Z ===
+mounts_status=0
+	Command being timed: "bootstrap/mounts/generate.sh"
+	User time (seconds): 10.89
+	System time (seconds): 3.39
+	Percent of CPU this job got: 112%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4188
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 3747909
+	Voluntary context switches: 56916
+	Involuntary context switches: 713
+	Swaps: 0
+	File system inputs: 27176
+	File system outputs: 17016
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== STAGE1 compile_with_antt START 2026-12-19T06:53:10Z JOBS=2 ===
+=== STAGE1 END 2026-12-19T11:34:50Z status=0 ===
+--- time -v ---
+	Command being timed: "env JOBS=2 bash -c source bootstrap/steps.sh; compile_with_antt build/stage1/bootstrap"
+	User time (seconds): 25003.46
+	System time (seconds): 3836.97
+	Percent of CPU this job got: 170%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:41:39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7645928
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 51
+	Minor (reclaiming a frame) page faults: 1676399801
+	Voluntary context switches: 6305360
+	Involuntary context switches: 2502156
+	Swaps: 0
+	File system inputs: 1254904
+	File system outputs: 13841216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+--- free ---
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.1Gi        11Gi        11Mi       3.2Gi        14Gi
+Swap:             0B          0B          0B
+MemAvailable_kB=15187540
+balloon_inflate=19922862
+balloon_deflate=19922862
+-rwxr-xr-x 1 ubuntu ubuntu 110821376 Dec 19 11:34 build/stage1/bootstrap
+--- stderr tail ---
+survey: 233 items
+survey: 427 items
+survey: 783 items
+survey: 1525 items
+survey: 2213 items
+survey: 3075 items
+survey: 3802 items
+survey: 4386 items
+survey: 4735 items
+survey: 4949 items
+survey: 4830 items
+survey: 4445 items
+survey: 4288 items
+survey: 4033 items
+survey: 4016 items
+survey: 3885 items
+survey: 3602 items
+survey: 3172 items
+survey: 3058 items
+survey: 2987 items
+survey: 2908 items
+survey: 2449 items
+survey: 2052 items
+survey: 1645 items
+survey: 1312 items
+survey: 1010 items
+survey: 869 items
+survey: 664 items
+survey: 525 items
+survey: 402 items
+survey: 298 items
+survey: 202 items
+survey: 119 items
+survey: 82 items
+survey: 61 items
+survey: 33 items
+survey: 15 items
+survey: 3 items
+11 functions aren't compiled, and overflow if they are called; /tmp/rattle-src/rattle/build/stage1/bootstrap.work/stubs lists them
+code: 418 pieces
+not compiled: core::num::_::mul_add
+not compiled: core::num::_::sqrt
+not compiled: core::num::casts::to_u128
+not compiled: core::num::floats::_::ceil
+not compiled: core::num::floats::_::floor
+not compiled: core::num::floats::_::round
+not compiled: core::num::floats::_::round_ties_even
+not compiled: core::num::floats::_::trunc
+not compiled: interpreter::language::floats::nearest
+not compiled: interpreter::language::operators::float_remainder
+dmesg OOM?

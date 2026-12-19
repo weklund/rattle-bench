@@ -1,0 +1,130 @@
+=== STAGE2-5 START 2026-12-19T11:41:34Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       906Mi        11Gi        11Mi       3.3Gi        14Gi
+Swap:             0B          0B          0B
+MemAvailable_kB=15459468
+nproc=4
+-rwxr-xr-x 1 ubuntu ubuntu 106M Dec 19 11:34 build/stage1/bootstrap
+sampler_pid=217248
+=== STAGE2 START 2026-12-19T11:41:34Z ===
+stage2_status=0
+	Command being timed: "bash -c source bootstrap/steps.sh
+    compile_with_prover build/stage1/bootstrap build/stage2
+    build_image
+    link build/stage1/bootstrap build/stage2 rattle --image build/cargo/x86_64-unknown-linux-musl/release/image
+  "
+	User time (seconds): 3828.88
+	System time (seconds): 49.79
+	Percent of CPU this job got: 169%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 38:02.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6224112
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3543
+	Minor (reclaiming a frame) page faults: 14534445
+	Voluntary context switches: 54506
+	Involuntary context switches: 56419
+	Swaps: 0
+	File system inputs: 773496
+	File system outputs: 3244712
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-rwxr-xr-x 1 ubuntu ubuntu 128M Dec 19 12:19 build/stage2/rattle
+=== STAGE3 START 2026-12-19T12:19:37Z ===
+stage3_status=0
+	Command being timed: "bash -c source bootstrap/steps.sh
+    optimize build/stage2/rattle build/stage3
+    link build/stage2/rattle build/stage3 rattle --image build/cargo/x86_64-unknown-linux-musl/release/image
+  "
+	User time (seconds): 805.95
+	System time (seconds): 19.89
+	Percent of CPU this job got: 185%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:24.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 429556
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 122
+	Minor (reclaiming a frame) page faults: 8794378
+	Voluntary context switches: 97296
+	Involuntary context switches: 45315
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 728120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-rwxr-xr-x 1 ubuntu ubuntu 104M Dec 19 12:27 build/stage3/rattle
+=== STAGE4 START 2026-12-19T12:27:01Z ===
+stage4_status=0
+	Command being timed: "bash -c source bootstrap/steps.sh
+      optimize build/stage3/rattle build/stage4 -O3 --profile compiler/cli/rattle/profile.txt
+      link build/stage3/rattle build/stage4 rattle --image build/cargo/x86_64-unknown-linux-musl/release/image
+    "
+	User time (seconds): 427.21
+	System time (seconds): 18.37
+	Percent of CPU this job got: 167%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:25.86
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 442180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 22
+	Minor (reclaiming a frame) page faults: 9300315
+	Voluntary context switches: 93769
+	Involuntary context switches: 35695
+	Swaps: 0
+	File system inputs: 3768
+	File system outputs: 775960
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-rwxr-xr-x 1 ubuntu ubuntu 107M Dec 19 12:31 build/stage4/rattle
+=== STAGE5 START 2026-12-19T12:31:27Z ===
+stage5_status=0
+	Command being timed: "bash -c source bootstrap/steps.sh
+      optimize build/stage4/rattle build/stage5 -O3 --profile compiler/cli/rattle/profile.txt
+      link build/stage4/rattle build/stage5 rattle --image build/cargo/x86_64-unknown-linux-musl/release/image
+    "
+	User time (seconds): 278.64
+	System time (seconds): 17.80
+	Percent of CPU this job got: 170%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:54.33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 441632
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 15
+	Minor (reclaiming a frame) page faults: 9206915
+	Voluntary context switches: 93234
+	Involuntary context switches: 32792
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 775944
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-rwxr-xr-x 1 ubuntu ubuntu 107M Dec 19 12:34 build/stage5/rattle
+=== DIFF stage4 vs stage5 2026-12-19T12:34:22Z ===
+diff_status=0
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+-rwxr-xr-x 1 ubuntu ubuntu 107M Dec 19 12:34 build/rattle
+=== STAGE2-5 END 2026-12-19T12:34:22Z ===

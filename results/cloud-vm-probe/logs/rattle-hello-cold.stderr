@@ -1,0 +1,7 @@
+error: nothing named `Ok` is in scope
+  --> tests/programs/hello/src/main.rt:14:5
+   |
+14 |     Ok(ExitCode::SUCCESS)
+   |     ^^
+
+found 1 error

@@ -1,0 +1,6 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded zlib-rs v0.6.8
+   Compiling zlib-rs v0.6.8
+   Compiling zlibrs-driver v0.1.0 (/tmp/rattle-zlib/zlibrs-driver)
+    Finished `release` profile [optimized] target(s) in 6.07s

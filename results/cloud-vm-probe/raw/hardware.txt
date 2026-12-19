@@ -1,0 +1,165 @@
+=== DATE UTC ===
+2026-12-19T06:32:14Z
+=== UNAME ===
+Linux cursor 6.12.120+ #1 SMP PREEMPT_DYNAMIC Thu Dec 17 16:12:49 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+=== OS RELEASE ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+=== LSCPU ===
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Processor
+CPU family:                              6
+Model:                                   207
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                2
+BogoMIPS:                                4800.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc pebs bts rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq dtes64 ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               192 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                8 MiB (4 instances)
+L3 cache:                                320 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Mitigation; TSX disabled
+Vulnerability Vmscape:                   Not affected
+=== CPU FLAGS OF INTEREST ===
+      4 avx2
+      4 avx512bw
+      4 avx512cd
+      4 avx512dq
+      4 avx512f
+      4 avx512_vbmi2
+      4 avx512vl
+      4 avx512_vnni
+      4 avx512_vpopcntdq
+      4 bmi1
+      4 bmi2
+=== NPROC ===
+4
+=== FREE -h ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        10Gi       4.2Gi        11Mi       955Mi       4.9Gi
+Swap:             0B          0B          0B
+=== FREE -b ===
+               total        used        free      shared  buff/cache   available
+Mem:     16780603392 11572232192  4501078016    12529664  1001472000  5208371200
+Swap:              0           0           0
+=== /proc/meminfo ===
+MemTotal:       16387308 kB
+MemFree:         4395584 kB
+MemAvailable:    5086300 kB
+Buffers:           47044 kB
+Cached:           887548 kB
+SwapCached:            0 kB
+Active:           140948 kB
+Inactive:        1176144 kB
+Active(anon):        244 kB
+Inactive(anon):   394496 kB
+Active(file):     140704 kB
+Inactive(file):   781648 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:             93516 kB
+Writeback:             0 kB
+AnonPages:        382860 kB
+Mapped:           320140 kB
+Shmem:             12236 kB
+KReclaimable:      43408 kB
+Slab:              75432 kB
+SReclaimable:      43408 kB
+SUnreclaim:        32024 kB
+KernelStack:        4180 kB
+PageTables:         8076 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     8193652 kB
+Committed_AS:    1626252 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:        7924 kB
+VmallocChunk:          0 kB
+Percpu:             1440 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:       18432 kB
+DirectMap2M:     3127296 kB
+DirectMap1G:    15728640 kB
+=== DF -h ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdc        254G  7.1G  247G   3% /
+shm             1.0G  4.0K  1.0G   1% /dev/shm
+=== DF -B1 ===
+Filesystem        1B-blocks       Used    Available Use% Mounted on
+/dev/vdc       271966183424 7557705728 264391700480   3% /
+shm              1073741824       4096   1073737728   1% /dev/shm
+=== THP ENABLED ===
+always [madvise] never
+=== THP DEFRAG ===
+always defer defer+madvise [madvise] never
+=== SWAP ===
+Filename				Type		Size		Used		Priority
+=== VMSTAT BALLOON ===
+balloon_inflate 2621440
+balloon_deflate 0
+balloon_migrate 0
+=== CGROUP MEMORY ===
+cgroup.controllers
+cgroup.max.depth
+cgroup.max.descendants
+cgroup.pressure
+cgroup.procs
+cgroup.stat
+cgroup.subtree_control
+cgroup.threads
+cpu.pressure
+cpuset.cpus.effective
