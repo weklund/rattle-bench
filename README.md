@@ -20,6 +20,7 @@ Every benchmark run is pinned to CPU core 0 (except multi-threaded scaling), use
 | **Hardware intrinsics** | J1 | No std CRC/SHA intrinsics: scalar CRC32 is **283x slower** than `crc32fast`; scalar SHA-256 is **5.7x slower** than `sha2` (though 2.1x faster than `rustc` scalar) |
 | **Language primitives (24 probes)** | K | **22/24 pass** on `rustc`, Rattle `.rs`, and native `.rt` (including real borrow checking, traits, `async`, `macro_rules!`). Fails: `catch_unwind` (stub, aborts SIGILL) and `extern "C"` (needs `--image` link) |
 | **613-line Rust CLI rewrite** | L | Unmodified 4-module `logpulse` CLI compiled with **0 edits**, ran **1.45x faster** than `rustc` (29.9 vs 43.3 ms), and shrank **8.7x** (262 KB vs 2.27 MB). Proving in Bazel failed on 11 functions (10 left after auto-tactic) |
+| **Formal proof & soundness audit** | N | Prover rejected **8/8** bugs/cheats (`--unproved` compiled all 8); real proved binaries use **0 custom axioms**. Trusted frontend is **787k LOC** (larger than 432k backend source) with **69** known silent-miscompile cases and **8** open AnTT soundness holes |
 | **Tooling & safety** | M | No Cargo/crates.io, no LSP/IDE, no linter, no DWARF debug info or backtraces, Linux `x86_64` only. Unproved native `.rt` silently returns `0` on out-of-bounds array indexing |
 
 ## Visual Charts
