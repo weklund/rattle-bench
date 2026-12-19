@@ -1,5 +1,7 @@
 # Rattle vs Rust Benchmark Suite
 
+![Rattle vs. Rust Benchmark Scorecard](assets/rattle-vs-rust-scorecard.png)
+
 Independent, reproducible 13-experiment empirical evaluation (Experiments A through M) of Anthropic's systems programming language [Rattle](https://github.com/anthropics/rattle) (`3237c149`) against pinned `rustc 1.98.0` (`88d9e12ae`), `libdeflate 1.26`, `zlib-rs 0.6.8`, and Intel `ISA-L 2.31.0`.
 
 Every benchmark run is pinned to CPU core 0 (except multi-threaded scaling), uses 2 warmups and 10 timed runs, verifies byte-for-byte output integrity, and includes raw CSV/JSON logs and disassembly audits.
