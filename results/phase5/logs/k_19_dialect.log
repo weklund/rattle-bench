@@ -1,0 +1,6 @@
+compile_rc=1
+--- compile stdout ---
+--- compile stderr ---
+error: the program calls foreign code through `strlen`, so it needs an `--image`
+--- run stdout ---
+--- run stderr ---

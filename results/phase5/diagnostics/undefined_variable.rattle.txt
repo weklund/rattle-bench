@@ -1,0 +1,7 @@
+error: nothing named `missing` is in scope
+ --> /tmp/phase5-m/undefined_variable.rs:1:28
+  |
+1 | fn main() { println!("{}", missing); }
+  |                            ^^^^^^^
+
+found 1 error

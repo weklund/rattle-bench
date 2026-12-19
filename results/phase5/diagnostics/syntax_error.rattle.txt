@@ -1,0 +1,7 @@
+error: expected a pattern
+ --> /tmp/phase5-m/syntax_error.rs:1:10
+  |
+1 | fn main( { println!("hi"); }
+  |          ^
+
+found 1 error

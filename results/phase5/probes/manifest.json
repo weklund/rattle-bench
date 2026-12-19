@@ -1,0 +1,172 @@
+[
+  {
+    "id": "01",
+    "slug": "generics",
+    "expect": "12\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "02",
+    "slug": "traits",
+    "expect": "12\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "03",
+    "slug": "dyn_dispatch",
+    "expect": "7\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "04",
+    "slug": "associated_types",
+    "expect": "9\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "05",
+    "slug": "enums_match",
+    "expect": "5\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "06",
+    "slug": "closures",
+    "expect": "12 3 2\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "07",
+    "slug": "lifetimes",
+    "expect": "alpha\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "08",
+    "slug": "const_generics",
+    "expect": "10\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "09",
+    "slug": "result_question",
+    "expect": "9\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "10",
+    "slug": "drop_order",
+    "expect": "2 1\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "11",
+    "slug": "panic_catch",
+    "expect": "true\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "12",
+    "slug": "smart_pointers",
+    "expect": "4 5 2\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "13",
+    "slug": "thread_mutex",
+    "expect": "4\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "14",
+    "slug": "mpsc",
+    "expect": "11\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "15",
+    "slug": "atomic",
+    "expect": "5\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "16",
+    "slug": "async_await",
+    "expect": "5\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "17",
+    "slug": "macro_rules",
+    "expect": "12\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "18",
+    "slug": "derive",
+    "expect": "Point { x: 1, y: 2 } true\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "19",
+    "slug": "ffi_strlen",
+    "expect": "6\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "20",
+    "slug": "unsafe_ptr",
+    "expect": "12\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "21",
+    "slug": "maps_sets",
+    "expect": "5 1 1 [1, 2]\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "22",
+    "slug": "iterators",
+    "expect": "18\n",
+    "args": [],
+    "native": true
+  },
+  {
+    "id": "23",
+    "slug": "fs_args",
+    "expect": "1 payload\n",
+    "args": [
+      "FILE"
+    ],
+    "native": true
+  },
+  {
+    "id": "24",
+    "slug": "tcp_and_test",
+    "expect": "ping\n",
+    "args": [],
+    "native": true
+  }
+]

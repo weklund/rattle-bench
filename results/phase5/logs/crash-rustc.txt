@@ -1,0 +1,9 @@
+returncode=101
+stdout:
+
+stderr:
+
+thread 'main' (551073) panicked at /tmp/phase5-m/crash.rs:4:20:
+index out of bounds: the len is 3 but the index is 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+

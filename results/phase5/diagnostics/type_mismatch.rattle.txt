@@ -1,0 +1,7 @@
+error: expected `u32`, found `&str`
+ --> /tmp/phase5-m/type_mismatch.rs:1:26
+  |
+1 | fn main() { let x: u32 = "no"; println!("{}", x); }
+  |                          ^^^^
+
+found 1 error

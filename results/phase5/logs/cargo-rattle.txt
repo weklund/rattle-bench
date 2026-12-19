@@ -1,0 +1,1 @@
+error: expected NAME=PATH, and found `/tmp/phase5-m/cargo-demo/Cargo.toml`

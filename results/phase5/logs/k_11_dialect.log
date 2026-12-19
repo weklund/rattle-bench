@@ -1,0 +1,8 @@
+compile_rc=0
+--- compile stdout ---
+--- compile stderr ---
+note: this build checks no proof, so no theorem covers it
+--- run stdout ---
+--- run stderr ---
+panicked at /workspace/results/phase5/probes/dialect/11_panic_catch.rs:3:9:
+boom

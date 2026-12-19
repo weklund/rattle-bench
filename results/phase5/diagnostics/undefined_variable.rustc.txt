@@ -1,0 +1,9 @@
+error[E0425]: cannot find value `missing` in this scope
+ --> /tmp/phase5-m/undefined_variable.rs:1:28
+  |
+1 | fn main() { println!("{}", missing); }
+  |                            ^^^^^^^ not found in this scope
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0425`.

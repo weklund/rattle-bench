@@ -1,0 +1,7 @@
+error: this `match` doesn't cover `Token::Word`
+ --> /tmp/phase5-m/non_exhaustive_match.rs:2:39
+  |
+2 | fn score(token: Token) -> u32 { match token { Token::Num(n) => n } }
+  |                                       ^^^^^
+
+found 1 error

@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+fn sum<const N: usize>(values: [u32; N]) -> u32 {
+    let mut total = 0u32;
+    let mut i = 0usize;
+    while i < N {
+        total = total.wrapping_add(values[i]);
+        i = i.wrapping_add(1);
+    }
+    total
+}
+#[unconfined]
+fn main() { println!("{}", sum([1u32, 2, 3, 4])); }

@@ -1,0 +1,7 @@
+compile_rc=0
+--- compile stdout ---
+--- compile stderr ---
+note: this build checks no proof, so no theorem covers it
+--- run stdout ---
+2 1
+--- run stderr ---

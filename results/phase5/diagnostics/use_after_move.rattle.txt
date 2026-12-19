@@ -1,0 +1,11 @@
+error: this value may have been moved
+ --> /tmp/phase5-m/use_after_move.rs:1:66
+  |
+1 | fn main() { let text = String::from("moved"); let _taken = text; println!("{}", text); }
+  |                                                                  ^^^^^^^^^^^^^^^^^^^^
+note: the move is at /tmp/phase5-m/use_after_move.rs:1:60
+  |
+1 | fn main() { let text = String::from("moved"); let _taken = text; println!("{}", text); }
+  |                                                            ^^^^
+
+found 1 error

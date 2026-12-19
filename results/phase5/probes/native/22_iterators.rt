@@ -1,0 +1,7 @@
+#![targets("x86_64-linux")]
+#[unconfined]
+fn main() {
+    let values = [1u32, 2, 3, 4, 5];
+    let total = values.iter().filter(|n| **n % 2 == 1).map(|n| n.wrapping_mul(2)).fold(0u32, |acc, n| acc.wrapping_add(n));
+    println!("{}", total);
+}

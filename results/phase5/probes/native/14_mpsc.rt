@@ -1,0 +1,9 @@
+#![targets("x86_64-linux")]
+use std::lang::rust::sync::mpsc;
+use std::thread;
+#[unconfined]
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    thread::spawn(move || { tx.send(11u32).unwrap(); }).join();
+    println!("{}", rx.recv().unwrap());
+}

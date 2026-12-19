@@ -1,0 +1,11 @@
+error: this is mutably borrowed while it is already borrowed
+ --> /workspace/results/phase5/probes/negative/07_alias_mut.rt:6:13
+  |
+6 |     let b = &mut value;
+  |             ^^^^^^^^^^
+note: the borrow is at /workspace/results/phase5/probes/negative/07_alias_mut.rt:5:13
+  |
+5 |     let a = &mut value;
+  |             ^^^^^^^^^^
+
+found 1 error

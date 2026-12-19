@@ -1,0 +1,10 @@
+#![targets("x86_64-linux")]
+enum Token { Num(u32), Word }
+fn score(token: Token) -> u32 {
+    match token {
+        Token::Num(n) => n,
+        Token::Word => 1,
+    }
+}
+#[unconfined]
+fn main() { println!("{}", score(Token::Num(4)).wrapping_add(score(Token::Word))); }

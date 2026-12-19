@@ -1,0 +1,17 @@
+#![targets("x86_64-linux")]
+use std::sync::{Arc, Mutex};
+use std::thread;
+#[unconfined]
+fn main() {
+    let counter = Arc::new(Mutex::new(0u32));
+    let mut handles = Vec::new();
+    for _ in 0..4 {
+        let counter = Arc::clone(&counter);
+        handles.push(thread::spawn(move || {
+            let mut guard = counter.lock();
+            *guard = guard.wrapping_add(1);
+        }));
+    }
+    for handle in handles { handle.join(); }
+    println!("{}", *counter.lock());
+}

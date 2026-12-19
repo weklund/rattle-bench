@@ -1,0 +1,8 @@
+#![targets("x86_64-linux")]
+#[unconfined]
+fn main() {
+    let mut value = 7u32;
+    let ptr = &mut value as *mut u32;
+    unsafe { *ptr = (*ptr).wrapping_add(5); }
+    println!("{}", value);
+}

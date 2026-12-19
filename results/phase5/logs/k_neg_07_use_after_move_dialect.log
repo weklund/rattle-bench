@@ -1,0 +1,11 @@
+error: this value may have been moved
+ --> /workspace/results/phase5/probes/negative/07_use_after_move.rs:4:5
+  |
+4 |     println!("{}", text);
+  |     ^^^^^^^^^^^^^^^^^^^^
+note: the move is at /workspace/results/phase5/probes/negative/07_use_after_move.rs:3:18
+  |
+3 |     let _taken = text;
+  |                  ^^^^
+
+found 1 error

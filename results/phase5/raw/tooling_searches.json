@@ -1,0 +1,19 @@
+{
+  "language_server": [],
+  "tree_sitter": [],
+  "vscode": [],
+  "rust_analyzer": [
+    "/tmp/rattle-src/rattle/NOTICE",
+    "/tmp/rattle-src/rattle/RELATED_WORK.md"
+  ],
+  "clippy": [
+    "/tmp/rattle-src/rattle/MODULE.bazel",
+    "/tmp/rattle-src/rattle/bazel/foreign.bzl",
+    "/tmp/rattle-src/rattle/compiler/syntax/expand/src/erase/attribute.rt",
+    "/tmp/rattle-src/rattle/compiler/syntax/specs/Hints.antt",
+    "/tmp/rattle-src/rattle/compiler/syntax/tests/src/items.rt",
+    "/tmp/rattle-src/rattle/compiler/syntax/src/parser/hints.rt",
+    "/tmp/rattle-src/rattle/compiler/antt-facade/src/project.rs"
+  ],
+  "rustdoc": []
+}

@@ -1,0 +1,14 @@
+#![targets("x86_64-linux")]
+trait Speak: Drop { fn speak(&self) -> u32; }
+#[derive(Drop)]
+struct A;
+#[derive(Drop)]
+struct B;
+impl Speak for A { fn speak(&self) -> u32 { 2 } }
+impl Speak for B { fn speak(&self) -> u32 { 5 } }
+fn call(item: &dyn Speak) -> u32 { item.speak() }
+#[unconfined]
+fn main() {
+    let boxed: Box<dyn Speak> = Box::new(B);
+    println!("{}", call(&A).wrapping_add(boxed.speak()));
+}
