@@ -1,0 +1,24 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n2_07_unsafe_raw_ptr:n2_07_unsafe_raw_ptr (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n2_07_unsafe_raw_ptr:n2_07_unsafe_raw_ptr (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n2_07_unsafe_raw_ptr:n2_07_unsafe_raw_ptr (1 packages loaded, 4 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase6_audit/n2_07_unsafe_raw_ptr/BUILD.bazel:6:14: Checking the theorem of //phase6_audit/n2_07_unsafe_raw_ptr:n2_07_unsafe_raw_ptr failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase6_audit/n2_07_unsafe_raw_ptr:n2_07_unsafe_raw_ptr) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name n2_07_unsafe_raw_ptr --output bazel-out/k8-fastbuild/bin/phase6_audit/n2_07_unsafe_raw_ptr/n2_07_unsafe_raw_ptr.theorem --threads 12 ... (remaining 108 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: no proof can be generated yet for a cast from a number to a pointer, or of a function pointer
+ --> phase6_audit/n2_07_unsafe_raw_ptr/src/main.rt:5:16
+  |
+5 |     unsafe { *(0 as *const u8) }
+  |                ^^^^^^^^^^^^^^
+    prove the function as `main-by_hand` in proofs/
+
+found 1 error
+INFO: Found 1 target...
+Target //phase6_audit/n2_07_unsafe_raw_ptr:n2_07_unsafe_raw_ptr failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.710s, Critical Path: 1.52s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

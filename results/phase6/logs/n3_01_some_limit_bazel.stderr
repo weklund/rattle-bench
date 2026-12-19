@@ -1,0 +1,15 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n3_01_some_limit:n3_01_some_limit (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n3_01_some_limit:n3_01_some_limit (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n3_01_some_limit:n3_01_some_limit (1 packages loaded, 4 targets configured).
+[7 / 10] [Prepa] Checking the verdict of //phase6_audit/n3_01_some_limit:n3_01_some_limit
+[7 / 10] Checking the verdict of //phase6_audit/n3_01_some_limit:n3_01_some_limit; 1s linux-sandbox
+INFO: Found 1 target...
+Target //phase6_audit/n3_01_some_limit:n3_01_some_limit up-to-date:
+  bazel-bin/phase6_audit/n3_01_some_limit/n3_01_some_limit
+INFO: Elapsed time: 3.752s, Critical Path: 3.60s
+INFO: 10 processes: 5 internal, 5 linux-sandbox.
+INFO: Build completed successfully, 10 total actions

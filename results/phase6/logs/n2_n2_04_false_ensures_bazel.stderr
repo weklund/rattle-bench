@@ -1,0 +1,38 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n2_04_false_ensures:n2_04_false_ensures (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n2_04_false_ensures:n2_04_false_ensures (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n2_04_false_ensures:n2_04_false_ensures (1 packages loaded, 4 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase6_audit/n2_04_false_ensures/BUILD.bazel:6:14: Checking the theorem of //phase6_audit/n2_04_false_ensures:n2_04_false_ensures failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase6_audit/n2_04_false_ensures:n2_04_false_ensures) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name n2_04_false_ensures --output bazel-out/k8-fastbuild/bin/phase6_audit/n2_04_false_ensures/n2_04_false_ensures.theorem --threads 12 --logic-hashes ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `bump` has goals that its tactic doesn't prove
+ --> phase6_audit/n2_04_false_ensures/src/main.rt:4:1
+  |
+4 | fn bump(x: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { x : ℕ; }
+      ranges : { x : args.x < (2 ^ 8); }
+    goal returns, line 7 : ⟦result ≡ x + 1⟧ where x = args.x, result = args.x
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.n2_04_false_ensures.crate.contracts.bump-ensures-as-written {𝓁} record {} known.this-call known.args.x known.args.x`
+      -- at `known.args.x` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n2_04_false_ensures.crate.needs use bump-returns-goal
+      pub bump-returns {𝓁} : bump-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      bump-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //phase6_audit/n2_04_false_ensures:n2_04_false_ensures failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.576s, Critical Path: 1.42s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,59 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //tests/ffi/verdict:verdict (0 packages loaded, 0 targets configured)
+Analyzing: target //tests/ffi/verdict:verdict (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //tests/ffi/verdict:verdict (0 packages loaded, 13 targets configured).
+[61 / 197] Checking the contracts of //tests/ffi/verdict:verdict.crate; 1s linux-sandbox ... (4 actions, 1 running)
+[182 / 197] Checking the theorem of //tests/ffi/verdict:verdict.crate; 1s linux-sandbox ... (4 actions, 1 running)
+[182 / 197] Checking the theorem of //tests/ffi/verdict:verdict.crate; 2s linux-sandbox ... (4 actions, 2 running)
+[187 / 199] Running the object step of //library/std:std; 0s linux-sandbox ... (4 actions, 1 running)
+[189 / 201] Running the object step of //library/core:core; 1s linux-sandbox ... (4 actions, 2 running)
+[196 / 207] Running the object step of //library/alloc:alloc; 0s linux-sandbox ... (3 actions, 2 running)
+[204 / 207] Checking the verdict of //tests/ffi/verdict:verdict; 1s linux-sandbox
+INFO: From Checking the verdict of //tests/ffi/verdict:verdict:
+note: this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold
+
+axiom verdict::reversed, of the symbol `reversed`
+    // Its type is `fn(verdict::Wide) -> verdict::Wide`.
+    // It relies on `#[repr(C)] struct verdict::Wide { a: u64, b: f64, c: u64 }`.
+    safe fn reversed(it: Wide) -> Wide;
+
+axiom verdict::address_of, of the symbol `address_of`
+    // Its type is `fn(&'0 u8) -> u64`.
+    safe fn address_of(it: &u8) -> u64;
+
+axiom verdict::start_adding, of the symbol `start_adding`
+    // Its type is `fn(&'static core::sync::atomic::plain::Atomic<u64>) -> ()`.
+    safe fn start_adding(count: &'static AtomicU64);
+
+axiom verdict::stop_adding, of the symbol `stop_adding`
+    // Its type is `fn() -> u64`.
+    safe fn stop_adding() -> u64;
+
+axiom verdict::htons, of the symbol `htons`
+    // Its type is `fn(u16) -> u16`.
+    safe fn htons(x: u16) -> u16;
+
+axiom verdict::swap_bytes, of the symbol `htons`
+    // Its type is `fn(u16) -> u16`.
+    #[link_name = "htons"]
+    safe fn swap_bytes(x: u16) -> u16;
+
+axiom verdict::reverse_bits, of the symbol `rattle_shim_verdict_3a_3areverse_5fbits_f6e00054b80f23a3`
+    // Its type is `fn(u8) -> u8`.
+    // Calls `std::primitive::u8::reverse_bits`.
+    #[rust_name = "u8::reverse_bits"]
+    safe fn reverse_bits(x: u8) -> u8;
+
+Each also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.
+No theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.
+[205 / 207] [Prepa] RattlePublish tests/ffi/verdict/verdict
+INFO: Found 1 target...
+Target //tests/ffi/verdict:verdict up-to-date:
+  bazel-bin/tests/ffi/verdict/verdict
+  bazel-bin/tests/ffi/verdict/verdict.verdict.axioms
+INFO: Elapsed time: 10.366s, Critical Path: 9.67s
+INFO: 207 processes: 184 internal, 23 linux-sandbox.
+INFO: Build completed successfully, 207 total actions

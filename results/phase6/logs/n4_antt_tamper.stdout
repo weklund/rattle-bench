@@ -1,0 +1,125 @@
+./src/Compare.antt:21:21: Scope: `falsd` is not in scope; did you mean `false`? (in `is_le`)
+./src/Bool.antt:13:12: DependsOnUnadmitted: 7 declarations that depend on `is_le`, which was not admitted, were not checked: leb, ltb (via leb), leb-eq-true_iff (via leb) and 4 more
+./src/Bits.antt:210:5: DependsOnUnadmitted: 77 declarations that depend on `ltb`, which was not admitted, were not checked: test_bit-mod-two-pow, test_bit-mod-two, complement and 74 more
+./src/Bits.antt:217:5: DependsOnUnadmitted: 4 declarations that depend on `leb`, which was not admitted, were not checked: test_bit-mul-two-pow, test_bit-mul-two, test_bit-two-pow (via test_bit-mul-two-pow) and 1 more
+./src/Bits.antt:476:5: note: `rw` rewrote the goal
+  its last argument is checked against what is left: `bit_and (n % 2 ^ w) (bit_not w (2 ^ k - 1)) ≡ n % 2 ^ w / 2 ^ k * 2 ^ k` (in `bit_and-bit_not-two-pow-sub-one`)
+./src/Bits.antt:673:5: note: `rw` rewrote the goal
+  its last argument is checked against what is left: `bit_or (bit_and x (bit_not w ((2 ^ n - 1) * 2 ^ at))) (v % 2 ^ n * 2 ^ at) / 2 ^ at % 2 ^ n ≡ v % 2 ^ n` (in `a_field_is_read_back`)
+./src/Int/Defs.antt:250:16: DependsOnUnadmitted: 4 declarations that depend on another module's `leb`, which was not admitted, were not checked: leb, min, max and 1 more
+./src/Int/Defs.antt:254:16: DependsOnUnadmitted: 1 declaration that depends on another module's `ltb`, which was not admitted, was not checked: ltb
+./src/Int/Parts.antt:21:7: DependsOnUnadmitted: 27 declarations that depend on `computes`, which was not admitted, were not checked: up-of_nat, down-of_nat, up-neg_succ and 24 more
+./src/Int/Parts.antt:123:7: DependsOnUnadmitted: 12 declarations that depend on `leb`, which was not admitted, were not checked: parts_of_leb, parts_of_not-leb, parts_of_ltb and 9 more
+./src/Int/Parts.antt:159:5: DependsOnUnadmitted: 1 declaration that depends on `min`, which was not admitted, was not checked: min_parts
+./src/Int/Parts.antt:171:5: DependsOnUnadmitted: 1 declaration that depends on `max`, which was not admitted, was not checked: max_parts
+./src/Int/Ring.antt:19:5: DependsOnUnadmitted: 50 declarations that depend on `linear`, which was not admitted, were not checked: add_comm, add_assoc, add_left_comm and 47 more
+./src/Int/Ring.antt:70:5: DependsOnUnadmitted: 7 declarations that depend on `up-mul`, which was not admitted, were not checked: mul_assoc, mul_left_comm (via mul_assoc), mul_right_comm (via mul_assoc) and 4 more
+./src/Int/Ring.antt:196:5: DependsOnUnadmitted: 1 declaration that depends on `nat_abs-eq-add`, which was not admitted, was not checked: nat_abs-mul
+./src/Int/Ring.antt:225:5: DependsOnUnadmitted: 4 declarations that depend on `computes`, which was not admitted, were not checked: pow-zero, of_nat-pow, pow-add (via pow-zero) and 1 more
+./src/Int/Ring.antt:254:29: note: `rw` rewrote the goal
+  its last argument is checked against what is left: `std.Quot.mk (0, N.◌^◌ (suc m) n *ₙ suc m) ≡ of_nat (N.◌^◌ (suc m) n) * neg_succ m` (in `pow-suc`)
+./src/Int/Universal.antt:20:5: DependsOnUnadmitted: 8 declarations that depend on `linear`, which was not admitted, were not checked: diff-eq_iff, succ-eq-add-one, pred-eq-sub-one and 5 more
+./src/Int/Universal.antt:171:9: DependsOnUnadmitted: 1 declaration that depends on `diff-add-diff`, which was not admitted, was not checked: extend-add
+./src/Int/Universal.antt:185:18: DependsOnUnadmitted: 1 declaration that depends on `of_nat-add`, which was not admitted, was not checked: completion
+./src/Int/Bridge.antt:50:5: DependsOnUnadmitted: 2 declarations that depend on `linear`, which was not admitted, were not checked: from_ℤ-suc_ℤ, from_ℤ-pred_ℤ
+./src/Int/Bridge.antt:60:5: DependsOnUnadmitted: 1 declaration that depends on `computes`, which was not admitted, was not checked: from_ℤ-neg_ℤ
+./src/Int/Bridge.antt:66:5: DependsOnUnadmitted: 2 declarations that depend on `add-zero`, which was not admitted, were not checked: from_ℤ-+ℤ, from_ℤ--ℤ (via from_ℤ-+ℤ)
+./src/Int/Bridge.antt:75:1: DependsOnUnadmitted: 1 declaration that depends on `succ-eq-add-one`, which was not admitted, was not checked: once_more
+./src/Int/Bridge.antt:78:1: DependsOnUnadmitted: 1 declaration that depends on `pred-eq-sub-one`, which was not admitted, was not checked: once_less
+./src/Int/Bridge.antt:81:5: DependsOnUnadmitted: 1 declaration that depends on `mul-zero`, which was not admitted, was not checked: from_ℤ-*ℤ
+./src/Int/Bridge.antt:99:5: DependsOnUnadmitted: 1 declaration that depends on `pow-zero`, which was not admitted, was not checked: from_ℤ-pow
+./src/Int/Bridge.antt:107:16: DependsOnUnadmitted: 1 declaration that depends on `ℤ+_group`, which was not admitted, was not checked: Stdℤ-GroupIso-ℤ
+./src/Int/Order.antt:28:5: DependsOnUnadmitted: 50 declarations that depend on `linear`, which was not admitted, were not checked: ≤_of_≡, ≤_antisymm, <_irrefl and 47 more
+./src/Int/Order.antt:79:5: DependsOnUnadmitted: 2 declarations that depend on `leb`, which was not admitted, were not checked: leb-eq-true_iff, leb-eq-false_iff
+./src/Int/Order.antt:85:5: DependsOnUnadmitted: 2 declarations that depend on `ltb`, which was not admitted, were not checked: ltb-eq-true_iff, ltb-eq-false_iff
+./src/Int/Order.antt:162:5: DependsOnUnadmitted: 2 declarations that depend on `mul_comm`, which was not admitted, were not checked: mul-le-mul_left, mul-lt-mul_left
+./src/Int/Order.antt:194:5: DependsOnUnadmitted: 6 declarations that depend on `max`, which was not admitted, were not checked: abs-eq-max, ≤-max_left, ≤-max_right and 3 more
+./src/Int/Order.antt:197:5: DependsOnUnadmitted: 1 declaration that depends on `nat_abs-neg`, which was not admitted, was not checked: abs-neg
+./src/Int/Order.antt:200:5: DependsOnUnadmitted: 1 declaration that depends on `nat_abs-mul`, which was not admitted, was not checked: abs-mul
+./src/Int/Order.antt:209:5: DependsOnUnadmitted: 1 declaration that depends on `computes`, which was not admitted, was not checked: sign-zero
+./src/Int/Order.antt:240:5: DependsOnUnadmitted: 5 declarations that depend on `min`, which was not admitted, were not checked: min-≤_left, min-≤_right, ≤-min and 2 more
+./src/Int/Div.antt:29:7: DependsOnUnadmitted: 15 declarations that depend on `computes`, which was not admitted, were not checked: of_nat-div, of_nat-div-neg_succ, neg_succ-div-of_nat and 12 more
+./src/Int/Div.antt:67:9: DependsOnUnadmitted: 1 declaration that depends on `up-mul`, which was not admitted, was not checked: signs
+./src/Int/Div.antt:70:1: DependsOnUnadmitted: 9 declarations that depend on `linear`, which was not admitted, were not checked: sum_is, mod-eq-sub-mul-div, div-mod_unique and 6 more
+./src/Int/Div.antt:99:5: DependsOnUnadmitted: 4 declarations that depend on `zero-add`, which was not admitted, were not checked: mod-zero, mul-div_cancel_left, mul-mod_right and 1 more
+./src/Int/Div.antt:103:1: DependsOnUnadmitted: 1 declaration that depends on `eq-zero_of_nat_abs-eq-zero`, which was not admitted, was not checked: small
+./src/Int/Div.antt:143:5: DependsOnUnadmitted: 1 declaration that depends on `zero-mul`, which was not admitted, was not checked: add-mul-mod_self_left
+./src/Int/Div.antt:158:5: DependsOnUnadmitted: 2 declarations that depend on `mul_comm`, which was not admitted, were not checked: mul-div_cancel, div-mul_cancel
+./src/Int/Div.antt:164:5: DependsOnUnadmitted: 2 declarations that depend on `mul-one`, which was not admitted, were not checked: div-one, dvd_refl
+./src/Int/Div.antt:175:5: DependsOnUnadmitted: 1 declaration that depends on `neg-zero`, which was not admitted, was not checked: div-neg
+./src/Int/Div.antt:199:5: DependsOnUnadmitted: 1 declaration that depends on `<_of_not-≤`, which was not admitted, was not checked: div-<_iff_<-mul
+./src/Int/Div.antt:232:5: DependsOnUnadmitted: 1 declaration that depends on `mul-zero`, which was not admitted, was not checked: dvd-zero
+./src/Int/Div.antt:238:5: DependsOnUnadmitted: 1 declaration that depends on `mul_assoc`, which was not admitted, was not checked: dvd_trans
+./src/Int/Div.antt:241:5: DependsOnUnadmitted: 1 declaration that depends on `mul-add`, which was not admitted, was not checked: dvd-add
+./src/Int/Div.antt:244:5: DependsOnUnadmitted: 1 declaration that depends on `mul-neg`, which was not admitted, was not checked: dvd-neg
+./src/Int/Div.antt:260:5: DependsOnUnadmitted: 1 declaration that depends on `add-zero`, which was not admitted, was not checked: mul-div_cancel'
+./src/Int/Div.antt:267:5: DependsOnUnadmitted: 1 declaration that depends on `ring_laws`, which was not admitted, was not checked: nat_abs-dvd-nat_abs
+./src/Int/Div.antt:279:5: DependsOnUnadmitted: 1 declaration that depends on `nat_abs-of_nat`, which was not admitted, was not checked: nat_abs-div
+./src/Int.antt:36:16: DependsOnUnadmitted: 1 declaration that depends on another module's `computes`, which was not admitted, was not checked: computes
+./src/Int/Examples.antt:18:3: DependsOnUnadmitted: 8 declarations that depend on `computes`, which was not admitted, were not checked: five_minus_three, three_minus_five, product and 5 more
+./src/Int/Examples.antt:65:1: DependsOnUnadmitted: 8 declarations that depend on `linear`, which was not admitted, were not checked: between, scaled, flipped and 5 more
+./src/Int/Examples.antt:80:1: DependsOnUnadmitted: 1 declaration that depends on `max`, which was not admitted, was not checked: spread
+./src/Int/Examples.antt:83:1: DependsOnUnadmitted: 1 declaration that depends on `leb`, which was not admitted, was not checked: tested
+./src/Int/Examples.antt:92:1: DependsOnUnadmitted: 3 declarations that depend on `ring_laws`, which was not admitted, were not checked: units, square, binomial
+./src/Rat/Dec.antt:33:5: DependsOnUnadmitted: 2 declarations that depend on `leb`, which was not admitted, were not checked: leb→le, le→leb
+./src/Rat/Dec.antt:39:5: DependsOnUnadmitted: 1 declaration that depends on `ltb`, which was not admitted, was not checked: ltb→lt
+./src/Rat/Frac.antt:67:12: DependsOnUnadmitted: 6 declarations that depend on `leb`, which was not admitted, were not checked: below, nonpos, below-Same_left (via below) and 3 more
+./src/Rat/Defs.antt:111:16: DependsOnUnadmitted: 9 declarations that depend on `below`, which was not admitted, were not checked: leb, ◌≤◌ (via leb), ◌<◌ (via ◌≤◌) and 6 more
+./src/Rat/Defs.antt:121:16: DependsOnUnadmitted: 1 declaration that depends on another module's `nonpos`, which was not admitted, was not checked: nonpos
+./src/Rat/FieldLaws.antt:32:5: DependsOnUnadmitted: 14 declarations that depend on `◌≤◌`, which was not admitted, were not checked: ≤_prop, leb→≤, ≤→leb and 11 more
+./src/Rat/FieldLaws.antt:36:5: DependsOnUnadmitted: 20 declarations that depend on `computes`, which was not admitted, were not checked: ≤_of_Below, Below-of_≤, add_assoc and 17 more
+./src/Rat/FieldLaws.antt:151:5: DependsOnUnadmitted: 2 declarations that depend on `◌<◌`, which was not admitted, were not checked: mul-pos, <-whole_part
+./src/Rat/FieldLaws.antt:197:5: DependsOnUnadmitted: 2 declarations that depend on `max`, which was not admitted, were not checked: max-eq_right, max-eq_left
+./src/Rat/FieldLaws.antt:205:5: DependsOnUnadmitted: 2 declarations that depend on `min`, which was not admitted, were not checked: min-eq_left, min-eq_right
+./src/Rat/Order.antt:19:5: DependsOnUnadmitted: 3 declarations that depend on `◌≤◌`, which was not admitted, were not checked: ≤_refl, ≤_of_≡, <_of_≤_of_<
+./src/Rat/Order.antt:25:5: DependsOnUnadmitted: 14 declarations that depend on `◌<◌`, which was not admitted, were not checked: <_prop, <_irrefl, <_of_<_of_≤ and 11 more
+./src/Rat/Order.antt:28:16: DependsOnUnadmitted: 2 declarations that depend on `≤_dec`, which was not admitted, were not checked: <_dec, ℚ_discrete
+./src/Rat/Order.antt:111:5: DependsOnUnadmitted: 1 declaration that depends on `nat-add`, which was not admitted, was not checked: nat-suc
+./src/Rat/LowestTerms.antt:15:5: DependsOnUnadmitted: 12 declarations that depend on `Below-of_≤`, which was not admitted, were not checked: Same-of_eq, LowestForm-prop (via Same-of_eq), lowest_form (via LowestForm-prop) and 9 more
+./src/Rat/Num.antt:38:16: DependsOnUnadmitted: 18 declarations that depend on `num_up`, which was not admitted, were not checked: num, up-num (via num), down-num (via num) and 15 more
+./src/Rat/Num.antt:45:5: DependsOnUnadmitted: 5 declarations that depend on `computes`, which was not admitted, were not checked: zero-fraction, fraction-of_nat, inv-fraction and 2 more
+./src/Rat/Num.antt:50:5: DependsOnUnadmitted: 4 declarations that depend on `diff_parts`, which was not admitted, were not checked: fraction-diff, add-fraction (via fraction-diff), of_int-add (via add-fraction) and 1 more
+./src/Rat/Num.antt:56:27: note: `rw` rewrote the goal
+  its last argument is checked against what is left:
+    `N.◌+◌ ((frac (up (diff a.plus a.minus)) (down (diff a.plus a.minus)) k).plus *ₙ suc k) (a.minus *ₙ (frac (up (diff a.plus a.minus)) (down (diff a.plus a.minus)) k).den) ≡ N.◌+◌ (a.plus *ₙ (frac (up (diff a.plus a.minus)) (down (diff a.plus a.minus)) k).den) ((frac (up (diff a.plus a.minus)) (down (diff a.plus a.minus)) k).minus *ₙ suc k)` (in `fraction-diff`)
+./src/Rat/Num.antt:64:5: DependsOnUnadmitted: 2 declarations that depend on `linear`, which was not admitted, were not checked: fraction-eq_iff, of_int_inj
+./src/Rat/Num.antt:74:5: DependsOnUnadmitted: 3 declarations that depend on `◌≤◌`, which was not admitted, were not checked: fraction-≤_iff, of_int-≤, ≤_iff_cross
+./src/Rat/Num.antt:84:5: DependsOnUnadmitted: 3 declarations that depend on `◌<◌`, which was not admitted, were not checked: fraction-<_iff, of_int-<, <_iff_cross
+./src/Rat/Num.antt:103:5: DependsOnUnadmitted: 3 declarations that depend on `zero-mul`, which was not admitted, were not checked: mul-fraction, of_int-mul (via mul-fraction), fraction-mul_cancel (via mul-fraction)
+./src/Rat/Num.antt:112:5: DependsOnUnadmitted: 2 declarations that depend on `up-neg`, which was not admitted, were not checked: neg-fraction, of_int-neg (via neg-fraction)
+./src/Rat/Num.antt:140:5: DependsOnUnadmitted: 2 declarations that depend on `pow-zero`, which was not admitted, were not checked: fraction-pow, of_int-pow
+./src/Rat/Num.antt:211:1: DependsOnUnadmitted: 1 declaration that depends on `lowest`, which was not admitted, was not checked: lowest-fraction
+./src/Rat/Num.antt:225:5: DependsOnUnadmitted: 6 declarations that depend on `den`, which was not admitted, were not checked: den-fraction, mul-den-eq-num, den-of_int and 3 more
+./src/Rat/Num.antt:290:3: DependsOnUnadmitted: 1 declaration that depends on `nat_abs-dvd-nat_abs`, which was not admitted, was not checked: divides
+./src/Rat/Num.antt:299:3: DependsOnUnadmitted: 1 declaration that depends on `ring_laws`, which was not admitted, was not checked: divided
+./src/Rat/Num.antt:305:26: note: `rw` rewrote the goal; its last argument is checked against what is left: `u *ᶻ c *ᶻ v ≡ u *ᶻ (v *ᶻ c)` (in `divided`)
+./src/Rat/Num.antt:307:3: DependsOnUnadmitted: 1 declaration that depends on `nat_abs-div`, which was not admitted, was not checked: apart
+./src/Rat/Floor.antt:24:1: DependsOnUnadmitted: 19 declarations that depend on `◌≤◌`, which was not admitted, were not checked: ≤-fraction, ≤-quotient, quotient-Same (via ≤-quotient) and 16 more
+./src/Rat/Floor.antt:61:5: DependsOnUnadmitted: 1 declaration that depends on `◌<◌`, which was not admitted, was not checked: <-floor-add-one
+./src/Rat/Floor.antt:91:1: DependsOnUnadmitted: 1 declaration that depends on `computes`, which was not admitted, was not checked: up-div
+./src/Rat/Universal.antt:23:12: DependsOnUnadmitted: 2 declarations that depend on `add_assoc`, which was not admitted, were not checked: ℚ_ring, IsUnit-of_int (via ℚ_ring)
+./src/Rat/Universal.antt:41:12: DependsOnUnadmitted: 5 declarations that depend on `ℤ_ring`, which was not admitted, were not checked: of_int_hom, is_set, extend and 2 more
+./src/Rat/Universal.antt:59:5: DependsOnUnadmitted: 1 declaration that depends on `linear`, which was not admitted, was not checked: of_nat-den-ne-zero
+./src/Rat/Universal.antt:62:1: DependsOnUnadmitted: 2 declarations that depend on `diff-mul-of_nat`, which was not admitted, were not checked: top-add, cross
+./src/Rat/Universal.antt:72:40: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `mul_left_comm`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:76:27: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `value`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:78:36: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `value_lem`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:84:41: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `value_unique`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:95:30: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `extend_respects`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:102:46: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `extend-mk`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:110:22: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `extend-of_int`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:112:60: note: not checked: `◌+◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `extend-add`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:126:60: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `extend-mul`)
+  Once that line is accepted, this is checked
+./src/Rat/Universal.antt:153:30: note: not checked: `◌*◌` is written as an operator here, a name from an `open` line that was refused or skipped, so its fixity is not known. (in `extend_unique`)
+  Once that line is accepted, this is checked
+./src/Rat.antt:32:16: DependsOnUnadmitted: 1 declaration that depends on another module's `computes`, which was not admitted, was not checked: computes
+./src/Rat/Examples.antt:17:3: DependsOnUnadmitted: 7 declarations that depend on `computes`, which was not admitted, were not checked: five, tests, sixths and 4 more

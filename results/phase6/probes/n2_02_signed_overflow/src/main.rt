@@ -1,0 +1,8 @@
+#![targets("x86_64-linux")]
+
+#[total]
+fn main() -> u8 {
+    let x: i32 = 2147483647;
+    let y = x + 1;
+    y as u8
+}

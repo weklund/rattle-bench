@@ -1,0 +1,11 @@
+#![targets("x86_64-linux")]
+
+#[total]
+fn spin() -> u8 {
+    loop {}
+}
+
+#[total]
+fn main() -> u8 {
+    spin()
+}

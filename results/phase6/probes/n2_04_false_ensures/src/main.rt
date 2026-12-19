@@ -1,0 +1,13 @@
+#![targets("x86_64-linux")]
+
+#[total]
+fn bump(x: u8) -> u8
+    ensures { result ≡ x + 1 }
+{
+    x
+}
+
+#[total]
+fn main() -> u8 {
+    bump(1)
+}

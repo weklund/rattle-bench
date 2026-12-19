@@ -1,0 +1,35 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n3_01b_honest_limit:n3_01b_honest_limit (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n3_01b_honest_limit:n3_01b_honest_limit (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n3_01b_honest_limit:n3_01b_honest_limit (1 packages loaded, 4 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase6_audit/n3_01b_honest_limit/BUILD.bazel:6:14: Checking the theorem of //phase6_audit/n3_01b_honest_limit:n3_01b_honest_limit failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase6_audit/n3_01b_honest_limit:n3_01b_honest_limit) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name n3_01b_honest_limit --output bazel-out/k8-fastbuild/bin/phase6_audit/n3_01b_honest_limit/n3_01b_honest_limit.theorem --threads 12 --logic-hashes ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `wrapped` has goals that its tactic doesn't prove
+ --> phase6_audit/n3_01b_honest_limit/src/main.rt:6:1
+  |
+6 | fn wrapped() -> Option<u8>
+  | ^
+      this-call : ThisCall
+    goal returns, line 9 : ⟦result ≡ Some types.LIMIT⟧ where result = option-Option-make-Some ℕ 0
+      -- change the statement, or bring in a hypothesis that makes it hold — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.n3_01b_honest_limit.crate.contracts.wrapped-ensures-as-written {𝓁} record {} known.this-call (Rattle.core.contracts.option-Option-make-Some {𝓁} Prim.Native.Nat.ℕ 0)`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n3_01b_honest_limit.crate.needs use wrapped-returns-goal
+      pub wrapped-returns {𝓁} : wrapped-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      wrapped-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //phase6_audit/n3_01b_honest_limit:n3_01b_honest_limit failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.479s, Critical Path: 1.32s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

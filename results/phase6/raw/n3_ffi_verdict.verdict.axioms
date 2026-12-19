@@ -1,0 +1,36 @@
+this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold
+
+axiom verdict::reversed, of the symbol `reversed`
+    // Its type is `fn(verdict::Wide) -> verdict::Wide`.
+    // It relies on `#[repr(C)] struct verdict::Wide { a: u64, b: f64, c: u64 }`.
+    safe fn reversed(it: Wide) -> Wide;
+
+axiom verdict::address_of, of the symbol `address_of`
+    // Its type is `fn(&'0 u8) -> u64`.
+    safe fn address_of(it: &u8) -> u64;
+
+axiom verdict::start_adding, of the symbol `start_adding`
+    // Its type is `fn(&'static core::sync::atomic::plain::Atomic<u64>) -> ()`.
+    safe fn start_adding(count: &'static AtomicU64);
+
+axiom verdict::stop_adding, of the symbol `stop_adding`
+    // Its type is `fn() -> u64`.
+    safe fn stop_adding() -> u64;
+
+axiom verdict::htons, of the symbol `htons`
+    // Its type is `fn(u16) -> u16`.
+    safe fn htons(x: u16) -> u16;
+
+axiom verdict::swap_bytes, of the symbol `htons`
+    // Its type is `fn(u16) -> u16`.
+    #[link_name = "htons"]
+    safe fn swap_bytes(x: u16) -> u16;
+
+axiom verdict::reverse_bits, of the symbol `rattle_shim_verdict_3a_3areverse_5fbits_f6e00054b80f23a3`
+    // Its type is `fn(u8) -> u8`.
+    // Calls `std::primitive::u8::reverse_bits`.
+    #[rust_name = "u8::reverse_bits"]
+    safe fn reverse_bits(x: u8) -> u8;
+
+Each also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.
+No theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.

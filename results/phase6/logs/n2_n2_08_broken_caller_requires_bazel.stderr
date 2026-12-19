@@ -1,0 +1,37 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n2_08_broken_caller_requires:n2_08_broken_caller_requires (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n2_08_broken_caller_requires:n2_08_broken_caller_requires (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n2_08_broken_caller_requires:n2_08_broken_caller_requires (1 packages loaded, 4 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase6_audit/n2_08_broken_caller_requires/BUILD.bazel:6:14: Checking the theorem of //phase6_audit/n2_08_broken_caller_requires:n2_08_broken_caller_requires failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase6_audit/n2_08_broken_caller_requires:n2_08_broken_caller_requires) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name n2_08_broken_caller_requires --output bazel-out/k8-fastbuild/bin/phase6_audit/n2_08_broken_caller_requires/n2_08_broken_caller_requires.theorem ... (remaining 110 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `main` has goals that its tactic doesn't prove
+  --> phase6_audit/n2_08_broken_caller_requires/src/main.rt:11:1
+   |
+11 | fn main() -> u8 {
+   | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+    goal need-requires, line 12 : ⟦x ≡ 1⟧ where x = 2
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.n2_08_broken_caller_requires.crate.contracts.need-requires-as-written {𝓁} record {} known.this-call 2`
+      -- at `known.this-call.lock_limit` = `4294967296`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n2_08_broken_caller_requires.crate.needs use main-need-requires-goal
+      pub main-need-requires {𝓁} : main-need-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-need-requires known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //phase6_audit/n2_08_broken_caller_requires:n2_08_broken_caller_requires failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.622s, Critical Path: 1.44s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

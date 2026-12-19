@@ -1,0 +1,16 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n4_ok:n4_ok (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n4_ok:n4_ok (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n4_ok:n4_ok (1 packages loaded, 4 targets configured).
+[7 / 10] [Prepa] Checking the verdict of //phase6_audit/n4_ok:n4_ok
+[7 / 10] Checking the verdict of //phase6_audit/n4_ok:n4_ok; 1s linux-sandbox
+[8 / 10] [Prepa] RattlePublish phase6_audit/n4_ok/n4_ok
+INFO: Found 1 target...
+Target //phase6_audit/n4_ok:n4_ok up-to-date:
+  bazel-bin/phase6_audit/n4_ok/n4_ok
+INFO: Elapsed time: 4.598s, Critical Path: 4.38s
+INFO: 6 processes: 4 action cache hit, 2 internal, 4 linux-sandbox.
+INFO: Build completed successfully, 6 total actions

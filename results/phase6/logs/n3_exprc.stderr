@@ -1,0 +1,24 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --define has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //examples/exprc/cli:cli (1 packages loaded, 0 targets configured)
+Analyzing: target //examples/exprc/cli:cli (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //examples/exprc/cli:cli (17 packages loaded, 2283 targets configured).
+[57 / 67] Checking the logic of //examples/exprc:with_x86; 0s linux-sandbox
+[57 / 67] Checking the logic of //examples/exprc:with_x86; 11s linux-sandbox
+[58 / 67] [Prepa] Checking the contracts of //examples/exprc:exprc ... (2 actions, 0 running)
+[59 / 67] Checking the contracts of //examples/exprc:exprc; 1s linux-sandbox
+[61 / 67] Checking the theorem of //examples/exprc/cli:cli; 0s linux-sandbox ... (2 actions running)
+[62 / 67] Checking the theorem of //examples/exprc:exprc; 3s linux-sandbox
+[63 / 67] [Prepa] Checking the typing of //examples/exprc:exprc
+[64 / 67] [Prepa] Checking the verdict of //examples/exprc/cli:cli
+[64 / 67] Checking the verdict of //examples/exprc/cli:cli; 1s linux-sandbox
+[65 / 67] [Prepa] RattlePublish examples/exprc/cli/cli
+INFO: Found 1 target...
+Target //examples/exprc/cli:cli up-to-date:
+  bazel-bin/examples/exprc/cli/cli
+INFO: Elapsed time: 35.535s, Critical Path: 34.61s
+INFO: 18 processes: 49 action cache hit, 5 internal, 13 linux-sandbox.
+INFO: Build completed successfully, 18 total actions

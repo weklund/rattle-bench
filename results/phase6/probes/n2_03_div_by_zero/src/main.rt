@@ -1,0 +1,11 @@
+#![targets("x86_64-linux")]
+
+#[total]
+fn divide(a: u32, b: u32) -> u32 {
+    a / b
+}
+
+#[total]
+fn main() -> u8 {
+    divide(1, 0) as u8
+}

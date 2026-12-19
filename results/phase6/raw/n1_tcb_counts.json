@@ -1,0 +1,273 @@
+{
+  "root": "/tmp/rattle-src",
+  "rule": "non-empty lines of text files; skip .git, target, build, .lake, bazel-*, symlinks, binaries",
+  "scanned_text_files": 57378,
+  "buckets": [
+    {
+      "bucket": "antt.cli",
+      "files": 5,
+      "nonempty_loc": 7283,
+      "code_files": 5,
+      "code_nonempty_loc": 7283
+    },
+    {
+      "bucket": "antt.crates.antt-appendvec",
+      "files": 8,
+      "nonempty_loc": 1497,
+      "code_files": 7,
+      "code_nonempty_loc": 1495
+    },
+    {
+      "bucket": "antt.crates.antt-export",
+      "files": 21,
+      "nonempty_loc": 4147,
+      "code_files": 19,
+      "code_nonempty_loc": 3983
+    },
+    {
+      "bucket": "antt.crates.antt-formats",
+      "files": 10,
+      "nonempty_loc": 3488,
+      "code_files": 10,
+      "code_nonempty_loc": 3488
+    },
+    {
+      "bucket": "antt.crates.antt-ide",
+      "files": 2,
+      "nonempty_loc": 420,
+      "code_files": 2,
+      "code_nonempty_loc": 420
+    },
+    {
+      "bucket": "antt.crates.antt-lsp",
+      "files": 6,
+      "nonempty_loc": 3445,
+      "code_files": 6,
+      "code_nonempty_loc": 3445
+    },
+    {
+      "bucket": "antt.crates.antt-matches",
+      "files": 206,
+      "nonempty_loc": 51107,
+      "code_files": 206,
+      "code_nonempty_loc": 51107
+    },
+    {
+      "bucket": "antt.crates.antt-meter",
+      "files": 2,
+      "nonempty_loc": 478,
+      "code_files": 2,
+      "code_nonempty_loc": 478
+    },
+    {
+      "bucket": "antt.crates.antt-native",
+      "files": 30,
+      "nonempty_loc": 3336,
+      "code_files": 30,
+      "code_nonempty_loc": 3336
+    },
+    {
+      "bucket": "antt.crates.antt-process-sys",
+      "files": 2,
+      "nonempty_loc": 109,
+      "code_files": 2,
+      "code_nonempty_loc": 109
+    },
+    {
+      "bucket": "antt.crates.antt-refiner",
+      "files": 90,
+      "nonempty_loc": 57116,
+      "code_files": 90,
+      "code_nonempty_loc": 57116
+    },
+    {
+      "bucket": "antt.crates.antt-text",
+      "files": 67,
+      "nonempty_loc": 59983,
+      "code_files": 67,
+      "code_nonempty_loc": 59983
+    },
+    {
+      "bucket": "antt.crates.antt-tree",
+      "files": 15,
+      "nonempty_loc": 5862,
+      "code_files": 15,
+      "code_nonempty_loc": 5862
+    },
+    {
+      "bucket": "antt.crates.antt-values",
+      "files": 46,
+      "nonempty_loc": 31167,
+      "code_files": 46,
+      "code_nonempty_loc": 31167
+    },
+    {
+      "bucket": "antt.elaborator",
+      "files": 608,
+      "nonempty_loc": 620051,
+      "code_files": 602,
+      "code_nonempty_loc": 614406
+    },
+    {
+      "bucket": "antt.kernel.judge",
+      "files": 45,
+      "nonempty_loc": 23754,
+      "code_files": 43,
+      "code_nonempty_loc": 22878
+    },
+    {
+      "bucket": "antt.kernel.proved",
+      "files": 81,
+      "nonempty_loc": 19087,
+      "code_files": 80,
+      "code_nonempty_loc": 19085
+    },
+    {
+      "bucket": "antt.lib",
+      "files": 231,
+      "nonempty_loc": 30351,
+      "code_files": 229,
+      "code_nonempty_loc": 30123
+    },
+    {
+      "bucket": "antt.other",
+      "files": 21312,
+      "nonempty_loc": 6487390,
+      "code_files": 20135,
+      "code_nonempty_loc": 5813072
+    },
+    {
+      "bucket": "antt.proved-driver.antt-core",
+      "files": 20,
+      "nonempty_loc": 4471,
+      "code_files": 20,
+      "code_nonempty_loc": 4471
+    },
+    {
+      "bucket": "antt.session.antt",
+      "files": 340,
+      "nonempty_loc": 188813,
+      "code_files": 318,
+      "code_nonempty_loc": 109316
+    },
+    {
+      "bucket": "antt.tables.antt-terms",
+      "files": 43,
+      "nonempty_loc": 18598,
+      "code_files": 43,
+      "code_nonempty_loc": 18598
+    },
+    {
+      "bucket": "antt.tactics",
+      "files": 190,
+      "nonempty_loc": 77685,
+      "code_files": 190,
+      "code_nonempty_loc": 77685
+    },
+    {
+      "bucket": "antt.wire.antt-bytes",
+      "files": 12,
+      "nonempty_loc": 2452,
+      "code_files": 12,
+      "code_nonempty_loc": 2452
+    },
+    {
+      "bucket": "rattle.backend.proofs",
+      "files": 10207,
+      "nonempty_loc": 1689932,
+      "code_files": 10207,
+      "code_nonempty_loc": 1689932
+    },
+    {
+      "bucket": "rattle.backend.source",
+      "files": 3258,
+      "nonempty_loc": 431838,
+      "code_files": 2202,
+      "code_nonempty_loc": 417222
+    },
+    {
+      "bucket": "rattle.bazel",
+      "files": 28,
+      "nonempty_loc": 1970,
+      "code_files": 25,
+      "code_nonempty_loc": 1657
+    },
+    {
+      "bucket": "rattle.bootstrap",
+      "files": 253,
+      "nonempty_loc": 44512,
+      "code_files": 234,
+      "code_nonempty_loc": 43633
+    },
+    {
+      "bucket": "rattle.driver",
+      "files": 259,
+      "nonempty_loc": 27870,
+      "code_files": 250,
+      "code_nonempty_loc": 27578
+    },
+    {
+      "bucket": "rattle.frontend",
+      "files": 7200,
+      "nonempty_loc": 786930,
+      "code_files": 6646,
+      "code_nonempty_loc": 765079
+    },
+    {
+      "bucket": "rattle.library.proofs",
+      "files": 2122,
+      "nonempty_loc": 392426,
+      "code_files": 2122,
+      "code_nonempty_loc": 392426
+    },
+    {
+      "bucket": "rattle.library.source",
+      "files": 1351,
+      "nonempty_loc": 141926,
+      "code_files": 1051,
+      "code_nonempty_loc": 135038
+    },
+    {
+      "bucket": "rattle.logic",
+      "files": 2111,
+      "nonempty_loc": 351612,
+      "code_files": 2042,
+      "code_nonempty_loc": 349948
+    },
+    {
+      "bucket": "rattle.other",
+      "files": 5904,
+      "nonempty_loc": 314890,
+      "code_files": 3863,
+      "code_nonempty_loc": 258693
+    },
+    {
+      "bucket": "tree.other",
+      "files": 10,
+      "nonempty_loc": 856,
+      "code_files": 0,
+      "code_nonempty_loc": 0
+    },
+    {
+      "bucket": "x86.antt",
+      "files": 579,
+      "nonempty_loc": 123894,
+      "code_files": 579,
+      "code_nonempty_loc": 123894
+    },
+    {
+      "bucket": "x86.lean",
+      "files": 595,
+      "nonempty_loc": 76784,
+      "code_files": 595,
+      "code_nonempty_loc": 76784
+    },
+    {
+      "bucket": "x86.other",
+      "files": 109,
+      "nonempty_loc": 5500,
+      "code_files": 35,
+      "code_nonempty_loc": 2497
+    }
+  ]
+}
