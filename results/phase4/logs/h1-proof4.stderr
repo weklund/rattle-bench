@@ -1,0 +1,68 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `*` is not in scope
+  --> phase4_h1/proofs/Invariants.antt:22:121
+   |
+22 |   loop-i-2 = λ now. (now.i ≤ CELLS) × (length now.c ≡ CELLS) × sums now.c × (pos 0 ≤ℤ now.sum) × (now.sum ≤ℤ pos (now.i * 16646400));
+   |                                                                                                                         ^
+
+error: `kernel` has goals that its tactic doesn't prove
+ --> phase4_h1/src/main.rt:7:1
+  |
+7 | fn kernel(a: &[i32], b: &[i32], c: &mut [i32])
+  | ^
+    given loop-i : kernel-loop-i → Type κ
+    given loop-k : kernel-loop-k → Type κ
+    given loop-j : kernel-loop-j → Type κ
+      -- kernel-loop-i is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; }; a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; c-initial : slice-MutSlice-Value ℤ; i : ℕ; i-initial : ℕ; target : Target; }
+      -- kernel-loop-k is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; }; a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; c-initial : slice-MutSlice-Value ℤ; i : ℕ; k : ℕ; k-initial : ℕ; target : Target; }
+      -- kernel-loop-j is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; }; a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; c-initial : slice-MutSlice-Value ℤ; i : ℕ; k : ℕ; aik : ℤ; j : ℕ; j-initial : ℕ; target : Target; }
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℤ; b : slice-RefSlice-Value ℤ; c : slice-MutSlice-Value ℤ; }
+      requires : ⟦(length a.now ≡ types.CELLS) × (length b.now ≡ types.CELLS) × (length c.old ≡ types.CELLS) × specs.bytes a.now × specs.bytes b.now × specs.sums c.old⟧ where a = args.a, b = args.b, c = args.c
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℤ (λ item. InRange (int_sort i32) item) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℤ (λ item. InRange (int_sort i32) item) args.b.now; c-last_length : length args.c.new ≡ length args.c.old; c-length : (2 * (length args.c.old)) < (address_space target); c-items : EachItem ℤ (λ item. InRange (int_sort i32) item) args.c.old; }
+      loop-i : { c : List ℤ; i : ℕ; c-keeps_length : length loop-i.c ≡ length args.c.old; invariant : kernel.loop-i { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-i.c; new = args.c.new; }; i = loop-i.i; c-initial = args.c; i-initial = 0; target = target; }; }
+      ranges-loop-i : { c-length; c-items; i : loop-i.i < (address_space target); }
+      loop-i-test : { is : loop-i.i < 256; }
+      loop-k : { c : List ℤ; k : ℕ; c-keeps_length : length loop-k.c ≡ length loop-i.c; invariant : kernel.loop-k { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-k.c; new = args.c.new; }; i = loop-i.i; k = loop-k.k; c-initial = { old = loop-i.c; new = args.c.new; }; k-initial = 0; target = target; }; }
+      ranges-loop-k : { c-length; c-items; k : loop-k.k < (address_space target); }
+      loop-k-test : { is : loop-k.k < 256; }
+      element-a : { value : ℤ; is : get_elem? args.a.now ((loop-i.i * 256) + loop-k.k) ≡ Some element-a.value; }
+      ranges-aik : { aik : InRange (int_sort i32) element-a.value; }
+      loop-j : { c : List ℤ; j : ℕ; c-keeps_length : length loop-j.c ≡ length loop-k.c; invariant : kernel.loop-j { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = loop-j.c; new = args.c.new; }; i = loop-i.i; k = loop-k.k; aik = element-a.value; j = loop-j.j; c-initial = { old = loop-k.c; new = args.c.new; }; j-initial = 0; target = target; }; }
+      ranges-loop-j : { c-length; c-items; j : loop-j.j < (address_space target); }
+      loop-j-test : { is : loop-j.j < 256; }
+      element-b : { value : ℤ; is : get_elem? args.b.now ((loop-k.k * 256) + loop-j.j) ≡ Some element-b.value; }
+      ranges-b : { value : InRange (int_sort i32) element-b.value; }
+      element-c : { value : ℤ; is : get_elem? loop-j.c ((loop-i.i * 256) + loop-j.j) ≡ Some element-c.value; }
+      ranges-c : { value : InRange (int_sort i32) element-c.value; }
+      j : { result : ℕ; is : j.result ≡ loop-j.j + 1; range : j.result < (address_space target); }
+    goal loop-j-preserved, line 24 : kernel.loop-j { this-call = this-call; args = args; a = args.a; b = args.b; c = { old = set loop-j.c ((loop-i.i * 256) + loop-j.j) (element-c.value +ℤ (element-a.value *ℤ element-b.value)); new = args.c.new; }; i = loop-i.i; k = loop-k.k; aik = element-a.value; j = j.result; c-initial = { old = loop-k.c; new = args.c.new; }; j-initial = 0; target = target; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.h1.crate.needs use kernel-loop-j-preserved-goal
+      pub kernel-loop-j-preserved {𝓁} : kernel-loop-j-preserved-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      kernel-loop-j-preserved known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.544s, Critical Path: 2.39s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

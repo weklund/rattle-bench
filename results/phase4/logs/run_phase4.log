@@ -1,0 +1,51 @@
+bench h1_rattle_slice_checked
+bench h1_rattle_vec_checked
+bench h1_rattle_slice_wrapping
+bench h1_rattle_native_checked
+bench h1_rattle_native_wrapping
+bench h1_rust_slice
+bench h1_rust_slice_ov
+bench h1_rust_vec_ov
+bench h1_rattle_proved
+bench h2_rattle_slice_checked
+bench h2_rattle_vec_checked
+bench h2_rattle_slice_wrapping
+bench h2_rattle_native_checked
+bench h2_rust_slice
+bench h2_rust_slice_ov
+bench h2_rattle_proved
+bench utf8_rattle_o3
+bench utf8_rattle_wp
+bench utf8_rust
+bench prefix_rattle_o3
+bench prefix_rattle_wp
+bench prefix_rust
+bench utf8-rattle-proved
+bench utf8-rattle-proved-plain
+bench prefix-rattle-proved
+bench rattle_by_value
+bench rust_by_value
+bench rattle_out_param
+bench rust_out_param
+bench rattle_small_enum
+bench rust_small_enum
+bench crc_rattle_scalar
+bench crc_rust_scalar
+bench crc_rust_hw_native
+bench crc_rust_hw_v3
+bench sha_rattle_scalar
+bench sha_rust_scalar
+bench sha_rust_hw_native
+bench sha_rust_hw_v3
+codec silesia isal level 3
+codec silesia rattle-assembly-proved level 6
+codec silesia rattle-faster level 6
+codec silesia libdeflate-clang level 6
+codec silesia zlib-rs level 6
+codec heldout isal level 3
+codec heldout rattle-assembly-proved level 6
+codec heldout rattle-faster level 6
+codec heldout libdeflate-clang level 6
+codec heldout zlib-rs level 6
+wrote phase4
+EXIT:0

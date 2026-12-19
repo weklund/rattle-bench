@@ -1,0 +1,36 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this tuple has 3 components but its type has 6 (`×` is flat: `(a , b , c)` is one triple)
+   --> phase4_h1/proofs/Lib.antt:113:31
+    |
+113 | main-loop-i-preserved known = (known.ranges-returned-a, known.end-value, known.deref_mut.ensures.after)
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      the type is `(main {𝓁}).loop-i record {this-call = known.this-call; args = known.args; a = known.borrow-deref_mut.new; a-initial = known.vec!from_zero-a.result; b = known.borrow-deref_mut-2.new; b-initial = known.vec!from_zero-b.result; c = known.vec!from_zero-c.result; i = known.i.result; i-initial = 0; target = known.target}`
+      (to paste this, add: from Rattle.h1.crate.invariants use main)
+
+error: expected type `kernel-requires-as-written {𝓁} record {} known.this-call known.deref.result known.deref-2.result known.deref_mut-3.result`
+   --> phase4_h1/proofs/Lib.antt:116:30
+    |
+116 | main-kernel-requires known = known.deref_mut-3.ensures.before
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      but this has type `known.deref_mut-3.result.old ≡ known.vec!from_zero-c.result`
+      this proves an equation, and none is wanted here
+      one side (found) is shown computed, as a hole's goal is
+      (to paste this, add: from Rattle.h1.crate.contracts use kernel-requires-as-written)
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.360s, Critical Path: 2.21s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

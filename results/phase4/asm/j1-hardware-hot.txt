@@ -1,0 +1,8 @@
+   14d2b:	0f 38 cb dd          	sha256rnds2 %xmm0,%xmm5,%xmm3
+   14d38:	0f 38 cb d3          	sha256rnds2 %xmm0,%xmm3,%xmm2
+   14d42:	0f 38 cb da          	sha256rnds2 %xmm0,%xmm2,%xmm3
+   14d4b:	0f 38 cb d3          	sha256rnds2 %xmm0,%xmm3,%xmm2
+   14d55:	0f 38 cb da          	sha256rnds2 %xmm0,%xmm2,%xmm3
+   14d5e:	0f 38 cb d3          	sha256rnds2 %xmm0,%xmm3,%xmm2
+   14d6d:	0f 38 cb da          	sha256rnds2 %xmm0,%xmm2,%xmm3
+   14d87:	0f 38 cb d3          	sha256rnds2 %xmm0,%xmm3,%xmm2

@@ -1,0 +1,36 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: record `Rattle.h1.crate.needs.main-known-9` has no field `deref`
+   --> phase4_h1/proofs/Lib.antt:113:36
+    |
+113 | main-loop-i-preserved known = known.deref.ensures.value
+    |                                    ^^^^^^
+      the fields that can be named here are `at-overflow_add-i`, `i`, `at-in_bounds-value-2`, `element-value-2`, `end-value-2`, `ranges-returned-b`, `at-overflow_mul-deref_mut`, `borrow-deref_mut-2`, `deref_mut-2`, `at-in_bounds-value`, `element-value`, `end-value`, `ranges-returned-a`, `at-cast-deref_mut`, `borrow-deref_mut`, `deref_mut`, `before`, `loop-i-test`, `ranges-loop-i`, `at-loop-i-init`,
+        `loop-i`, `vec!from_zero-a`, `vec!from_zero-b`, `vec!from_zero-c`, `this-call`, `args`, `lock_limit`, `target`, `target-width`, `wide_words`, `ranges`, `enter_main`
+
+error: expected type `kernel-requires-as-written {𝓁} record {} known.this-call known.deref.result known.deref-2.result known.deref_mut-3.result`
+   --> phase4_h1/proofs/Lib.antt:116:30
+    |
+116 | main-kernel-requires known = known.deref.ensures.value
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+      but this has type `known.deref.result.now ≡ known.loop-i.a`
+      this proves an equation, and none is wanted here
+      one side (found) is shown computed, as a hole's goal is
+      (to paste this, add: from Rattle.h1.crate.contracts use kernel-requires-as-written)
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.551s, Critical Path: 2.38s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

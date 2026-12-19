@@ -1,0 +1,40 @@
+    33f9:	c4 c1 7c 10 4a 10    	vmovups 0x10(%r10),%ymm1
+    33ff:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    3404:	c5 f9 62 c0          	vpunpckldq %xmm0,%xmm0,%xmm0
+    3408:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+    340d:	c5 fd fe c1          	vpaddd %ymm1,%ymm0,%ymm0
+    3411:	c4 a1 7c 11 04 83    	vmovups %ymm0,(%rbx,%r8,4)
+    341b:	c4 c1 78 10 52 20    	vmovups 0x20(%r10),%xmm2
+    3421:	c4 c1 78 10 42 10    	vmovups 0x10(%r10),%xmm0
+    3435:	c4 c1 f9 6e c8       	vmovq  %r8,%xmm1
+    343a:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    343e:	c5 f9 70 c9 44       	vpshufd $0x44,%xmm1,%xmm1
+    3443:	c5 f1 fe c0          	vpaddd %xmm0,%xmm1,%xmm0
+    3447:	c5 f1 fe ca          	vpaddd %xmm2,%xmm1,%xmm1
+    344b:	c4 a1 78 11 44 9b e0 	vmovups %xmm0,-0x20(%rbx,%r11,4)
+    3452:	c4 a1 78 11 4c 9b f0 	vmovups %xmm1,-0x10(%rbx,%r11,4)
+    3518:	0f 80 7a 07 00 00    	jo     3c98 <h2rattleslicechecked::main+0xc88>
+    3526:	0f 80 89 07 00 00    	jo     3cb5 <h2rattleslicechecked::main+0xca5>
+    3589:	0f 80 09 07 00 00    	jo     3c98 <h2rattleslicechecked::main+0xc88>
+    35a6:	0f 80 09 07 00 00    	jo     3cb5 <h2rattleslicechecked::main+0xca5>
+    3687:	0f 80 0b 06 00 00    	jo     3c98 <h2rattleslicechecked::main+0xc88>
+    369e:	0f 80 11 06 00 00    	jo     3cb5 <h2rattleslicechecked::main+0xca5>
+    373d:	0f 80 55 05 00 00    	jo     3c98 <h2rattleslicechecked::main+0xc88>
+    374b:	0f 80 64 05 00 00    	jo     3cb5 <h2rattleslicechecked::main+0xca5>
+    3797:	0f 80 fb 04 00 00    	jo     3c98 <h2rattleslicechecked::main+0xc88>
+    37a7:	0f 80 08 05 00 00    	jo     3cb5 <h2rattleslicechecked::main+0xca5>
+    3a65:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3a69:	c4 c1 78 11 84 24 20 	vmovups %xmm0,0x420(%r12)
+    3b8e:	c4 c1 7c 10 40 10    	vmovups 0x10(%r8),%ymm0
+    3ba0:	c4 c1 f9 6e c8       	vmovq  %r8,%xmm1
+    3ba5:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    3ba9:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3bae:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    3bb2:	c4 a1 7c 11 0c 83    	vmovups %ymm1,(%rbx,%r8,4)
+    3bbc:	c4 c1 f9 6e ca       	vmovq  %r10,%xmm1
+    3bc1:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    3bc5:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3bca:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    3bce:	c4 a1 7c 11 4c 83 20 	vmovups %ymm1,0x20(%rbx,%r8,4)
+    3bd9:	c4 c1 f9 6e ca       	vmovq  %r10,%xmm1
+    3bde:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1

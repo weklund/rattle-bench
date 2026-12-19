@@ -1,0 +1,40 @@
+00000000000100e0 <_RINvNtNtCs6ZjlLoI6YmX_3std3sys9backtrace28___rust_begin_short_backtraceFEuuECsa5vqSU3eB8L_12crc32_scalar>:
+00000000000100f0 <_RNvCsa5vqSU3eB8L_12crc32_scalar4main>:
+   10110:	0f 84 00 02 00 00    	je     10316 <_RNvCsa5vqSU3eB8L_12crc32_scalar4main+0x226>
+   10119:	c5 fd 6f 05 9f 2f ff 	vmovdqa -0xd061(%rip),%ymm0        # 30c0 <__abi_tag+0x2dc4>
+   10126:	c4 e2 7d 58 0d 65 32 	vpbroadcastd -0xcd9b(%rip),%ymm1        # 3394 <__abi_tag+0x3098>
+   1012f:	c4 e2 7d 58 15 4c 32 	vpbroadcastd -0xcdb4(%rip),%ymm2        # 3384 <__abi_tag+0x3088>
+   10138:	c5 fd 6f 1d a0 2f ff 	vmovdqa -0xd060(%rip),%ymm3        # 30e0 <__abi_tag+0x2de4>
+   10140:	c4 e2 7d 58 25 5f 32 	vpbroadcastd -0xcda1(%rip),%ymm4        # 33a8 <__abi_tag+0x30ac>
+   10149:	c4 e2 7d 58 2d 36 32 	vpbroadcastd -0xcdca(%rip),%ymm5        # 3388 <__abi_tag+0x308c>
+   10152:	c4 e2 7d 58 35 3d 32 	vpbroadcastd -0xcdc3(%rip),%ymm6        # 3398 <__abi_tag+0x309c>
+   1015b:	c4 e2 7d 58 3d d8 31 	vpbroadcastd -0xce28(%rip),%ymm7        # 333c <__abi_tag+0x3040>
+   10164:	c4 62 7d 58 05 0b 32 	vpbroadcastd -0xcdf5(%rip),%ymm8        # 3378 <__abi_tag+0x307c>
+   10170:	c4 62 7d 04 c9       	vpmaddubsw %ymm1,%ymm0,%ymm9
+   10175:	c5 7d d5 d2          	vpmullw %ymm2,%ymm0,%ymm10
+   10179:	62 52 65 28 7d d1    	vpermt2b %ymm9,%ymm3,%ymm10
+   1017f:	c5 2d fc cc          	vpaddb %ymm4,%ymm10,%ymm9
+   10183:	c5 2d fc dd          	vpaddb %ymm5,%ymm10,%ymm11
+   10187:	c5 2d fc e6          	vpaddb %ymm6,%ymm10,%ymm12
+   1018b:	c5 7e 7f 4c 03 a0    	vmovdqu %ymm9,-0x60(%rbx,%rax,1)
+   10191:	c5 7e 7f 5c 03 c0    	vmovdqu %ymm11,-0x40(%rbx,%rax,1)
+   10197:	c5 7e 7f 64 03 e0    	vmovdqu %ymm12,-0x20(%rbx,%rax,1)
+   1019d:	c5 2d fc cf          	vpaddb %ymm7,%ymm10,%ymm9
+   101a1:	c5 7e 7f 0c 03       	vmovdqu %ymm9,(%rbx,%rax,1)
+   101a6:	c5 bd ef c0          	vpxor  %ymm0,%ymm8,%ymm0
+   101b4:	75 ba                	jne    10170 <_RNvCsa5vqSU3eB8L_12crc32_scalar4main+0x80>
+   101ce:	c5 f9 6f 05 3a 31 ff 	vmovdqa -0xcec6(%rip),%xmm0        # 3310 <__abi_tag+0x3014>
+   101fd:	62 f2 7d 08 7c c9    	vpbroadcastd %ecx,%xmm1
+   10216:	62 f2 75 08 27 c8    	vptestmd %xmm0,%xmm1,%k1
+   1021c:	62 f1 7d 89 6f 0d 3a 	vmovdqa32 -0xd0c6(%rip),%xmm1{%k1}{z}        # 3160 <__abi_tag+0x2e64>
+   10242:	c5 f9 70 d1 ee       	vpshufd $0xee,%xmm1,%xmm2
+   10247:	c5 f1 ef ca          	vpxor  %xmm2,%xmm1,%xmm1
+   1024b:	c5 f9 70 d1 55       	vpshufd $0x55,%xmm1,%xmm2
+   10250:	c5 f1 ef ca          	vpxor  %xmm2,%xmm1,%xmm1
+   10254:	c5 f9 7e ca          	vmovd  %xmm1,%edx
+   10263:	0f 85 77 ff ff ff    	jne    101e0 <_RNvCsa5vqSU3eB8L_12crc32_scalar4main+0xf0>
+   102e7:	75 3c                	jne    10325 <_RNvCsa5vqSU3eB8L_12crc32_scalar4main+0x235>
+   102f5:	74 41                	je     10338 <_RNvCsa5vqSU3eB8L_12crc32_scalar4main+0x248>
+   10301:	75 6b                	jne    1036e <_RNvCsa5vqSU3eB8L_12crc32_scalar4main+0x27e>
+   1030c:	0f 84 44 01 00 00    	je     10456 <_RNvCsa5vqSU3eB8L_12crc32_scalar4main+0x366>
+   10314:	eb 74                	jmp    1038a <_RNvCsa5vqSU3eB8L_12crc32_scalar4main+0x29a>

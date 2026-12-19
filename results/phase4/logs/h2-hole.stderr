@@ -1,0 +1,9 @@
+error: this hole needs `1 ≤ known.j.result × known.j.result ≤ 2049 × 1 ≤ known.loop-i.i × known.loop-i.i ≤ N × length known.args.b.now ≡ N × length known.loop-i.prev ≡ 2049 × length known.borrow-deref_mut-3.new ≡ 2049 × ((index : ℕ) → index ≤ N → (item : ℤ) → get_elem? known.loop-i.prev index ≡ some item → pos 0 ≤ℤ item × item ≤ℤ pos 2048) × ((index : ℕ) → index < known.j.result → (item : ℤ) → get_elem? known.borrow-deref_mut-3.new index ≡ some item → pos 0 ≤ℤ item × item ≤ℤ pos 2048)`
+  --> phase4_h2/proofs/Lib.antt:39:37
+   |
+39 | distance-loop-j-2-preserved known = ?
+   |                                     ^
+    this_target : ThisTarget
+    known : distance-known-33 {𝓁}
+
+found 1 error

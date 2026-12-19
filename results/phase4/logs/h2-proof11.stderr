@@ -1,0 +1,26 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h2:h2 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h2:h2; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h2/BUILD.bazel:3:14: Checking the theorem of //phase4_h2:h2 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h2:h2) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h2 --output bazel-out/k8-fastbuild/bin/phase4_h2/h2.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: this hole needs `negsuc 2147483647 ≤ℤ known.element-value-4.value +ℤ known.if-ca-b.cost × known.element-value-4.value +ℤ known.if-ca-b.cost ≤ℤ max_value i32`
+  --> phase4_h2/proofs/Lib.antt:39:35
+   |
+39 | distance-overflow_add-sub known = ?
+   |                                   ^
+    this_target : ThisTarget
+    known : distance-known-26 {𝓁}
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_h2:h2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.738s, Critical Path: 2.59s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

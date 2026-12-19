@@ -1,0 +1,28 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h2:h2 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h2:h2; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h2/BUILD.bazel:3:14: Checking the theorem of //phase4_h2:h2 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h2:h2) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h2 --output bazel-out/k8-fastbuild/bin/phase4_h2/h2.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: computed as far as they go, the two types are `1 ≤ known.j.result × known.j.result ≤ 2049 × 1 ≤ known.loop-i.i × known.loop-i.i ≤ 2048 …[448 bytes]…) (some item) → pos 0 ≤ℤ item × item ≤ℤ pos 2048)`
+  --> phase4_h2/proofs/Lib.antt:39:37
+   |
+39 | distance-loop-j-2-preserved known = known
+   |                                     ^^^^^
+      (expected) and `distance-known-33 {𝓁}` (found)
+      expected type `(distance {𝓁}).loop-j-2 record {this-call = known.this-call; args = known.args; a = known.args.a; b = known.args.b; prev = known.loop-i.prev; cur = known.borrow-deref_mut-3.new; cur-initial = known.borrow-deref_mut-2.new; j = known.j.result; j-initial = 1; i = known.loop-i.i; ca = known.element-a.value; target = known.target}`
+      but this has type `distance-known-33 {𝓁}`
+      (to paste this, add: from Prim.Native.Nat use ◌≤◌; from Rattle.h2.crate.invariants use distance; from Rattle.h2.crate.needs use distance-known-33; from RattleIntegers.Integer use pos, ◌≤ℤ◌)
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_h2:h2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.508s, Critical Path: 3.32s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

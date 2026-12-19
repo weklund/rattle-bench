@@ -1,0 +1,697 @@
+
+/tmp/phase4-bin/h1-rattle-slice-wrapping:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000003010 <h1rattleslicewrapping::main>:
+    3010:	48 8d 84 24 40 fe ff 	lea    -0x1c0(%rsp),%rax
+    3017:	ff 
+    3018:	49 3b c7             	cmp    %r15,%rax
+    301b:	0f 8c 7f 1e 01 00    	jl     14ea0 <_overflow>
+    3021:	53                   	push   %rbx
+    3022:	55                   	push   %rbp
+    3023:	41 54                	push   %r12
+    3025:	41 55                	push   %r13
+    3027:	48 8d a4 24 68 fe ff 	lea    -0x198(%rsp),%rsp
+    302e:	ff 
+    302f:	4c 8d 25 2a b1 01 00 	lea    0x1b12a(%rip),%r12        # 1e160 <std::io::shared_stream::OUTPUT>
+    3036:	49 8d 84 24 34 04 00 	lea    0x434(%r12),%rax
+    303d:	00 
+    303e:	48 89 84 24 40 01 00 	mov    %rax,0x140(%rsp)
+    3045:	00 
+    3046:	48 8b f8             	mov    %rax,%rdi
+    3049:	be 01 00 00 00       	mov    $0x1,%esi
+    304e:	89 37                	mov    %esi,(%rdi)
+    3050:	33 ff                	xor    %edi,%edi
+    3052:	be 00 00 01 00       	mov    $0x10000,%esi
+    3057:	e8 94 0a 00 00       	call   3af0 <std::vec::reusing::from_zero#04311fd52fae6a75>
+    305c:	48 89 04 24          	mov    %rax,(%rsp)
+    3060:	48 89 54 24 08       	mov    %rdx,0x8(%rsp)
+    3065:	48 89 4c 24 10       	mov    %rcx,0x10(%rsp)
+    306a:	33 ff                	xor    %edi,%edi
+    306c:	be 00 00 01 00       	mov    $0x10000,%esi
+    3071:	e8 7a 0a 00 00       	call   3af0 <std::vec::reusing::from_zero#04311fd52fae6a75>
+    3076:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    307b:	48 89 54 24 28       	mov    %rdx,0x28(%rsp)
+    3080:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    3085:	33 ff                	xor    %edi,%edi
+    3087:	be 00 00 01 00       	mov    $0x10000,%esi
+    308c:	e8 5f 0a 00 00       	call   3af0 <std::vec::reusing::from_zero#04311fd52fae6a75>
+    3091:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    3096:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+    309b:	48 89 4c 24 50       	mov    %rcx,0x50(%rsp)
+    30a0:	48 8b 34 24          	mov    (%rsp),%rsi
+    30a4:	4c 8b 6c 24 10       	mov    0x10(%rsp),%r13
+    30a9:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    30ae:	48 8b 6c 24 30       	mov    0x30(%rsp),%rbp
+    30b3:	33 c0                	xor    %eax,%eax
+    30b5:	48 83 fd 04          	cmp    $0x4,%rbp
+    30b9:	73 33                	jae    30ee <h1rattleslicewrapping::main+0xde>
+    30bb:	49 3b c5             	cmp    %r13,%rax
+    30be:	0f 83 ac 09 00 00    	jae    3a70 <h1rattleslicewrapping::main+0xa60>
+    30c4:	0f b6 c8             	movzbl %al,%ecx
+    30c7:	89 0c 86             	mov    %ecx,(%rsi,%rax,4)
+    30ca:	48 3b c5             	cmp    %rbp,%rax
+    30cd:	0f 83 b8 09 00 00    	jae    3a8b <h1rattleslicewrapping::main+0xa7b>
+    30d3:	48 8d 0c 40          	lea    (%rax,%rax,2),%rcx
+    30d7:	0f b6 c9             	movzbl %cl,%ecx
+    30da:	89 0c 82             	mov    %ecx,(%rdx,%rax,4)
+    30dd:	48 ff c0             	inc    %rax
+    30e0:	48 81 f8 00 00 01 00 	cmp    $0x10000,%rax
+    30e7:	72 d2                	jb     30bb <h1rattleslicewrapping::main+0xab>
+    30e9:	e9 d0 00 00 00       	jmp    31be <h1rattleslicewrapping::main+0x1ae>
+    30ee:	49 3b ed             	cmp    %r13,%rbp
+    30f1:	4d 8b dd             	mov    %r13,%r11
+    30f4:	4c 0f 42 dd          	cmovb  %rbp,%r11
+    30f8:	49 81 fb 01 00 01 00 	cmp    $0x10001,%r11
+    30ff:	b8 00 00 01 00       	mov    $0x10000,%eax
+    3104:	4c 0f 43 d8          	cmovae %rax,%r11
+    3108:	33 c0                	xor    %eax,%eax
+    310a:	4d 85 db             	test   %r11,%r11
+    310d:	74 ac                	je     30bb <h1rattleslicewrapping::main+0xab>
+    310f:	4d 8b cb             	mov    %r11,%r9
+    3112:	49 83 fb 08          	cmp    $0x8,%r11
+    3116:	72 7b                	jb     3193 <h1rattleslicewrapping::main+0x183>
+    3118:	48 8b ca             	mov    %rdx,%rcx
+    311b:	48 2b ce             	sub    %rsi,%rcx
+    311e:	48 83 c1 3f          	add    $0x3f,%rcx
+    3122:	48 83 f9 7f          	cmp    $0x7f,%rcx
+    3126:	72 6b                	jb     3193 <h1rattleslicewrapping::main+0x183>
+    3128:	e9 f6 06 00 00       	jmp    3823 <h1rattleslicewrapping::main+0x813>
+    312d:	0f b6 c8             	movzbl %al,%ecx
+    3130:	89 0c 86             	mov    %ecx,(%rsi,%rax,4)
+    3133:	48 8d 0c 40          	lea    (%rax,%rax,2),%rcx
+    3137:	44 0f b6 c1          	movzbl %cl,%r8d
+    313b:	44 89 04 82          	mov    %r8d,(%rdx,%rax,4)
+    313f:	4c 8d 40 01          	lea    0x1(%rax),%r8
+    3143:	45 0f b6 c0          	movzbl %r8b,%r8d
+    3147:	44 89 44 86 04       	mov    %r8d,0x4(%rsi,%rax,4)
+    314c:	4c 8d 41 03          	lea    0x3(%rcx),%r8
+    3150:	45 0f b6 c0          	movzbl %r8b,%r8d
+    3154:	44 89 44 82 04       	mov    %r8d,0x4(%rdx,%rax,4)
+    3159:	4c 8d 40 02          	lea    0x2(%rax),%r8
+    315d:	45 0f b6 c0          	movzbl %r8b,%r8d
+    3161:	44 89 44 86 08       	mov    %r8d,0x8(%rsi,%rax,4)
+    3166:	4c 8d 41 06          	lea    0x6(%rcx),%r8
+    316a:	45 0f b6 c0          	movzbl %r8b,%r8d
+    316e:	44 89 44 82 08       	mov    %r8d,0x8(%rdx,%rax,4)
+    3173:	4c 8d 40 03          	lea    0x3(%rax),%r8
+    3177:	45 0f b6 c0          	movzbl %r8b,%r8d
+    317b:	44 89 44 86 0c       	mov    %r8d,0xc(%rsi,%rax,4)
+    3180:	48 83 c1 09          	add    $0x9,%rcx
+    3184:	0f b6 c9             	movzbl %cl,%ecx
+    3187:	89 4c 82 0c          	mov    %ecx,0xc(%rdx,%rax,4)
+    318b:	48 83 c0 04          	add    $0x4,%rax
+    318f:	49 83 c1 fc          	add    $0xfffffffffffffffc,%r9
+    3193:	49 83 f9 04          	cmp    $0x4,%r9
+    3197:	77 94                	ja     312d <h1rattleslicewrapping::main+0x11d>
+    3199:	0f b6 c8             	movzbl %al,%ecx
+    319c:	89 0c 86             	mov    %ecx,(%rsi,%rax,4)
+    319f:	48 8d 0c 40          	lea    (%rax,%rax,2),%rcx
+    31a3:	0f b6 c9             	movzbl %cl,%ecx
+    31a6:	89 0c 82             	mov    %ecx,(%rdx,%rax,4)
+    31a9:	48 ff c0             	inc    %rax
+    31ac:	49 ff c9             	dec    %r9
+    31af:	75 e8                	jne    3199 <h1rattleslicewrapping::main+0x189>
+    31b1:	48 81 f8 00 00 01 00 	cmp    $0x10000,%rax
+    31b8:	0f 82 fd fe ff ff    	jb     30bb <h1rattleslicewrapping::main+0xab>
+    31be:	c5 f8 77             	vzeroupper
+    31c1:	e8 7a b2 00 00       	call   e440 <std::time::instant::impl-Instant::now>
+    31c6:	48 89 84 24 58 01 00 	mov    %rax,0x158(%rsp)
+    31cd:	00 
+    31ce:	48 89 94 24 50 01 00 	mov    %rdx,0x150(%rsp)
+    31d5:	00 
+    31d6:	33 ff                	xor    %edi,%edi
+    31d8:	48 8b 1c 24          	mov    (%rsp),%rbx
+    31dc:	48 89 9c 24 68 01 00 	mov    %rbx,0x168(%rsp)
+    31e3:	00 
+    31e4:	48 8b 6c 24 10       	mov    0x10(%rsp),%rbp
+    31e9:	48 89 ac 24 80 01 00 	mov    %rbp,0x180(%rsp)
+    31f0:	00 
+    31f1:	48 8b 74 24 20       	mov    0x20(%rsp),%rsi
+    31f6:	48 89 b4 24 48 01 00 	mov    %rsi,0x148(%rsp)
+    31fd:	00 
+    31fe:	48 8b 5c 24 30       	mov    0x30(%rsp),%rbx
+    3203:	4c 8b 44 24 40       	mov    0x40(%rsp),%r8
+    3208:	4c 89 84 24 70 01 00 	mov    %r8,0x170(%rsp)
+    320f:	00 
+    3210:	48 8b 6c 24 50       	mov    0x50(%rsp),%rbp
+    3215:	4c 89 a4 24 60 01 00 	mov    %r12,0x160(%rsp)
+    321c:	00 
+    321d:	48 81 ff 00 01 00 00 	cmp    $0x100,%rdi
+    3224:	0f 82 43 03 00 00    	jb     356d <h1rattleslicewrapping::main+0x55d>
+    322a:	48 8b ac 24 58 01 00 	mov    0x158(%rsp),%rbp
+    3231:	00 
+    3232:	c5 f8 77             	vzeroupper
+    3235:	e8 06 b2 00 00       	call   e440 <std::time::instant::impl-Instant::now>
+    323a:	48 b9 00 00 00 00 00 	movabs $0x8000000000000000,%rcx
+    3241:	00 00 80 
+    3244:	48 01 c8             	add    %rcx,%rax
+    3247:	44 8b c2             	mov    %edx,%r8d
+    324a:	48 b9 0a fa 82 4b 04 	movabs $0x44b82fa0a,%rcx
+    3251:	00 00 00 
+    3254:	49 8b d0             	mov    %r8,%rdx
+    3257:	c4 e2 e3 f6 d9       	mulx   %rcx,%rbx,%rbx
+    325c:	4c 8d 14 18          	lea    (%rax,%rbx,1),%r10
+    3260:	4c 3b d0             	cmp    %rax,%r10
+    3263:	49 c7 c1 ff ff ff ff 	mov    $0xffffffffffffffff,%r9
+    326a:	4d 0f 43 ca          	cmovae %r10,%r9
+    326e:	48 b9 00 00 00 00 00 	movabs $0x8000000000000000,%rcx
+    3275:	00 00 80 
+    3278:	48 01 cd             	add    %rcx,%rbp
+    327b:	8b b4 24 50 01 00 00 	mov    0x150(%rsp),%esi
+    3282:	48 b9 0a fa 82 4b 04 	movabs $0x44b82fa0a,%rcx
+    3289:	00 00 00 
+    328c:	48 8b d6             	mov    %rsi,%rdx
+    328f:	c4 e2 eb f6 d1       	mulx   %rcx,%rdx,%rdx
+    3294:	4c 8d 5c 15 00       	lea    0x0(%rbp,%rdx,1),%r11
+    3299:	4c 3b dd             	cmp    %rbp,%r11
+    329c:	48 c7 c1 ff ff ff ff 	mov    $0xffffffffffffffff,%rcx
+    32a3:	49 0f 43 cb          	cmovae %r11,%rcx
+    32a7:	4c 3b c9             	cmp    %rcx,%r9
+    32aa:	72 60                	jb     330c <h1rattleslicewrapping::main+0x2fc>
+    32ac:	4c 2b c9             	sub    %rcx,%r9
+    32af:	48 69 cb 00 ca 9a 3b 	imul   $0x3b9aca00,%rbx,%rcx
+    32b6:	4c 2b c1             	sub    %rcx,%r8
+    32b9:	49 8d 88 00 36 65 c4 	lea    -0x3b9aca00(%r8),%rcx
+    32c0:	49 81 f8 00 ca 9a 3b 	cmp    $0x3b9aca00,%r8
+    32c7:	49 0f 42 c8          	cmovb  %r8,%rcx
+    32cb:	4c 3b d0             	cmp    %rax,%r10
+    32ce:	41 b8 ff c9 9a 3b    	mov    $0x3b9ac9ff,%r8d
+    32d4:	49 0f 42 c8          	cmovb  %r8,%rcx
+    32d8:	48 69 d2 00 ca 9a 3b 	imul   $0x3b9aca00,%rdx,%rdx
+    32df:	48 2b f2             	sub    %rdx,%rsi
+    32e2:	48 8d 96 00 36 65 c4 	lea    -0x3b9aca00(%rsi),%rdx
+    32e9:	48 81 fe 00 ca 9a 3b 	cmp    $0x3b9aca00,%rsi
+    32f0:	48 0f 42 d6          	cmovb  %rsi,%rdx
+    32f4:	4c 3b dd             	cmp    %rbp,%r11
+    32f7:	49 0f 42 d0          	cmovb  %r8,%rdx
+    32fb:	3b ca                	cmp    %edx,%ecx
+    32fd:	0f 83 cc 02 00 00    	jae    35cf <h1rattleslicewrapping::main+0x5bf>
+    3303:	4d 85 c9             	test   %r9,%r9
+    3306:	0f 85 b9 02 00 00    	jne    35c5 <h1rattleslicewrapping::main+0x5b5>
+    330c:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3310:	c5 f8 11 44 24 60    	vmovups %xmm0,0x60(%rsp)
+    3316:	e9 d4 02 00 00       	jmp    35ef <h1rattleslicewrapping::main+0x5df>
+    331b:	48 8b c3             	mov    %rbx,%rax
+    331e:	48 2b c2             	sub    %rdx,%rax
+    3321:	48 0f 46 c6          	cmovbe %rsi,%rax
+    3325:	4c 3b e0             	cmp    %rax,%r12
+    3328:	49 0f 42 c4          	cmovb  %r12,%rax
+    332c:	48 81 f8 01 01 00 00 	cmp    $0x101,%rax
+    3333:	be 00 01 00 00       	mov    $0x100,%esi
+    3338:	48 0f 43 c6          	cmovae %rsi,%rax
+    333c:	33 f6                	xor    %esi,%esi
+    333e:	48 85 c0             	test   %rax,%rax
+    3341:	0f 84 c7 01 00 00    	je     350e <h1rattleslicewrapping::main+0x4fe>
+    3347:	48 8b b4 24 48 01 00 	mov    0x148(%rsp),%rsi
+    334e:	00 
+    334f:	4c 8d 0c 96          	lea    (%rsi,%rdx,4),%r9
+    3353:	4c 8b d8             	mov    %rax,%r11
+    3356:	33 f6                	xor    %esi,%esi
+    3358:	48 83 f8 08          	cmp    $0x8,%rax
+    335c:	0f 82 37 01 00 00    	jb     3499 <h1rattleslicewrapping::main+0x489>
+    3362:	49 8b c8             	mov    %r8,%rcx
+    3365:	49 2b c9             	sub    %r9,%rcx
+    3368:	48 ff c9             	dec    %rcx
+    336b:	48 81 f9 bf 00 00 00 	cmp    $0xbf,%rcx
+    3372:	0f 82 21 01 00 00    	jb     3499 <h1rattleslicewrapping::main+0x489>
+    3378:	48 8b f0             	mov    %rax,%rsi
+    337b:	48 83 e6 f8          	and    $0xfffffffffffffff8,%rsi
+    337f:	33 c9                	xor    %ecx,%ecx
+    3381:	48 83 fe 60          	cmp    $0x60,%rsi
+    3385:	72 71                	jb     33f8 <h1rattleslicewrapping::main+0x3e8>
+    3387:	4c 8d 5e e0          	lea    -0x20(%rsi),%r11
+    338b:	c4 c1 f9 6e c2       	vmovq  %r10,%xmm0
+    3390:	c5 f9 62 c0          	vpunpckldq %xmm0,%xmm0,%xmm0
+    3394:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+    3399:	49 3b cb             	cmp    %r11,%rcx
+    339c:	73 5a                	jae    33f8 <h1rattleslicewrapping::main+0x3e8>
+    339e:	c4 c2 7d 40 0c 89    	vpmulld (%r9,%rcx,4),%ymm0,%ymm1
+    33a4:	c4 c1 75 fe 0c 88    	vpaddd (%r8,%rcx,4),%ymm1,%ymm1
+    33aa:	c4 c1 7c 11 0c 88    	vmovups %ymm1,(%r8,%rcx,4)
+    33b0:	c4 c2 7d 40 4c 89 20 	vpmulld 0x20(%r9,%rcx,4),%ymm0,%ymm1
+    33b7:	c4 c1 75 fe 4c 88 20 	vpaddd 0x20(%r8,%rcx,4),%ymm1,%ymm1
+    33be:	c4 c1 7c 11 4c 88 20 	vmovups %ymm1,0x20(%r8,%rcx,4)
+    33c5:	c4 c2 7d 40 4c 89 40 	vpmulld 0x40(%r9,%rcx,4),%ymm0,%ymm1
+    33cc:	c4 c1 75 fe 4c 88 40 	vpaddd 0x40(%r8,%rcx,4),%ymm1,%ymm1
+    33d3:	c4 c1 7c 11 4c 88 40 	vmovups %ymm1,0x40(%r8,%rcx,4)
+    33da:	c4 c2 7d 40 4c 89 60 	vpmulld 0x60(%r9,%rcx,4),%ymm0,%ymm1
+    33e1:	c4 c1 75 fe 4c 88 60 	vpaddd 0x60(%r8,%rcx,4),%ymm1,%ymm1
+    33e8:	c4 c1 7c 11 4c 88 60 	vmovups %ymm1,0x60(%r8,%rcx,4)
+    33ef:	48 83 c1 20          	add    $0x20,%rcx
+    33f3:	49 3b cb             	cmp    %r11,%rcx
+    33f6:	72 a6                	jb     339e <h1rattleslicewrapping::main+0x38e>
+    33f8:	c4 c1 f9 6e c2       	vmovq  %r10,%xmm0
+    33fd:	c5 f9 62 c0          	vpunpckldq %xmm0,%xmm0,%xmm0
+    3401:	c4 e2 7d 59 c8       	vpbroadcastq %xmm0,%ymm1
+    3406:	c4 c2 75 40 04 89    	vpmulld (%r9,%rcx,4),%ymm1,%ymm0
+    340c:	c4 c1 7d fe 04 88    	vpaddd (%r8,%rcx,4),%ymm0,%ymm0
+    3412:	c4 c1 7c 11 04 88    	vmovups %ymm0,(%r8,%rcx,4)
+    3418:	48 83 c1 08          	add    $0x8,%rcx
+    341c:	48 3b ce             	cmp    %rsi,%rcx
+    341f:	75 e5                	jne    3406 <h1rattleslicewrapping::main+0x3f6>
+    3421:	48 8d 4e ff          	lea    -0x1(%rsi),%rcx
+    3425:	4c 8d 58 ff          	lea    -0x1(%rax),%r11
+    3429:	4c 2b d9             	sub    %rcx,%r11
+    342c:	48 3b f0             	cmp    %rax,%rsi
+    342f:	75 68                	jne    3499 <h1rattleslicewrapping::main+0x489>
+    3431:	49 8b cd             	mov    %r13,%rcx
+    3434:	48 81 fe 00 01 00 00 	cmp    $0x100,%rsi
+    343b:	0f 82 cd 00 00 00    	jb     350e <h1rattleslicewrapping::main+0x4fe>
+    3441:	48 81 f9 00 01 00 00 	cmp    $0x100,%rcx
+    3448:	0f 82 8b 00 00 00    	jb     34d9 <h1rattleslicewrapping::main+0x4c9>
+    344e:	48 8b bc 24 78 01 00 	mov    0x178(%rsp),%rdi
+    3455:	00 
+    3456:	e9 05 01 00 00       	jmp    3560 <h1rattleslicewrapping::main+0x550>
+    345b:	41 8b 0c b1          	mov    (%r9,%rsi,4),%ecx
+    345f:	41 0f af ca          	imul   %r10d,%ecx
+    3463:	41 01 0c b0          	add    %ecx,(%r8,%rsi,4)
+    3467:	41 8b 4c b1 04       	mov    0x4(%r9,%rsi,4),%ecx
+    346c:	41 0f af ca          	imul   %r10d,%ecx
+    3470:	41 01 4c b0 04       	add    %ecx,0x4(%r8,%rsi,4)
+    3475:	41 8b 4c b1 08       	mov    0x8(%r9,%rsi,4),%ecx
+    347a:	41 0f af ca          	imul   %r10d,%ecx
+    347e:	41 01 4c b0 08       	add    %ecx,0x8(%r8,%rsi,4)
+    3483:	41 8b 4c b1 0c       	mov    0xc(%r9,%rsi,4),%ecx
+    3488:	41 0f af ca          	imul   %r10d,%ecx
+    348c:	41 01 4c b0 0c       	add    %ecx,0xc(%r8,%rsi,4)
+    3491:	48 83 c6 04          	add    $0x4,%rsi
+    3495:	49 83 c3 fc          	add    $0xfffffffffffffffc,%r11
+    3499:	49 83 fb 04          	cmp    $0x4,%r11
+    349d:	77 bc                	ja     345b <h1rattleslicewrapping::main+0x44b>
+    349f:	41 8b 0c b1          	mov    (%r9,%rsi,4),%ecx
+    34a3:	41 0f af ca          	imul   %r10d,%ecx
+    34a7:	41 01 0c b0          	add    %ecx,(%r8,%rsi,4)
+    34ab:	48 ff c6             	inc    %rsi
+    34ae:	49 ff cb             	dec    %r11
+    34b1:	75 ec                	jne    349f <h1rattleslicewrapping::main+0x48f>
+    34b3:	49 8b cd             	mov    %r13,%rcx
+    34b6:	48 81 fe 00 01 00 00 	cmp    $0x100,%rsi
+    34bd:	72 4f                	jb     350e <h1rattleslicewrapping::main+0x4fe>
+    34bf:	48 81 f9 00 01 00 00 	cmp    $0x100,%rcx
+    34c6:	72 11                	jb     34d9 <h1rattleslicewrapping::main+0x4c9>
+    34c8:	e9 8b 00 00 00       	jmp    3558 <h1rattleslicewrapping::main+0x548>
+    34cd:	49 8b cd             	mov    %r13,%rcx
+    34d0:	48 81 f9 00 01 00 00 	cmp    $0x100,%rcx
+    34d7:	73 7f                	jae    3558 <h1rattleslicewrapping::main+0x548>
+    34d9:	4c 8d 69 01          	lea    0x1(%rcx),%r13
+    34dd:	48 8d 34 0f          	lea    (%rdi,%rcx,1),%rsi
+    34e1:	48 3b b4 24 80 01 00 	cmp    0x180(%rsp),%rsi
+    34e8:	00 
+    34e9:	0f 83 a8 05 00 00    	jae    3a97 <h1rattleslicewrapping::main+0xa87>
+    34ef:	48 8b 84 24 88 01 00 	mov    0x188(%rsp),%rax
+    34f6:	00 
+    34f7:	44 8b 14 88          	mov    (%rax,%rcx,4),%r10d
+    34fb:	48 8b d1             	mov    %rcx,%rdx
+    34fe:	48 c1 e2 08          	shl    $0x8,%rdx
+    3502:	33 f6                	xor    %esi,%esi
+    3504:	49 83 fc 04          	cmp    $0x4,%r12
+    3508:	0f 83 0d fe ff ff    	jae    331b <h1rattleslicewrapping::main+0x30b>
+    350e:	48 8b 84 24 48 01 00 	mov    0x148(%rsp),%rax
+    3515:	00 
+    3516:	4c 8d 0c 90          	lea    (%rax,%rdx,4),%r9
+    351a:	48 8d 0c 32          	lea    (%rdx,%rsi,1),%rcx
+    351e:	48 3b cb             	cmp    %rbx,%rcx
+    3521:	0f 83 7c 05 00 00    	jae    3aa3 <h1rattleslicewrapping::main+0xa93>
+    3527:	48 8d 0c 37          	lea    (%rdi,%rsi,1),%rcx
+    352b:	48 3b cd             	cmp    %rbp,%rcx
+    352e:	0f 83 7b 05 00 00    	jae    3aaf <h1rattleslicewrapping::main+0xa9f>
+    3534:	41 8b 0c b1          	mov    (%r9,%rsi,4),%ecx
+    3538:	41 0f af ca          	imul   %r10d,%ecx
+    353c:	41 01 0c b0          	add    %ecx,(%r8,%rsi,4)
+    3540:	48 ff c6             	inc    %rsi
+    3543:	48 81 fe 00 01 00 00 	cmp    $0x100,%rsi
+    354a:	72 ce                	jb     351a <h1rattleslicewrapping::main+0x50a>
+    354c:	49 8b cd             	mov    %r13,%rcx
+    354f:	48 81 f9 00 01 00 00 	cmp    $0x100,%rcx
+    3556:	72 81                	jb     34d9 <h1rattleslicewrapping::main+0x4c9>
+    3558:	48 8b bc 24 78 01 00 	mov    0x178(%rsp),%rdi
+    355f:	00 
+    3560:	48 81 ff 00 01 00 00 	cmp    $0x100,%rdi
+    3567:	0f 83 bd fc ff ff    	jae    322a <h1rattleslicewrapping::main+0x21a>
+    356d:	48 8d 47 01          	lea    0x1(%rdi),%rax
+    3571:	48 89 84 24 78 01 00 	mov    %rax,0x178(%rsp)
+    3578:	00 
+    3579:	48 c1 e7 08          	shl    $0x8,%rdi
+    357d:	48 8b 8c 24 68 01 00 	mov    0x168(%rsp),%rcx
+    3584:	00 
+    3585:	48 8d 14 b9          	lea    (%rcx,%rdi,4),%rdx
+    3589:	48 89 94 24 88 01 00 	mov    %rdx,0x188(%rsp)
+    3590:	00 
+    3591:	4c 8b e5             	mov    %rbp,%r12
+    3594:	4c 2b e7             	sub    %rdi,%r12
+    3597:	be 00 00 00 00       	mov    $0x0,%esi
+    359c:	4c 0f 46 e6          	cmovbe %rsi,%r12
+    35a0:	33 c9                	xor    %ecx,%ecx
+    35a2:	4c 8b 84 24 70 01 00 	mov    0x170(%rsp),%r8
+    35a9:	00 
+    35aa:	4d 8d 04 b8          	lea    (%r8,%rdi,4),%r8
+    35ae:	48 81 f9 00 01 00 00 	cmp    $0x100,%rcx
+    35b5:	0f 82 1e ff ff ff    	jb     34d9 <h1rattleslicewrapping::main+0x4c9>
+    35bb:	48 8b bc 24 78 01 00 	mov    0x178(%rsp),%rdi
+    35c2:	00 
+    35c3:	eb 9b                	jmp    3560 <h1rattleslicewrapping::main+0x550>
+    35c5:	49 ff c9             	dec    %r9
+    35c8:	48 81 c1 00 ca 9a 3b 	add    $0x3b9aca00,%rcx
+    35cf:	2b ca                	sub    %edx,%ecx
+    35d1:	b8 00 ca 9a 3b       	mov    $0x3b9aca00,%eax
+    35d6:	49 8b d1             	mov    %r9,%rdx
+    35d9:	c4 e2 eb f6 c0       	mulx   %rax,%rdx,%rax
+    35de:	48 03 ca             	add    %rdx,%rcx
+    35e1:	48 83 d0 00          	adc    $0x0,%rax
+    35e5:	48 89 4c 24 60       	mov    %rcx,0x60(%rsp)
+    35ea:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    35ef:	48 8d 5c 24 70       	lea    0x70(%rsp),%rbx
+    35f4:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+    35f9:	4c 8b 4c 24 50       	mov    0x50(%rsp),%r9
+    35fe:	33 c9                	xor    %ecx,%ecx
+    3600:	4d 85 c9             	test   %r9,%r9
+    3603:	74 21                	je     3626 <h1rattleslicewrapping::main+0x616>
+    3605:	33 c0                	xor    %eax,%eax
+    3607:	49 83 f9 1c          	cmp    $0x1c,%r9
+    360b:	0f 83 0e 04 00 00    	jae    3a1f <h1rattleslicewrapping::main+0xa0f>
+    3611:	4c 63 04 82          	movslq (%rdx,%rax,4),%r8
+    3615:	49 03 c8             	add    %r8,%rcx
+    3618:	0f 80 9d 04 00 00    	jo     3abb <h1rattleslicewrapping::main+0xaab>
+    361e:	48 ff c0             	inc    %rax
+    3621:	49 3b c1             	cmp    %r9,%rax
+    3624:	72 eb                	jb     3611 <h1rattleslicewrapping::main+0x601>
+    3626:	4c 8b a4 24 60 01 00 	mov    0x160(%rsp),%r12
+    362d:	00 
+    362e:	48 89 4c 24 70       	mov    %rcx,0x70(%rsp)
+    3633:	66 c7 84 24 12 01 00 	movw   $0xffff,0x112(%rsp)
+    363a:	00 ff ff 
+    363d:	48 8d 35 2c ef ff ff 	lea    -0x10d4(%rip),%rsi        # 2570 <_table_built_in-0x130>
+    3644:	48 8d bc 24 80 00 00 	lea    0x80(%rsp),%rdi
+    364b:	00 
+    364c:	33 d2                	xor    %edx,%edx
+    364e:	e8 4d ae 00 00       	call   e4a0 <std::fmt::printing::output::impl-Arguments::begin>
+    3653:	48 8d 15 16 ef ff ff 	lea    -0x10ea(%rip),%rdx        # 2570 <_table_built_in-0x130>
+    365a:	48 8b f8             	mov    %rax,%rdi
+    365d:	48 8b f3             	mov    %rbx,%rsi
+    3660:	b9 01 00 00 00       	mov    $0x1,%ecx
+    3665:	e8 06 c4 00 00       	call   fa70 <std::fmt::printing::impl-Printer-2::display#928e8f89dd1e8968>
+    366a:	48 8d 15 0f ef ff ff 	lea    -0x10f1(%rip),%rdx        # 2580 <_table_built_in-0x120>
+    3671:	48 8d 74 24 60       	lea    0x60(%rsp),%rsi
+    3676:	48 8b f8             	mov    %rax,%rdi
+    3679:	b9 01 00 00 00       	mov    $0x1,%ecx
+    367e:	e8 3d dd 00 00       	call   113c0 <std::fmt::printing::impl-Printer-2::display#abf6e0eb27c0d9b6>
+    3683:	48 8b f8             	mov    %rax,%rdi
+    3686:	e8 f5 e0 00 00       	call   11780 <std::fmt::printing::impl-Printer::print>
+    368b:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+    3690:	e8 ab e5 00 00       	call   11c40 <alloc::vec::impl-Drop-for-Vec-T-A::drop#788559d1201b8719>
+    3695:	48 8d 7c 24 20       	lea    0x20(%rsp),%rdi
+    369a:	e8 a1 e5 00 00       	call   11c40 <alloc::vec::impl-Drop-for-Vec-T-A::drop#788559d1201b8719>
+    369f:	48 8d 3c 24          	lea    (%rsp),%rdi
+    36a3:	e8 98 e5 00 00       	call   11c40 <alloc::vec::impl-Drop-for-Vec-T-A::drop#788559d1201b8719>
+    36a8:	48 8b bc 24 40 01 00 	mov    0x140(%rsp),%rdi
+    36af:	00 
+    36b0:	33 f6                	xor    %esi,%esi
+    36b2:	89 37                	mov    %esi,(%rdi)
+    36b4:	bb e8 03 00 00       	mov    $0x3e8,%ebx
+    36b9:	49 8d ac 24 38 04 00 	lea    0x438(%r12),%rbp
+    36c0:	00 
+    36c1:	e9 eb 00 00 00       	jmp    37b1 <h1rattleslicewrapping::main+0x7a1>
+    36c6:	48 f7 d8             	neg    %rax
+    36c9:	48 83 f8 09          	cmp    $0x9,%rax
+    36cd:	74 46                	je     3715 <h1rattleslicewrapping::main+0x705>
+    36cf:	48 83 f8 04          	cmp    $0x4,%rax
+    36d3:	75 4f                	jne    3724 <h1rattleslicewrapping::main+0x714>
+    36d5:	48 85 db             	test   %rbx,%rbx
+    36d8:	74 24                	je     36fe <h1rattleslicewrapping::main+0x6ee>
+    36da:	48 8b bc 24 40 01 00 	mov    0x140(%rsp),%rdi
+    36e1:	00 
+    36e2:	49 8b f5             	mov    %r13,%rsi
+    36e5:	48 8b d3             	mov    %rbx,%rdx
+    36e8:	e8 23 1e 01 00       	call   15510 <_write>
+    36ed:	48 85 c0             	test   %rax,%rax
+    36f0:	78 d4                	js     36c6 <h1rattleslicewrapping::main+0x6b6>
+    36f2:	74 30                	je     3724 <h1rattleslicewrapping::main+0x714>
+    36f4:	4d 8d 6c 05 00       	lea    0x0(%r13,%rax,1),%r13
+    36f9:	48 2b d8             	sub    %rax,%rbx
+    36fc:	75 dc                	jne    36da <h1rattleslicewrapping::main+0x6ca>
+    36fe:	48 8b fd             	mov    %rbp,%rdi
+    3701:	33 f6                	xor    %esi,%esi
+    3703:	89 37                	mov    %esi,(%rdi)
+    3705:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3709:	c4 c1 78 11 84 24 20 	vmovups %xmm0,0x420(%r12)
+    3710:	04 00 00 
+    3713:	eb 35                	jmp    374a <h1rattleslicewrapping::main+0x73a>
+    3715:	48 8b c3             	mov    %rbx,%rax
+    3718:	4d 8d 6c 05 00       	lea    0x0(%r13,%rax,1),%r13
+    371d:	48 2b d8             	sub    %rax,%rbx
+    3720:	75 b8                	jne    36da <h1rattleslicewrapping::main+0x6ca>
+    3722:	eb da                	jmp    36fe <h1rattleslicewrapping::main+0x6ee>
+    3724:	48 8b fd             	mov    %rbp,%rdi
+    3727:	be 01 00 00 00       	mov    $0x1,%esi
+    372c:	89 37                	mov    %esi,(%rdi)
+    372e:	49 8b 84 24 28 04 00 	mov    0x428(%r12),%rax
+    3735:	00 
+    3736:	48 2b c3             	sub    %rbx,%rax
+    3739:	b9 00 00 00 00       	mov    $0x0,%ecx
+    373e:	48 0f 42 c1          	cmovb  %rcx,%rax
+    3742:	49 89 84 24 20 04 00 	mov    %rax,0x420(%r12)
+    3749:	00 
+    374a:	41 8b 44 24 08       	mov    0x8(%r12),%eax
+    374f:	83 f8 01             	cmp    $0x1,%eax
+    3752:	75 1a                	jne    376e <h1rattleslicewrapping::main+0x75e>
+    3754:	41 c7 44 24 08 00 00 	movl   $0x0,0x8(%r12)
+    375b:	00 00 
+    375d:	33 c0                	xor    %eax,%eax
+    375f:	48 8d a4 24 98 01 00 	lea    0x198(%rsp),%rsp
+    3766:	00 
+    3767:	41 5d                	pop    %r13
+    3769:	41 5c                	pop    %r12
+    376b:	5d                   	pop    %rbp
+    376c:	5b                   	pop    %rbx
+    376d:	c3                   	ret
+    376e:	83 f8 02             	cmp    $0x2,%eax
+    3771:	74 1a                	je     378d <h1rattleslicewrapping::main+0x77d>
+    3773:	41 c7 44 24 08 03 00 	movl   $0x3,0x8(%r12)
+    377a:	00 00 
+    377c:	49 8d 7c 24 08       	lea    0x8(%r12),%rdi
+    3781:	be ff ff ff ff       	mov    $0xffffffff,%esi
+    3786:	e8 85 1c 01 00       	call   15410 <_wake>
+    378b:	eb d0                	jmp    375d <h1rattleslicewrapping::main+0x74d>
+    378d:	41 c7 44 24 08 00 00 	movl   $0x0,0x8(%r12)
+    3794:	00 00 
+    3796:	eb e4                	jmp    377c <h1rattleslicewrapping::main+0x76c>
+    3798:	c7 04 24 00 00 00 00 	movl   $0x0,(%rsp)
+    379f:	48 8d 3c 24          	lea    (%rsp),%rdi
+    37a3:	33 f6                	xor    %esi,%esi
+    37a5:	ba 01 00 00 00       	mov    $0x1,%edx
+    37aa:	33 c9                	xor    %ecx,%ecx
+    37ac:	e8 ff 1b 01 00       	call   153b0 <_wait>
+    37b1:	8b 45 00             	mov    0x0(%rbp),%eax
+    37b4:	8b c8                	mov    %eax,%ecx
+    37b6:	48 83 f9 01          	cmp    $0x1,%rcx
+    37ba:	74 0d                	je     37c9 <h1rattleslicewrapping::main+0x7b9>
+    37bc:	48 83 f9 02          	cmp    $0x2,%rcx
+    37c0:	75 9b                	jne    375d <h1rattleslicewrapping::main+0x74d>
+    37c2:	85 db                	test   %ebx,%ebx
+    37c4:	74 97                	je     375d <h1rattleslicewrapping::main+0x74d>
+    37c6:	48 ff cb             	dec    %rbx
+    37c9:	41 83 7c 24 08 00    	cmpl   $0x0,0x8(%r12)
+    37cf:	75 c7                	jne    3798 <h1rattleslicewrapping::main+0x788>
+    37d1:	41 c7 44 24 08 01 00 	movl   $0x1,0x8(%r12)
+    37d8:	00 00 
+    37da:	49 8b 8c 24 20 04 00 	mov    0x420(%r12),%rcx
+    37e1:	00 
+    37e2:	49 8b 9c 24 28 04 00 	mov    0x428(%r12),%rbx
+    37e9:	00 
+    37ea:	48 3b cb             	cmp    %rbx,%rcx
+    37ed:	0f 83 61 ff ff ff    	jae    3754 <h1rattleslicewrapping::main+0x744>
+    37f3:	48 81 fb 00 04 00 00 	cmp    $0x400,%rbx
+    37fa:	0f 87 54 ff ff ff    	ja     3754 <h1rattleslicewrapping::main+0x744>
+    3800:	4d 8d 6c 0c 18       	lea    0x18(%r12,%rcx,1),%r13
+    3805:	48 2b d9             	sub    %rcx,%rbx
+    3808:	48 8b fd             	mov    %rbp,%rdi
+    380b:	be 02 00 00 00       	mov    $0x2,%esi
+    3810:	89 37                	mov    %esi,(%rdi)
+    3812:	41 8b 04 24          	mov    (%r12),%eax
+    3816:	48 89 84 24 40 01 00 	mov    %rax,0x140(%rsp)
+    381d:	00 
+    381e:	e9 b7 fe ff ff       	jmp    36da <h1rattleslicewrapping::main+0x6ca>
+    3823:	49 8b c3             	mov    %r11,%rax
+    3826:	48 83 e0 f8          	and    $0xfffffffffffffff8,%rax
+    382a:	33 c9                	xor    %ecx,%ecx
+    382c:	48 83 f8 58          	cmp    $0x58,%rax
+    3830:	0f 82 f5 00 00 00    	jb     392b <h1rattleslicewrapping::main+0x91b>
+    3836:	48 8d 58 e8          	lea    -0x18(%rax),%rbx
+    383a:	49 ba 01 01 01 01 01 	movabs $0x101010101010101,%r10
+    3841:	01 01 01 
+    3844:	48 8d 0d 85 02 00 00 	lea    0x285(%rip),%rcx        # 3ad0 <h1rattleslicewrapping::main+0xac0>
+    384b:	c5 fb 10 51 10       	vmovsd 0x10(%rcx),%xmm2
+    3850:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3854:	c5 fb 10 49 18       	vmovsd 0x18(%rcx),%xmm1
+    3859:	33 c9                	xor    %ecx,%ecx
+    385b:	48 3b cb             	cmp    %rbx,%rcx
+    385e:	0f 83 c7 00 00 00    	jae    392b <h1rattleslicewrapping::main+0x91b>
+    3864:	44 0f b6 c1          	movzbl %cl,%r8d
+    3868:	4d 0f af c2          	imul   %r10,%r8
+    386c:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    3871:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    3875:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    387a:	c5 fc 11 04 8e       	vmovups %ymm0,(%rsi,%rcx,4)
+    387f:	4c 8d 0c 49          	lea    (%rcx,%rcx,2),%r9
+    3883:	45 0f b6 c1          	movzbl %r9b,%r8d
+    3887:	4d 0f af c2          	imul   %r10,%r8
+    388b:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    3890:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    3894:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3899:	c5 fc 11 04 8a       	vmovups %ymm0,(%rdx,%rcx,4)
+    389e:	4c 8d 41 08          	lea    0x8(%rcx),%r8
+    38a2:	45 0f b6 c0          	movzbl %r8b,%r8d
+    38a6:	4d 0f af c2          	imul   %r10,%r8
+    38aa:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    38af:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    38b3:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    38b8:	c5 fc 11 44 8e 20    	vmovups %ymm0,0x20(%rsi,%rcx,4)
+    38be:	4d 8d 41 18          	lea    0x18(%r9),%r8
+    38c2:	45 0f b6 c0          	movzbl %r8b,%r8d
+    38c6:	4d 0f af c2          	imul   %r10,%r8
+    38ca:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    38cf:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    38d3:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    38d8:	c5 fc 11 44 8a 20    	vmovups %ymm0,0x20(%rdx,%rcx,4)
+    38de:	4c 8d 41 10          	lea    0x10(%rcx),%r8
+    38e2:	45 0f b6 c0          	movzbl %r8b,%r8d
+    38e6:	4d 0f af c2          	imul   %r10,%r8
+    38ea:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    38ef:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    38f3:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    38f8:	c5 fc 11 44 8e 40    	vmovups %ymm0,0x40(%rsi,%rcx,4)
+    38fe:	49 83 c1 30          	add    $0x30,%r9
+    3902:	45 0f b6 c1          	movzbl %r9b,%r8d
+    3906:	4d 0f af c2          	imul   %r10,%r8
+    390a:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    390f:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    3913:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3918:	c5 fc 11 44 8a 40    	vmovups %ymm0,0x40(%rdx,%rcx,4)
+    391e:	48 83 c1 18          	add    $0x18,%rcx
+    3922:	48 3b cb             	cmp    %rbx,%rcx
+    3925:	0f 82 39 ff ff ff    	jb     3864 <h1rattleslicewrapping::main+0x854>
+    392b:	49 b9 01 01 01 01 01 	movabs $0x101010101010101,%r9
+    3932:	01 01 01 
+    3935:	4c 8d 05 94 01 00 00 	lea    0x194(%rip),%r8        # 3ad0 <h1rattleslicewrapping::main+0xac0>
+    393c:	c4 c1 7b 10 50 10    	vmovsd 0x10(%r8),%xmm2
+    3942:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3946:	c4 c1 7b 10 48 18    	vmovsd 0x18(%r8),%xmm1
+    394c:	44 0f b6 c1          	movzbl %cl,%r8d
+    3950:	4d 0f af c1          	imul   %r9,%r8
+    3954:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    3959:	c5 f9 fc c2          	vpaddb %xmm2,%xmm0,%xmm0
+    395d:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3962:	c5 fc 11 04 8e       	vmovups %ymm0,(%rsi,%rcx,4)
+    3967:	4c 8d 04 49          	lea    (%rcx,%rcx,2),%r8
+    396b:	45 0f b6 c0          	movzbl %r8b,%r8d
+    396f:	4d 0f af c1          	imul   %r9,%r8
+    3973:	c4 c1 f9 6e c0       	vmovq  %r8,%xmm0
+    3978:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    397c:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    3981:	c5 fc 11 04 8a       	vmovups %ymm0,(%rdx,%rcx,4)
+    3986:	48 83 c1 08          	add    $0x8,%rcx
+    398a:	48 3b c8             	cmp    %rax,%rcx
+    398d:	75 bd                	jne    394c <h1rattleslicewrapping::main+0x93c>
+    398f:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+    3993:	c5 f9 70 c0 44       	vpshufd $0x44,%xmm0,%xmm0
+    3998:	49 3b c3             	cmp    %r11,%rax
+    399b:	74 69                	je     3a06 <h1rattleslicewrapping::main+0x9f6>
+    399d:	4d 8d 43 f8          	lea    -0x8(%r11),%r8
+    39a1:	41 0f b6 c0          	movzbl %r8b,%eax
+    39a5:	48 b9 01 01 01 01 01 	movabs $0x101010101010101,%rcx
+    39ac:	01 01 01 
+    39af:	48 0f af c1          	imul   %rcx,%rax
+    39b3:	c4 e1 f9 6e c0       	vmovq  %rax,%xmm0
+    39b8:	48 8d 0d 11 01 00 00 	lea    0x111(%rip),%rcx        # 3ad0 <h1rattleslicewrapping::main+0xac0>
+    39bf:	c5 fb 10 49 10       	vmovsd 0x10(%rcx),%xmm1
+    39c4:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    39c8:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    39cd:	c4 a1 7c 11 44 9e e0 	vmovups %ymm0,-0x20(%rsi,%r11,4)
+    39d4:	4b 8d 04 40          	lea    (%r8,%r8,2),%rax
+    39d8:	0f b6 c0             	movzbl %al,%eax
+    39db:	49 b8 01 01 01 01 01 	movabs $0x101010101010101,%r8
+    39e2:	01 01 01 
+    39e5:	49 0f af c0          	imul   %r8,%rax
+    39e9:	c4 e1 f9 6e c0       	vmovq  %rax,%xmm0
+    39ee:	c5 fb 10 49 18       	vmovsd 0x18(%rcx),%xmm1
+    39f3:	c5 f9 fc c1          	vpaddb %xmm1,%xmm0,%xmm0
+    39f7:	c4 e2 7d 31 c0       	vpmovzxbd %xmm0,%ymm0
+    39fc:	c4 a1 7c 11 44 9a e0 	vmovups %ymm0,-0x20(%rdx,%r11,4)
+    3a03:	49 8b c3             	mov    %r11,%rax
+    3a06:	48 8d 48 ff          	lea    -0x1(%rax),%rcx
+    3a0a:	4d 8d 4b ff          	lea    -0x1(%r11),%r9
+    3a0e:	4c 2b c9             	sub    %rcx,%r9
+    3a11:	49 3b c3             	cmp    %r11,%rax
+    3a14:	0f 85 79 f7 ff ff    	jne    3193 <h1rattleslicewrapping::main+0x183>
+    3a1a:	e9 92 f7 ff ff       	jmp    31b1 <h1rattleslicewrapping::main+0x1a1>
+    3a1f:	4d 8d 51 fc          	lea    -0x4(%r9),%r10
+    3a23:	49 3b c2             	cmp    %r10,%rax
+    3a26:	72 1f                	jb     3a47 <h1rattleslicewrapping::main+0xa37>
+    3a28:	4c 63 04 82          	movslq (%rdx,%rax,4),%r8
+    3a2c:	49 03 c8             	add    %r8,%rcx
+    3a2f:	0f 81 e9 fb ff ff    	jno    361e <h1rattleslicewrapping::main+0x60e>
+    3a35:	e9 81 00 00 00       	jmp    3abb <h1rattleslicewrapping::main+0xaab>
+    3a3a:	48 83 c0 04          	add    $0x4,%rax
+    3a3e:	49 3b c2             	cmp    %r10,%rax
+    3a41:	0f 83 ca fb ff ff    	jae    3611 <h1rattleslicewrapping::main+0x601>
+    3a47:	4c 63 04 82          	movslq (%rdx,%rax,4),%r8
+    3a4b:	49 03 c8             	add    %r8,%rcx
+    3a4e:	70 6b                	jo     3abb <h1rattleslicewrapping::main+0xaab>
+    3a50:	4c 63 44 82 04       	movslq 0x4(%rdx,%rax,4),%r8
+    3a55:	49 03 c8             	add    %r8,%rcx
+    3a58:	70 61                	jo     3abb <h1rattleslicewrapping::main+0xaab>
+    3a5a:	4c 63 44 82 08       	movslq 0x8(%rdx,%rax,4),%r8
+    3a5f:	49 03 c8             	add    %r8,%rcx
+    3a62:	70 57                	jo     3abb <h1rattleslicewrapping::main+0xaab>
+    3a64:	4c 63 44 82 0c       	movslq 0xc(%rdx,%rax,4),%r8
+    3a69:	49 03 c8             	add    %r8,%rcx
+    3a6c:	71 cc                	jno    3a3a <h1rattleslicewrapping::main+0xa2a>
+    3a6e:	eb 4b                	jmp    3abb <h1rattleslicewrapping::main+0xaab>
+    3a70:	48 be 08 00 00 00 06 	movabs $0x600000008,%rsi
+    3a77:	00 00 00 
+    3a7a:	48 8d 3d 0f eb ff ff 	lea    -0x14f1(%rip),%rdi        # 2590 <_table_built_in-0x110>
+    3a81:	c5 f8 77             	vzeroupper
+    3a84:	e8 f7 96 00 00       	call   d180 <core::slice::out_of_bounds>
+    3a89:	0f 0b                	ud2
+    3a8b:	48 be 08 00 00 00 07 	movabs $0x700000008,%rsi
+    3a92:	00 00 00 
+    3a95:	eb e3                	jmp    3a7a <h1rattleslicewrapping::main+0xa6a>
+    3a97:	48 be 16 00 00 00 16 	movabs $0x1600000016,%rsi
+    3a9e:	00 00 00 
+    3aa1:	eb d7                	jmp    3a7a <h1rattleslicewrapping::main+0xa6a>
+    3aa3:	48 be 2c 00 00 00 18 	movabs $0x180000002c,%rsi
+    3aaa:	00 00 00 
+    3aad:	eb cb                	jmp    3a7a <h1rattleslicewrapping::main+0xa6a>
+    3aaf:	48 be 1f 00 00 00 19 	movabs $0x190000001f,%rsi
+    3ab6:	00 00 00 
+    3ab9:	eb bf                	jmp    3a7a <h1rattleslicewrapping::main+0xa6a>
+    3abb:	48 8d 35 ce ea ff ff 	lea    -0x1532(%rip),%rsi        # 2590 <_table_built_in-0x110>
+    3ac2:	33 ff                	xor    %edi,%edi
+    3ac4:	48 ba 08 00 00 00 0e 	movabs $0xe00000008,%rdx
+    3acb:	00 00 00 
+    3ace:	e8 7d a7 00 00       	call   e250 <core::panicking::failed_operator_at>
+    3ad3:	0f 0b                	ud2
+    3ad5:	cc                   	int3
+    3ad6:	cc                   	int3
+    3ad7:	cc                   	int3
+    3ad8:	cc                   	int3
+    3ad9:	cc                   	int3
+    3ada:	cc                   	int3
+    3adb:	cc                   	int3
+    3adc:	cc                   	int3
+    3add:	cc                   	int3
+    3ade:	cc                   	int3
+    3adf:	cc                   	int3
+    3ae0:	00 01                	add    %al,(%rcx)
+    3ae2:	02 03                	add    (%rbx),%al
+    3ae4:	04 05                	add    $0x5,%al
+    3ae6:	06                   	(bad)
+    3ae7:	07                   	(bad)
+    3ae8:	00 03                	add    %al,(%rbx)
+    3aea:	06                   	(bad)
+    3aeb:	09 0c 0f             	or     %ecx,(%rdi,%rcx,1)
+    3aee:	12                   	.byte 0x12
+    3aef:	15                   	.byte 0x15

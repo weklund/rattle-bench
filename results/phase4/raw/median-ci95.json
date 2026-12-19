@@ -1,0 +1,236 @@
+{
+  "H/h1/h1_rattle_slice_checked": {
+    "ci95_low": 14.0555315,
+    "ci95_high": 14.074011,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h1/h1_rattle_vec_checked": {
+    "ci95_low": 21.3164515,
+    "ci95_high": 21.50883,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h1/h1_rattle_slice_wrapping": {
+    "ci95_low": 1.471776,
+    "ci95_high": 1.485633,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h1/h1_rattle_native_checked": {
+    "ci95_low": 1.2724175,
+    "ci95_high": 1.2816579999999997,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h1/h1_rattle_native_wrapping": {
+    "ci95_low": 1.280436,
+    "ci95_high": 1.2863055,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h1/h1_rust_slice": {
+    "ci95_low": 1.172637,
+    "ci95_high": 1.2023365,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h1/h1_rust_slice_ov": {
+    "ci95_low": 6.187808,
+    "ci95_high": 6.2366225,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h1/h1_rust_vec_ov": {
+    "ci95_low": 6.192914,
+    "ci95_high": 6.2411650000000005,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h1/h1_rattle_proved": {
+    "ci95_low": 1.2661185,
+    "ci95_high": 1.295488,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h2/h2_rattle_slice_checked": {
+    "ci95_low": 13.107522,
+    "ci95_high": 13.121424,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h2/h2_rattle_vec_checked": {
+    "ci95_low": 13.098098,
+    "ci95_high": 13.1644895,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h2/h2_rattle_slice_wrapping": {
+    "ci95_low": 8.187125,
+    "ci95_high": 8.209018,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h2/h2_rattle_native_checked": {
+    "ci95_low": 6.668777,
+    "ci95_high": 6.689691,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h2/h2_rust_slice": {
+    "ci95_low": 13.105185500000001,
+    "ci95_high": 13.123813,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h2/h2_rust_slice_ov": {
+    "ci95_low": 13.1092635,
+    "ci95_high": 13.128848999999999,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "H/h2/h2_rattle_proved": {
+    "ci95_low": 6.682501,
+    "ci95_high": 6.708332,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/utf8/utf8_rattle_o3": {
+    "ci95_low": 15.686685,
+    "ci95_high": 16.1897475,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/utf8/utf8_rattle_wp": {
+    "ci95_low": 16.0037365,
+    "ci95_high": 16.321586,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/utf8/utf8_rust": {
+    "ci95_low": 21.032631,
+    "ci95_high": 21.693637,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/utf8/utf8-rattle-proved": {
+    "ci95_low": 15.639343,
+    "ci95_high": 16.102115,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/utf8/utf8-rattle-proved-plain": {
+    "ci95_low": 13.5231895,
+    "ci95_high": 14.547346999999998,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/prefix/prefix_rattle_o3": {
+    "ci95_low": 2.510539,
+    "ci95_high": 2.525138,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/prefix/prefix_rattle_wp": {
+    "ci95_low": 2.530751,
+    "ci95_high": 2.551933,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/prefix/prefix_rust": {
+    "ci95_low": 2.5278194999999997,
+    "ci95_high": 2.541861,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/prefix/prefix-rattle-proved": {
+    "ci95_low": 2.59211,
+    "ci95_high": 2.6401744999999996,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/aggregate/rattle_by_value": {
+    "ci95_low": 12.297078,
+    "ci95_high": 12.393923,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/aggregate/rust_by_value": {
+    "ci95_low": 7.022403,
+    "ci95_high": 10.197096,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/aggregate/rattle_out_param": {
+    "ci95_low": 8.66255,
+    "ci95_high": 8.68992,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/aggregate/rust_out_param": {
+    "ci95_low": 7.077888,
+    "ci95_high": 10.0323495,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/aggregate/rattle_small_enum": {
+    "ci95_low": 0.9634515,
+    "ci95_high": 0.990455,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "I/aggregate/rust_small_enum": {
+    "ci95_low": 1.049065,
+    "ci95_high": 1.06703,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "J/crc32/crc_rattle_scalar": {
+    "ci95_low": 700.670339,
+    "ci95_high": 702.7827890000001,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "J/crc32/crc_rust_scalar": {
+    "ci95_low": 368.21522600000003,
+    "ci95_high": 369.390443,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "J/crc32/crc_rust_hw_native": {
+    "ci95_low": 2.465922,
+    "ci95_high": 2.482993,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "J/crc32/crc_rust_hw_v3": {
+    "ci95_low": 2.4556924999999996,
+    "ci95_high": 2.4766044999999997,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "J/sha256/sha_rattle_scalar": {
+    "ci95_low": 122.929991,
+    "ci95_high": 123.737446,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "J/sha256/sha_rust_scalar": {
+    "ci95_low": 258.833839,
+    "ci95_high": 260.421703,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "J/sha256/sha_rust_hw_native": {
+    "ci95_low": 21.557617999999998,
+    "ci95_high": 21.588931,
+    "seed": 20261219,
+    "resamples": 10000
+  },
+  "J/sha256/sha_rust_hw_v3": {
+    "ci95_low": 21.578627,
+    "ci95_high": 21.5943135,
+    "seed": 20261219,
+    "resamples": 10000
+  }
+}

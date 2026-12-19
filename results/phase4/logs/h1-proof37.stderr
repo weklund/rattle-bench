@@ -1,0 +1,37 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: as printed, the two types first differ where one has `index` (expected), right after `get_elem? (set known.loop-i.a`, and the other has `known.loop-i.i` (found)
+   --> phase4_h1/proofs/Lib.antt:128:210
+    |
+128 |               let wrote = some-injective item (pos (known.loop-i.i % 256)) (sym found_a ∙ subst (λ n. get_elem? (set known.loop-i.a n (pos (known.loop-i.i % 256))) n ≡ some (pos (known.loop-i.i % 256))) same (get_elem?-set_same known.loop-i.a known.loop-i.i (pos (known.loop-i.i % 256)) (omega only (known.loop-i-test, inv.1)))) in
+    |                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `get_elem? (set known.loop-i.a index (pos (known.loop-i.i % 256))) index ≡ some (pos (known.loop-i.i % 256))`
+      but this has type `get_elem? (set known.loop-i.a known.loop-i.i (pos (known.loop-i.i % 256))) known.loop-i.i ≡ some (pos (known.loop-i.i % 256))`
+      `set known.loop-i.a index (pos (known.loop-i.i % 256))` computes no further: `set` matches on `known.loop-i.a`
+
+error: as printed, the two types first differ where one has `index` (expected), right after `get_elem? (set known.loop-i.b`, and the other has `known.loop-i.i` (found)
+   --> phase4_h1/proofs/Lib.antt:139:222
+    |
+139 |               let wrote = some-injective item (pos (known.loop-i.i * 3 % 256)) (sym found_b ∙ subst (λ n. get_elem? (set known.loop-i.b n (pos (known.loop-i.i * 3 % 256))) n ≡ some (pos (known.loop-i.i * 3 % 256))) same (get_elem?-set_same known.loop-i.b known.loop-i.i (pos (known.loop-i.i * 3 % 256)) (omega only (known.loop-i-test, inv.2)))) in
+    |                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `◌%◌`, `◌*◌` (of `Prim.Native.Nat`) do not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside
+        it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      expected type `get_elem? (set known.loop-i.b index (pos (known.loop-i.i * 3 % 256))) index ≡ some (pos (known.loop-i.i * 3 % 256))`
+      but this has type `get_elem? (set known.loop-i.b known.loop-i.i (pos (known.loop-i.i * 3 % 256))) known.loop-i.i ≡ some (pos (known.loop-i.i * 3 % 256))`
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.275s, Critical Path: 2.15s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

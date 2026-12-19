@@ -1,0 +1,98 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h2:h2 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h2:h2; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h2/BUILD.bazel:3:14: Checking the theorem of //phase4_h2:h2 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h2:h2) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h2 --output bazel-out/k8-fastbuild/bin/phase4_h2/h2.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `distance` has goals that its tactic doesn't prove
+ --> phase4_h2/src/main.rt:6:1
+  |
+6 | fn distance(a: &[u8], b: &[u8]) -> i32
+  | ^
+    given loop-j : distance-loop-j → Type κ
+    given loop-i : distance-loop-i → Type κ
+    given loop-j-2 : distance-loop-j-2 → Type κ
+    given loop-t : distance-loop-t → Type κ
+      -- distance-loop-j is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; }; a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; prev : vec-Vec-Value ℤ alloc-Global-Value; prev-initial : vec-Vec-Value ℤ alloc-Global-Value; cur : vec-Vec-Value ℤ alloc-Global-Value; j : ℕ; j-initial : ℕ; target : Target; }
+      -- distance-loop-i is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; }; a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; prev : vec-Vec-Value ℤ alloc-Global-Value; prev-initial : vec-Vec-Value ℤ alloc-Global-Value; cur : vec-Vec-Value ℤ alloc-Global-Value; cur-initial : vec-Vec-Value ℤ alloc-Global-Value; j : ℕ; j-initial : ℕ; i : ℕ; i-initial : ℕ; target : Target; }
+      -- distance-loop-j-2 is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; }; a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; prev : vec-Vec-Value ℤ alloc-Global-Value; cur : vec-Vec-Value ℤ alloc-Global-Value; cur-initial : vec-Vec-Value ℤ alloc-Global-Value; j : ℕ; j-initial : ℕ; i : ℕ; ca : ℕ; target : Target; }
+      -- distance-loop-t is { this-call : ThisCall; args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; }; a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; prev : vec-Vec-Value ℤ alloc-Global-Value; prev-initial : vec-Vec-Value ℤ alloc-Global-Value; cur : vec-Vec-Value ℤ alloc-Global-Value; j : ℕ; i : ℕ; ca : ℕ; t : ℕ; t-initial : ℕ; target : Target; }
+      this-call : ThisCall
+      args : { a : slice-RefSlice-Value ℕ; b : slice-RefSlice-Value ℕ; }
+      requires : ⟦(length a.now ≡ types.N) × (length b.now ≡ types.N)⟧ where a = args.a, b = args.b
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { a-length : (2 * (length args.a.now)) < (address_space target); a-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.a.now; b-length : (2 * (length args.b.now)) < (address_space target); b-items : EachItem ℕ (λ item. item < (2 ^ 8)) args.b.now; }
+      vec!from_zero-prev : { result : vec-Vec-Value ℤ alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = pos 0, len = 2048 + 1, result = vec!from_zero-prev.result; range-facts : vec-Vec-facts ℤ alloc-Global-Value target (λ item. InRange (int_sort i32) item) (λ item. NoFact) vec!from_zero-prev.result; }
+      vec!from_zero-cur : { result : vec-Vec-Value ℤ alloc-Global-Value; ensures : ⟦elements : result ≡ specs.vec.replicate len value; len : length result ≡ len⟧ where value = pos 0, len = 2048 + 1, result = vec!from_zero-cur.result; range-facts; }
+      loop-j : { prev : vec-Vec-Value ℤ alloc-Global-Value; j : ℕ; invariant : distance.loop-j { this-call = this-call; args = args; a = args.a; b = args.b; prev = loop-j.prev; cur = vec!from_zero-cur.result; j = loop-j.j; prev-initial = vec!from_zero-prev.result; j-initial = 0; target = target; }; }
+      ranges-loop-j : { prev-facts : vec-Vec-facts ℤ alloc-Global-Value target (λ item. InRange (int_sort i32) item) (λ item. NoFact) loop-j.prev; j : loop-j.j < (address_space target); }
+      loop-j-test : { is : loop-j.j ≤ 2048; }
+      borrow-deref_mut : { new : vec-Vec-Value ℤ alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value ℤ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = loop-j.prev; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length : (2 * (length deref_mut.result.old)) < (address_space target); range-items : EachItem ℤ (λ item. InRange (int_sort i32) item) deref_mut.result.old; }
+      element-value : { value : ℤ; is : get_elem? deref_mut.result.old loop-j.j ≡ Some element-value.value; }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old loop-j.j (pos loop-j.j)
+      ranges-returned-prev : { prev-facts; }
+      j : { result : ℕ; is : j.result ≡ loop-j.j + 1; range : j.result < (address_space target); }
+      -- no longer known: loop-j-test, borrow-deref_mut, deref_mut, element-value, end-value, ranges-returned-prev, j
+      loop-j-test : { is : 2048 < loop-j.j; }
+      loop-i : { prev : vec-Vec-Value ℤ alloc-Global-Value; cur : vec-Vec-Value ℤ alloc-Global-Value; j : ℕ; i : ℕ; invariant : distance.loop-i { this-call = this-call; args = args; a = args.a; b = args.b; prev = loop-i.prev; cur = loop-i.cur; j = loop-i.j; i = loop-i.i; prev-initial = loop-j.prev; cur-initial = vec!from_zero-cur.result; j-initial = loop-j.j; i-initial = 1; target = target; }; }
+      ranges-loop-i : { prev-facts; cur-facts : vec-Vec-facts ℤ alloc-Global-Value target (λ item. InRange (int_sort i32) item) (λ item. NoFact) loop-i.cur; j; i : loop-i.i < (address_space target); }
+      loop-i-test : { is : loop-i.i ≤ 2048; }
+      borrow-deref_mut-2 : { new : vec-Vec-Value ℤ alloc-Global-Value; }
+      deref_mut-2 : { result : slice-MutSlice-Value ℤ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = loop-i.cur; new = borrow-deref_mut-2.new; }, result = deref_mut-2.result; range-last_length; range-length; range-items; }
+      element-value : { value : ℤ; is : get_elem? deref_mut-2.result.old 0 ≡ Some element-value.value; }
+      end-value : deref_mut-2.result.new ≡ set deref_mut-2.result.old 0 (pos loop-i.i)
+      ranges-returned-cur : { cur-facts; }
+      element-a : { value : ℕ; is : get_elem? args.a.now (loop-i.i - 1) ≡ Some element-a.value; }
+      ranges-ca : { ca : element-a.value < (2 ^ 8); }
+      loop-j-2 : { cur : vec-Vec-Value ℤ alloc-Global-Value; j : ℕ; invariant : distance.loop-j-2 { this-call = this-call; args = args; a = args.a; b = args.b; prev = loop-i.prev; cur = loop-j-2.cur; j = loop-j-2.j; i = loop-i.i; ca = element-a.value; cur-initial = borrow-deref_mut-2.new; j-initial = 1; target = target; }; }
+      ranges-loop-j-2 : { cur-facts; j; }
+      loop-j-2-test : { is : loop-j-2.j ≤ 2048; }
+      element-b : { value : ℕ; is : get_elem? args.b.now (loop-j-2.j - 1) ≡ Some element-b.value; }
+      ranges-b : { value : element-b.value < (2 ^ 8); }
+      if-ca-b : { cost : ℤ; branch :
+      | inl way
+        if-ca-b : { is : element-a.value ≡ element-b.value; }
+        cost-is : if-ca-b.cost ≡ pos 0
+      | inr way
+        if-ca-b : { is : ¬ (element-a.value ≡ element-b.value); }
+        cost-is : if-ca-b.cost ≡ pos 1
+      }
+      ranges-if-ca-b : { cost : InRange (int_sort i32) if-ca-b.cost; }
+      deref : { result : slice-RefSlice-Value ℤ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = loop-i.prev; }, result = deref.result; }; range-length; range-items; }
+      element-value-2 : { value : ℤ; is : get_elem? deref.result.now loop-j-2.j ≡ Some element-value-2.value; }
+      ranges-value : { value : InRange (int_sort i32) element-value-2.value; }
+    goal overflow_add-del, line 23 : InRange (int_sort i32) (element-value-2.value +ℤ (pos 1))
+      del : { result : ℤ; is : del.result ≡ element-value-2.value +ℤ (pos 1); range : InRange (int_sort i32) del.result; }
+      deref-2 : { result : slice-RefSlice-Value ℤ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = loop-j-2.cur; }, result = deref-2.result; }; range-length; range-items; }
+      element-value-3 : { value : ℤ; is : get_elem? deref-2.result.now (loop-j-2.j - 1) ≡ Some element-value-3.value; }
+      ranges-value-2 : { value : InRange (int_sort i32) element-value-3.value; }
+    goal overflow_add-ins, line 24 : InRange (int_sort i32) (element-value-3.value +ℤ (pos 1))
+      ins : { result : ℤ; is : ins.result ≡ element-value-3.value +ℤ (pos 1); range : InRange (int_sort i32) ins.result; }
+      deref-3 : { result : slice-RefSlice-Value ℤ; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = loop-i.prev; }, result = deref-3.result; }; range-length; range-items; }
+      element-value-4 : { value : ℤ; is : get_elem? deref-3.result.now (loop-j-2.j - 1) ≡ Some element-value-4.value; }
+      ranges-value-3 : { value : InRange (int_sort i32) element-value-4.value; }
+    goal overflow_add-sub, line 25 : InRange (int_sort i32) (element-value-4.value +ℤ if-ca-b.cost)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.h2.crate.needs use distance-overflow_add-del-goal
+      pub distance-overflow_add-del {𝓁} : distance-overflow_add-del-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      distance-overflow_add-del known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_h2:h2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.601s, Critical Path: 2.45s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

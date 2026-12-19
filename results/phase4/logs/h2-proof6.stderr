@@ -1,0 +1,31 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h2:h2 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h2:h2; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h2/BUILD.bazel:3:14: Checking the theorem of //phase4_h2:h2 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h2:h2) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h2 --output bazel-out/k8-fastbuild/bin/phase4_h2/h2.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> phase4_h2/proofs/Lib.antt:40:3
+   |
+40 |   grind (length-set, get_elem?-set_same, get_elem?-set_other)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `2 ^ this_target.target.are_powers.0`, `2 ^ this_target.target.are_powers.1`, `length_in {𝓁} ℤ known.deref_mut-3.result.new`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `positive_part item + 0 ≤ 2049 + negative_part item`, at `positive_part item` = `2050`,
+        `negative_part item` = `0`, `item` = `pos x5`, `index` = `1`, `known.loop-j-2.j` = `1`, `known.if-sub-best.best` = `pos x5`, `known.j.result` = `2`, `length_in {𝓁} ℤ known.deref_mut-3.result.new` = `2049`, `length_in {𝓁} ℤ known.deref_mut-3.result.old` = `2049`, `length known.borrow-deref_mut-3.new` = `2049`, `positive_part known.if-sub-best.best` = `2050`, `known.sub.result` =
+        `pos x5`, and 72 more terms
+      the first search took no instance of `known.vec!from_zero-cur.range-facts.1`, `known.vec!from_zero-prev.range-facts.1` (if the goal needs one, list it with its arguments)
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`
+      (to paste this, add: from Prim.Native.Nat use ◌+◌, ◌^◌, ◌≤◌; from RattleIntegers.Integer use negative_part, pos, positive_part; from RattleTyping.Ranges use length_in)
+
+found 1 error
+INFO: Found 1 target...
+Target //phase4_h2:h2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.047s, Critical Path: 2.89s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

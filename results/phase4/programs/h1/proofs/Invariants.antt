@@ -1,0 +1,31 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.h1.crate.given use main-given, kernel-given
+from Rattle.h1.types use CELLS
+from Rattle.h1.specs use bytes, partial, sums
+from RattleChecker.Goals.EachItem {0} use EachItem
+from Rattle.h1.specs use byte
+from Prim.Native.Nat use ℕ, ◌*◌, ◌-◌, ◌<◌, ◌≤◌
+from RattleIntegers.Integer use ℤ, pos, ◌≤ℤ◌
+from native.List use length
+from std.Path use ◌≡◌
+from native.List use get_elem?
+from std.List use List
+from std.Option use some
+
+abbrev byte_at : List ℤ → ℕ → Type 0
+byte_at items index = (item : ℤ) → get_elem? items index ≡ some item → (pos 0 ≤ℤ item) × (item ≤ℤ pos 255)
+
+abbrev pub kernel {𝓁} : kernel-given {𝓁, _}
+kernel = record {
+  loop-i = λ now. (now.i ≤ 256) × (length now.a.now ≡ CELLS) × (length now.b.now ≡ CELLS) × (length now.c.old ≡ CELLS) × bytes now.a.now × bytes now.b.now × partial now.i 0 0 now.c.old;
+  loop-k = λ now. (now.k ≤ 256) × (now.i < 256) × (length now.a.now ≡ CELLS) × (length now.b.now ≡ CELLS) × (length now.c.old ≡ CELLS) × bytes now.a.now × bytes now.b.now × partial now.i now.k 0 now.c.old;
+  loop-j = λ now. (now.j ≤ 256) × (now.i < 256) × (now.k < 256) × (length now.a.now ≡ CELLS) × (length now.b.now ≡ CELLS) × (length now.c.old ≡ CELLS) × bytes now.a.now × bytes now.b.now × partial now.i now.k now.j now.c.old;
+}
+
+abbrev pub main {𝓁} : main-given {𝓁, _}
+main = record {
+  loop-i = λ now. (now.i ≤ CELLS) × (length now.a ≡ CELLS) × (length now.b ≡ CELLS) × (length now.c ≡ CELLS) × ((index : ℕ) → index < now.i → byte_at now.a index × byte_at now.b index) × partial 0 0 0 now.c;
+  loop-i-2 = λ now. (now.i ≤ CELLS) × (length now.c ≡ CELLS) × sums now.c × (pos 0 ≤ℤ now.sum) × (now.sum ≤ℤ pos (now.i * 16646400));
+}

@@ -1,0 +1,31 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected type `known.loop-i.i ≢ index`, but this has type `¬ index ≡ known.loop-i.i`
+   --> phase4_h1/proofs/Lib.antt:132:163
+    |
+132 |               let old_a = subst (λ xs. get_elem? xs index ≡ some item) (sym (get_elem?-set_other known.loop-i.a known.loop-i.i index (pos (known.loop-i.i % 256)) differ)) found_a in
+    |                                                                                                                                                                   ^^^^^^
+      computed as far as they go, the two types are `Path ℕ known.loop-i.i index → ⊥` (expected) and `Path ℕ index known.loop-i.i → ⊥` (found)
+
+error: expected type `known.loop-i.i ≢ index`, but this has type `¬ index ≡ known.loop-i.i`
+   --> phase4_h1/proofs/Lib.antt:144:167
+    |
+144 |               let old_b = subst (λ xs. get_elem? xs index ≡ some item) (sym (get_elem?-set_other known.loop-i.b known.loop-i.i index (pos (known.loop-i.i * 3 % 256)) differ)) found_b in
+    |                                                                                                                                                                       ^^^^^^
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.226s, Critical Path: 2.10s
+INFO: 2 processes: 1 action cache hit, 2 internal.
+ERROR: Build did NOT complete successfully

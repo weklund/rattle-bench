@@ -1,0 +1,16 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h2:h2 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h2:h2 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h2:h2; 1s linux-sandbox
+[3 / 6] Checking the verdict of //phase4_h2:h2; 0s linux-sandbox
+[4 / 6] [Prepa] RattlePublish phase4_h2/h2
+INFO: Found 1 target...
+Target //phase4_h2:h2 up-to-date:
+  bazel-bin/phase4_h2/h2
+INFO: Elapsed time: 6.132s, Critical Path: 5.94s
+INFO: 6 processes: 2 internal, 4 linux-sandbox.
+INFO: Build completed successfully, 6 total actions

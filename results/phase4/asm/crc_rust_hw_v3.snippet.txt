@@ -1,0 +1,40 @@
+   1498c:	c5 fd 6f 05 ec e7 fe 	vmovdqa -0x11814(%rip),%ymm0        # 3180 <__abi_tag+0x2e84>
+   14999:	c4 e2 7d 58 0d 5a e8 	vpbroadcastd -0x117a6(%rip),%ymm1        # 31fc <__abi_tag+0x2f00>
+   149a2:	c4 e2 7d 58 15 41 e8 	vpbroadcastd -0x117bf(%rip),%ymm2        # 31ec <__abi_tag+0x2ef0>
+   149ab:	c4 e2 7d 58 1d ec e7 	vpbroadcastd -0x11814(%rip),%ymm3        # 31a0 <__abi_tag+0x2ea4>
+   149b4:	c4 e2 7d 58 25 53 e8 	vpbroadcastd -0x117ad(%rip),%ymm4        # 3210 <__abi_tag+0x2f14>
+   149bd:	c4 e2 7d 58 2d 2a e8 	vpbroadcastd -0x117d6(%rip),%ymm5        # 31f0 <__abi_tag+0x2ef4>
+   149c6:	c4 e2 7d 58 35 31 e8 	vpbroadcastd -0x117cf(%rip),%ymm6        # 3200 <__abi_tag+0x2f04>
+   149cf:	c4 e2 7d 58 3d d4 e7 	vpbroadcastd -0x1182c(%rip),%ymm7        # 31ac <__abi_tag+0x2eb0>
+   149d8:	c4 62 7d 58 05 03 e8 	vpbroadcastd -0x117fd(%rip),%ymm8        # 31e4 <__abi_tag+0x2ee8>
+   149f0:	c4 62 7d 04 c9       	vpmaddubsw %ymm1,%ymm0,%ymm9
+   149f5:	c4 c1 35 71 f1 08    	vpsllw $0x8,%ymm9,%ymm9
+   149fb:	c5 7d d5 d2          	vpmullw %ymm2,%ymm0,%ymm10
+   149ff:	c5 2d db d3          	vpand  %ymm3,%ymm10,%ymm10
+   14a03:	c4 41 2d eb c9       	vpor   %ymm9,%ymm10,%ymm9
+   14a08:	c5 35 fc d4          	vpaddb %ymm4,%ymm9,%ymm10
+   14a0c:	c5 35 fc dd          	vpaddb %ymm5,%ymm9,%ymm11
+   14a10:	c5 35 fc e6          	vpaddb %ymm6,%ymm9,%ymm12
+   14a14:	c5 35 fc cf          	vpaddb %ymm7,%ymm9,%ymm9
+   14a18:	c4 41 7e 7f 54 06 a0 	vmovdqu %ymm10,-0x60(%r14,%rax,1)
+   14a1f:	c4 41 7e 7f 5c 06 c0 	vmovdqu %ymm11,-0x40(%r14,%rax,1)
+   14a26:	c4 41 7e 7f 64 06 e0 	vmovdqu %ymm12,-0x20(%r14,%rax,1)
+   14a2d:	c4 41 7e 7f 0c 06    	vmovdqu %ymm9,(%r14,%rax,1)
+   14a33:	c5 bd ef c0          	vpxor  %ymm0,%ymm8,%ymm0
+   14a5a:	c5 f9 ef c0          	vpxor  %xmm0,%xmm0,%xmm0
+   14a5e:	c5 fe 7f 84 24 d8 00 	vmovdqu %ymm0,0xd8(%rsp)
+   14a6f:	c5 fe 7f 84 24 f8 00 	vmovdqu %ymm0,0xf8(%rsp)
+   14a80:	c5 fc 10 05 98 e6 fe 	vmovups -0x11968(%rip),%ymm0        # 3120 <__abi_tag+0x2e24>
+   14a88:	c5 fc 11 84 24 b0 00 	vmovups %ymm0,0xb0(%rsp)
+   14ab3:	e8 78 03 01 00       	call   24e30 <_RNvNtCs2r7kMFPtoaN_4sha26sha25611compress256>
+   14ad0:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+   14ad4:	c5 fc 11 84 24 f8 00 	vmovups %ymm0,0xf8(%rsp)
+   14add:	c5 fc 11 84 24 d9 00 	vmovups %ymm0,0xd9(%rsp)
+   14b07:	e8 24 03 01 00       	call   24e30 <_RNvNtCs2r7kMFPtoaN_4sha26sha25611compress256>
+   14b5c:	c5 fe 6f 84 24 b0 00 	vmovdqu 0xb0(%rsp),%ymm0
+   14b65:	c4 e2 7d 00 05 f2 e5 	vpshufb -0x11a0e(%rip),%ymm0,%ymm0        # 3160 <__abi_tag+0x2e64>
+   14b6e:	c5 fe 7f 44 24 10    	vmovdqu %ymm0,0x10(%rsp)
+   14d03:	c5 fd 6f 05 75 e4 fe 	vmovdqa -0x11b8b(%rip),%ymm0        # 3180 <__abi_tag+0x2e84>
+   14d10:	c4 e2 7d 58 0d e3 e4 	vpbroadcastd -0x11b1d(%rip),%ymm1        # 31fc <__abi_tag+0x2f00>
+   14d19:	c4 e2 7d 58 15 ca e4 	vpbroadcastd -0x11b36(%rip),%ymm2        # 31ec <__abi_tag+0x2ef0>
+   14d22:	c4 e2 7d 58 1d 75 e4 	vpbroadcastd -0x11b8b(%rip),%ymm3        # 31a0 <__abi_tag+0x2ea4>

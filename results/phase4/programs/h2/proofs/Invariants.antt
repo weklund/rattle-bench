@@ -1,0 +1,22 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.h2.crate.given use main-given, distance-given
+from Rattle.h2.types use N
+from Rattle.h2.specs use within
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from native.List use length
+from std.Path use ◌≡◌
+
+abbrev pub distance {𝓁} : distance-given {𝓁, _}
+distance = record {
+  loop-j = λ now. (now.j ≤ N + 1) × (length now.prev ≡ N + 1) × ((index : ℕ) → index < now.j → within now.prev index 0);
+  loop-i = λ now. (1 ≤ now.i) × (now.i ≤ N + 1) × (length now.a.now ≡ N) × (length now.b.now ≡ N) × (length now.prev ≡ N + 1) × (length now.cur ≡ N + 1) × ((index : ℕ) → index ≤ N → within now.prev index (now.i - 1));
+  loop-j-2 = λ now. (1 ≤ now.j) × (now.j ≤ N + 1) × (1 ≤ now.i) × (now.i ≤ N) × (length now.b.now ≡ N) × (length now.prev ≡ N + 1) × (length now.cur ≡ N + 1) × ((index : ℕ) → index ≤ N → within now.prev index (now.i - 1)) × ((index : ℕ) → index < now.j → within now.cur index now.i);
+  loop-t = λ now. (now.t ≤ N + 1) × (length now.prev ≡ N + 1) × (length now.cur ≡ N + 1) × ((index : ℕ) → index ≤ N → within now.cur index now.i) × ((index : ℕ) → index < now.t → within now.prev index now.i);
+}
+
+abbrev pub main {𝓁} : main-given {𝓁, _}
+main = record {
+  loop-i = λ now. (now.i ≤ N) × (length now.a ≡ N) × (length now.b ≡ N);
+}

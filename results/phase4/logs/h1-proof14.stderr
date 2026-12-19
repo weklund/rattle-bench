@@ -1,0 +1,53 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> phase4_h1/proofs/Lib.antt:41:26
+   |
+41 | main-loop-i-init known = grind (at_replicate)
+   |                          ^^^^^^^^^^^^^^^^^^^^
+      It did not look into `2 ^ usize_bits`, `usize_bits`, `replicate {0}`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `0 + negative_part item ≤ positive_part item + 0`, at `negative_part item` = `1`, `positive_part item` = `0`, `item` = `negsuc x''`, `known.this-call.lock_limit` = `4294967296`,
+        `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `2 ^ usize_bits` = `18446744073709551616`, `length known.vec!from_zero-a.result` = `65536`, `length known.vec!from_zero-b.result` = `65536`, `length known.vec!from_zero-c.result` = `65536`, `get_elem? known.vec!from_zero-c.result index` = `some item`, and 2 more
+        terms
+      long terms are shown computed here, as a hole's goal is
+      (to paste this, add: from Prim.Native.Nat use ◌+◌, ◌^◌, ◌≤◌; from RattleGenerated.Prelude use usize_bits; from RattleIntegers.Integer use negative_part, negsuc, positive_part; from RattleLanguage.Target use bits64, word_bytes; from native.List use replicate)
+
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> phase4_h1/proofs/Lib.antt:45:3
+   |
+45 |   grind (length-set, get_elem?-set_same, get_elem?-set_other, at_replicate)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `2 ^ this_target.target.are_powers.0`, `2 ^ this_target.target.are_powers.1`, `length_in {𝓁} ℤ known.deref_mut-2.result.new`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `0 + negative_part item ≤ positive_part item + 0`, at `negative_part item` = `1`,
+        `positive_part item` = `0`, `item` = `negsuc x3`, `known.i.result` = `1`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `get_elem? known.deref_mut-2.result.old known.loop-i.i` = `some known.element-value-2.value`, `length_in {𝓁} ℤ known.deref_mut-2.result.new` = `65536`,
+        `length_in {𝓁} ℤ known.deref_mut-2.result.old` = `65536`, `length known.borrow-deref_mut-2.new` = `65536`, `get_elem? known.deref_mut.result.old known.loop-i.i` = `some known.element-value.value`, and 22 more terms
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`
+      (to paste this, add: from Prim.Native.Nat use ◌+◌, ◌^◌, ◌≤◌; from RattleIntegers.Integer use negative_part, negsuc, positive_part; from RattleLanguage.Target use bits64, word_bytes; from RattleTyping.Ranges use length_in)
+
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> phase4_h1/proofs/Lib.antt:48:30
+   |
+48 | main-kernel-requires known = grind (at_replicate)
+   |                              ^^^^^^^^^^^^^^^^^^^^
+      It did not look into `length_in {𝓁} ℤ known.deref_mut-3.result.new`, `length_in {𝓁} ℤ known.deref_mut-3.result.old`, `length_in {𝓁} ℤ known.deref.result.now`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `0 + negative_part item ≤ positive_part item + 0`, at `negative_part item` =
+        `1`, `positive_part item` = `0`, `item` = `negsuc x''`, `length_in {𝓁} ℤ known.deref_mut-3.result.new` = `65536`, `length_in {𝓁} ℤ known.deref_mut-3.result.old` = `65536`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `length_in {𝓁} ℤ known.deref.result.now` = `65536`,
+        `length_in {𝓁} ℤ known.deref-2.result.now` = `65536`, `known.loop-i.i` = `65536`, `length known.loop-i.a` = `65536`, and 12 more terms
+      long terms are shown computed here, as a hole's goal is
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`
+      (to paste this, add: from Prim.Native.Nat use ◌+◌, ◌^◌, ◌≤◌; from RattleIntegers.Integer use negative_part, negsuc, positive_part; from RattleLanguage.Target use bits64, word_bytes; from RattleTyping.Ranges use length_in)
+
+found 3 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 3.221s, Critical Path: 3.05s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,40 @@
+    321a:	c5 fc 10 41 10       	vmovups 0x10(%rcx),%ymm0
+    322a:	c4 e1 f9 6e c9       	vmovq  %rcx,%xmm1
+    322f:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    3233:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3238:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    323c:	c5 fc 11 0c 8b       	vmovups %ymm1,(%rbx,%rcx,4)
+    3245:	c4 c1 f9 6e c8       	vmovq  %r8,%xmm1
+    324a:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    324e:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    3253:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    3257:	c5 fc 11 4c 8b 20    	vmovups %ymm1,0x20(%rbx,%rcx,4)
+    3261:	c4 c1 f9 6e c8       	vmovq  %r8,%xmm1
+    3266:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    326a:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    326f:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    3273:	c5 fc 11 4c 8b 40    	vmovups %ymm1,0x40(%rbx,%rcx,4)
+    327d:	c4 c1 f9 6e c8       	vmovq  %r8,%xmm1
+    3282:	c5 f1 62 c9          	vpunpckldq %xmm1,%xmm1,%xmm1
+    3286:	c4 e2 7d 59 c9       	vpbroadcastq %xmm1,%ymm1
+    328b:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+    328f:	c5 fc 11 4c 8b 60    	vmovups %ymm1,0x60(%rbx,%rcx,4)
+    32a9:	c4 c1 7c 10 48 10    	vmovups 0x10(%r8),%ymm1
+    32af:	c4 e1 f9 6e c1       	vmovq  %rcx,%xmm0
+    32b4:	c5 f9 62 c0          	vpunpckldq %xmm0,%xmm0,%xmm0
+    32b8:	c4 e2 7d 59 c0       	vpbroadcastq %xmm0,%ymm0
+    32bd:	c5 fd fe c1          	vpaddd %ymm1,%ymm0,%ymm0
+    32c1:	c5 fc 11 04 8b       	vmovups %ymm0,(%rbx,%rcx,4)
+    34c3:	c5 fc 10 28          	vmovups (%rax),%ymm5
+    34c7:	c5 fc 10 60 20       	vmovups 0x20(%rax),%ymm4
+    34cc:	c4 a1 7c 10 1c 00    	vmovups (%rax,%r8,1),%ymm3
+    34d2:	c4 a1 7c 10 54 00 20 	vmovups 0x20(%rax,%r8,1),%ymm2
+    34f1:	c5 fc 10 0c 08       	vmovups (%rax,%rcx,1),%ymm1
+    34f6:	c5 fc 10 44 08 20    	vmovups 0x20(%rax,%rcx,1),%ymm0
+    34fc:	c5 fc 11 0c 0b       	vmovups %ymm1,(%rbx,%rcx,1)
+    3501:	c5 fc 11 44 0b 20    	vmovups %ymm0,0x20(%rbx,%rcx,1)
+    3510:	c5 fc 11 2b          	vmovups %ymm5,(%rbx)
+    3514:	c5 fc 11 63 20       	vmovups %ymm4,0x20(%rbx)
+    3519:	c4 a1 7c 11 1c 03    	vmovups %ymm3,(%rbx,%r8,1)
+    351f:	c4 a1 7c 11 54 03 20 	vmovups %ymm2,0x20(%rbx,%r8,1)
+    3893:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0

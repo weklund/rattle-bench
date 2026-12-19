@@ -1,0 +1,12 @@
+173:    32d7:	c4 e2 7d 40 c9       	vpmulld %ymm1,%ymm0,%ymm1
+174:    32dc:	c4 c1 75 fe 0b       	vpaddd (%r11),%ymm1,%ymm1
+176:    32e6:	c4 a2 7d 40 4c 83 20 	vpmulld 0x20(%rbx,%r8,4),%ymm0,%ymm1
+177:    32ed:	c4 c1 75 fe 4b 20    	vpaddd 0x20(%r11),%ymm1,%ymm1
+179:    32f9:	c4 a2 7d 40 4c 83 40 	vpmulld 0x40(%rbx,%r8,4),%ymm0,%ymm1
+180:    3300:	c4 c1 75 fe 4b 40    	vpaddd 0x40(%r11),%ymm1,%ymm1
+182:    330c:	c4 a2 7d 40 4c 83 60 	vpmulld 0x60(%rbx,%r8,4),%ymm0,%ymm1
+183:    3313:	c4 c1 75 fe 4b 60    	vpaddd 0x60(%r11),%ymm1,%ymm1
+185:    331f:	c4 a2 7d 40 8c 83 80 	vpmulld 0x80(%rbx,%r8,4),%ymm0,%ymm1
+187:    3329:	c4 c1 75 fe 8b 80 00 	vpaddd 0x80(%r11),%ymm1,%ymm1
+191:    333b:	c4 a2 7d 40 8c 83 a0 	vpmulld 0xa0(%rbx,%r8,4),%ymm0,%ymm1
+193:    3345:	c4 c1 75 fe 8b a0 00 	vpaddd 0xa0(%r11),%ymm1,%ymm1

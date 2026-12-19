@@ -1,0 +1,38 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: expected type `◌≡◌ {A = List ℤ} (?1 this_target known index below item found differ) (?2 this_target known index below item found differ)`
+   --> phase4_h1/proofs/Lib.antt:132:73
+    |
+132 |               let old_a = subst (λ xs. get_elem? xs index ≡ some item) (sym (get_elem?-set_other known.loop-i.a known.loop-i.i index (pos (known.loop-i.i % 256)) (λ eq. differ (sym eq)))) found_a in
+    |                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      but this has type `get_elem? known.loop-i.a index ≡ get_elem? (set known.loop-i.a known.loop-i.i (pos (known.loop-i.i % 256))) index`
+      the slip may lie here, or in `xs`, which decided the implicit argument {A} of `subst`
+      here `?1` is the implicit argument {x} of `subst` (introduced at 132:27), `?2` is the implicit argument {y} of `subst` (introduced at 132:27)
+
+error: expected type `◌≡◌ {A = List ℤ} (?3 this_target known index below item found differ) (?4 this_target known index below item found differ)`
+   --> phase4_h1/proofs/Lib.antt:144:73
+    |
+144 |               let old_b = subst (λ xs. get_elem? xs index ≡ some item) (sym (get_elem?-set_other known.loop-i.b known.loop-i.i index (pos (known.loop-i.i * 3 % 256)) (λ eq. differ (sym eq)))) found_b in
+    |                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      but this has type `get_elem? known.loop-i.b index ≡ get_elem? (set known.loop-i.b known.loop-i.i (pos (known.loop-i.i * 3 % 256))) index`
+      the slip may lie here, or in `xs`, which decided the implicit argument {A} of `subst`
+      `◌%◌`, `◌*◌` (of `Prim.Native.Nat`) do not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside
+        it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      here `?3` is the implicit argument {x} of `subst` (introduced at 144:27), `?4` is the implicit argument {y} of `subst` (introduced at 144:27)
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.449s, Critical Path: 2.33s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

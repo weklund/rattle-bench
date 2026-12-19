@@ -1,0 +1,48 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: under `only` the hypotheses are just those that the goal binds: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.i.result` = 65537, `known.loop-i.i` = 65536. It read 2 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+   --> phase4_h1/proofs/Lib.antt:119:5
+    |
+119 |   ( omega only (known.i.is, inv.0)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; list the hypothesis that the call needs, or take `only` out
+
+error: this λ has 4 binders, but its type has room for only 2: at `item` the type is `((item : ℤ) → get_elem? known.borrow-deref_mut.new index ≡ some item → pos 0 ≤ℤ item × item ≤ℤ pos 255) × ((item : ℤ) → get_elem? known.borrow-deref_mut-2.new index ≡ some item → pos 0 ≤ℤ item × item ≤ℤ pos 255)`
+   --> phase4_h1/proofs/Lib.antt:123:19
+    |
+123 |   , λ index below item found.
+    |                   ^^^^
+      which is not a function or extension (path) type
+
+error: computed as far as they go, the two types differ only where one has `known.loop-i.a` (expected) and the other has `known.deref.result.now` (found)
+   --> phase4_h1/proofs/Lib.antt:153:77
+    |
+153 |       let found_a = subst (λ xs. get_elem? xs index ≡ some item) (sym a_eq) found in
+    |                                                                             ^^^^^
+      expected type `get_elem? known.loop-i.a index ≡ some item`, but this has type `IsItem ℤ known.deref.result.now index item`
+      `get_elem? known.loop-i.a index` computes no further: `get_elem?` matches on `known.loop-i.a`
+      (to paste this, add: from RattleTyping.Rules.Elements {0} use IsItem)
+
+error: expected type `get_elem? known.loop-i.b index ≡ some item`, but this has type `IsItem ℤ known.deref-2.result.now index item`
+   --> phase4_h1/proofs/Lib.antt:158:77
+    |
+158 |       let found_b = subst (λ xs. get_elem? xs index ≡ some item) (sym b_eq) found in
+    |                                                                             ^^^^^
+      (to paste this, add: from RattleTyping.Rules.Elements {0} use IsItem)
+
+found 4 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.396s, Critical Path: 2.27s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully

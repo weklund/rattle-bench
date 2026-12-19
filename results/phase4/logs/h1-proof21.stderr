@@ -1,0 +1,76 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+Analyzing: target //phase4_h1:h1 (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase4_h1:h1 (0 packages loaded, 0 targets configured).
+[2 / 6] Checking the theorem of //phase4_h1:h1; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase4_h1/BUILD.bazel:3:14: Checking the theorem of //phase4_h1:h1 failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase4_h1:h1) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name h1 --output bazel-out/k8-fastbuild/bin/phase4_h1/h1.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 109 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `row` = 0, `col` = 65536. It read 2 hypotheses about numbers, 2 of them from the fields of hypotheses that are records. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  --> phase4_h1/proofs/Lib.antt:75:69
+   |
+75 |       ( (λ row col _ _ . zeros_at_most items (row * 256 + col) same omega)
+   |                                                                     ^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+      this tactic doesn't see an argument bound as `_`. If it's a hypothesis that the goal needs, name it
+      these don't unfold here, and an `unfolding` line may name them: `replicate`
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `col` = 65536. It read 2 hypotheses about numbers, 2 of them from the fields of hypotheses that are records. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  --> phase4_h1/proofs/Lib.antt:76:49
+   |
+76 |       , (λ col _ . zeros_at_most items col same omega)
+   |                                                 ^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+      this tactic doesn't see an argument bound as `_`. If it's a hypothesis that the goal needs, name it
+      these don't unfold here, and an `unfolding` line may name them: `replicate`
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `col` = 65536. It read 2 hypotheses about numbers, 2 of them from the fields of hypotheses that are records. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  --> phase4_h1/proofs/Lib.antt:77:51
+   |
+77 |       , (λ col _ _ . zeros_at_most items col same omega)
+   |                                                   ^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+      this tactic doesn't see an argument bound as `_`. If it's a hypothesis that the goal needs, name it
+      these don't unfold here, and an `unfolding` line may name them: `replicate`
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `row` = 0, `col` = 65536. It read 2 hypotheses about numbers, 2 of them from the fields of hypotheses that are records. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  --> phase4_h1/proofs/Lib.antt:78:71
+   |
+78 |       , (λ row col _ _ _ . zeros_at_most items (row * 256 + col) same omega)
+   |                                                                       ^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+      this tactic doesn't see an argument bound as `_`. If it's a hypothesis that the goal needs, name it
+      these don't unfold here, and an `unfolding` line may name them: `replicate`
+
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+  --> phase4_h1/proofs/Lib.antt:98:3
+   |
+98 |   grind (length-set, get_elem?-set_same, get_elem?-set_other)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `2 ^ this_target.target.are_powers.0`, `2 ^ this_target.target.are_powers.1`, `length_in {𝓁} ℤ known.deref_mut-2.result.new`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `positive_part (pos 0) + negative_part item ≤ positive_part item + negative_part (pos 0)`
+      at `negative_part item` = `1`, `positive_part item` = `0`, `item` = `negsuc x3`, `known.i.result` = `1`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `get_elem? known.deref_mut-2.result.old known.loop-i.i` = `some known.element-value-2.value`, `length_in {𝓁} ℤ known.deref_mut-2.result.new` = `65536`,
+        `length_in {𝓁} ℤ known.deref_mut-2.result.old` = `65536`, `length known.borrow-deref_mut-2.new` = `65536`, `get_elem? known.deref_mut.result.old known.loop-i.i` = `some known.element-value.value`, and 22 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `replicate`
+      (to paste this, add: from Prim.Native.Nat use ◌^◌; from RattleIntegers.Integer use negative_part, negsuc, positive_part; from RattleLanguage.Target use bits64, word_bytes; from RattleTyping.Ranges use length_in)
+
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+   --> phase4_h1/proofs/Lib.antt:102:3
+    |
+102 |   grind (known.loop-i.invariant)
+    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `length known.loop-i.a`, `length known.loop-i.b`, `length known.vec!from_zero-c.result`, nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `positive_part (pos 0) + negative_part item ≤ positive_part item + negative_part (pos 0)`
+      at `negative_part item` = `1`, `positive_part item` = `0`, `item` = `negsuc x''`, `known.loop-i.i` = `65536`, `length known.loop-i.a` = `65536`, `length known.loop-i.b` = `65536`, `length known.vec!from_zero-c.result` = `65536`, `length known.deref.result.now` = `65536`, `length known.deref-2.result.now` = `65536`, `length known.deref_mut-3.result.old` = `65536`,
+        `length_in {𝓁} ℤ known.deref_mut-3.result.new` = `65536`, `known.target.pointer_size` = `bits64`, and 12 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `replicate`
+      (to paste this, add: from RattleIntegers.Integer use negative_part, negsuc, positive_part; from RattleLanguage.Target use bits64; from RattleTyping.Ranges use length_in)
+
+found 6 errors
+INFO: Found 1 target...
+Target //phase4_h1:h1 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.771s, Critical Path: 2.61s
+INFO: 3 processes: 2 internal, 1 linux-sandbox.
+ERROR: Build did NOT complete successfully
