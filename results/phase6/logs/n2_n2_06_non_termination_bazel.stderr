@@ -1,0 +1,45 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n2_06_non_termination:n2_06_non_termination (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n2_06_non_termination:n2_06_non_termination (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n2_06_non_termination:n2_06_non_termination (1 packages loaded, 4 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase6_audit/n2_06_non_termination/BUILD.bazel:6:14: Checking the theorem of //phase6_audit/n2_06_non_termination:n2_06_non_termination failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase6_audit/n2_06_non_termination:n2_06_non_termination) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name n2_06_non_termination --output bazel-out/k8-fastbuild/bin/phase6_audit/n2_06_non_termination/n2_06_non_termination.theorem --threads 12 ... (remaining 108 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `spin` has goals that proofs/ doesn't answer
+ --> phase6_audit/n2_06_non_termination/src/main.rt:4:1
+  |
+4 | fn spin() -> u8 {
+  | ^
+    given loop : spin-loop → Type κ
+    given loop-measure : spin-loop-measure → ℕ
+      -- spin-loop is { this-call : ThisCall; args : { }; }
+      -- spin-loop-measure is { args : { }; }
+      this-call : ThisCall
+    goal loop-init, line 5 : spin.loop { this-call = this-call; args = args; }
+      loop : { invariant : spin.loop { this-call = this-call; args = args; }; }
+    goal loop-preserved, line 5 : spin.loop { this-call = this-call; args = args; }
+    goal loop-smaller, line 5 : (spin.loop-measure { args = { }; }) < (spin.loop-measure { args = { }; })
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.n2_06_non_termination.crate.given use spin-given
+      abbrev pub spin {𝓁} : spin-given {𝓁, _}
+      spin = record { loop = ..; loop-measure = ..; }
+    answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n2_06_non_termination.crate.needs use spin-loop-init-goal
+      pub spin-loop-init {𝓁} : spin-loop-init-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      spin-loop-init known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //phase6_audit/n2_06_non_termination:n2_06_non_termination failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.456s, Critical Path: 1.28s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

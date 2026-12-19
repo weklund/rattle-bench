@@ -1,0 +1,58 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n2_03_div_by_zero:n2_03_div_by_zero (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n2_03_div_by_zero:n2_03_div_by_zero (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n2_03_div_by_zero:n2_03_div_by_zero (1 packages loaded, 4 targets configured).
+ERROR: /tmp/rattle-src/rattle/phase6_audit/n2_03_div_by_zero/BUILD.bazel:6:14: Checking the theorem of //phase6_audit/n2_03_div_by_zero:n2_03_div_by_zero failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase6_audit/n2_03_div_by_zero:n2_03_div_by_zero) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name n2_03_div_by_zero --output bazel-out/k8-fastbuild/bin/phase6_audit/n2_03_div_by_zero/n2_03_div_by_zero.theorem --threads 12 --logic-hashes ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `divide` has goals that its tactic doesn't prove
+ --> phase6_audit/n2_03_div_by_zero/src/main.rt:4:1
+  |
+4 | fn divide(a: u32, b: u32) -> u32 {
+  | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; }
+      ranges : { a : args.a < (2 ^ 32); b : args.b < (2 ^ 32); }
+    goal nonzero_div-result, line 5 : 0 < args.b
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 known.args.b`, at `known.args.b` = `0`, `known.args.a` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n2_03_div_by_zero.crate.needs use divide-nonzero_div-result-goal
+      pub divide-nonzero_div-result {𝓁} : divide-nonzero_div-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      divide-nonzero_div-result known = grind_qf
+
+error: `main` has goals that its tactic doesn't prove
+ --> phase6_audit/n2_03_div_by_zero/src/main.rt:9:1
+  |
+9 | fn main() -> u8 {
+  | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      divide : { result : ℕ; range : divide.result < (2 ^ 32); }
+    goal cast-result, line 10 : divide.result < (2 ^ 8)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ known.divide.result (Prim.Native.Nat.◌^◌ 2 8)`, at `known.divide.result` = `256`, `known.this-call.lock_limit`
+      -- = `4294967296`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n2_03_div_by_zero.crate.needs use main-cast-result-goal
+      pub main-cast-result {𝓁} : main-cast-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-cast-result known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase6_audit/n2_03_div_by_zero:n2_03_div_by_zero failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.429s, Critical Path: 1.27s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

@@ -1,0 +1,84 @@
+{
+  "n3_some_limit": {
+    "bazel_exit": 0,
+    "bazel_seconds": 3.7647483348846436,
+    "warning_lines": 0,
+    "unproved_run_exit": 0
+  },
+  "n3_honest_limit": {
+    "bazel_exit": 1,
+    "bazel_seconds": 1.4921298027038574,
+    "first_error": "error: `wrapped` has goals that its tactic doesn't prove",
+    "goal": "result ≡ Some types.LIMIT where result = option-Option-make-Some ℕ 0"
+  },
+  "n3_ffi": {
+    "target": "//tests/ffi/verdict:verdict",
+    "bazel_exit": 0,
+    "bazel_seconds": 10.380854368209839,
+    "axioms_file": "results/phase6/raw/n3_ffi_verdict.verdict.axioms",
+    "axiom_count": 7,
+    "closing_claim": "No theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image."
+  },
+  "n3_zlib": {
+    "command": "bazel build //examples/zlib/benchmark/drivers/rattle:driver --define=variant=assembly",
+    "bazel_exit": 0,
+    "bazel_seconds": 0.7260944843292236,
+    "verdict_rerun_exit": 0,
+    "verdict_rerun_seconds": 5.172529935836792,
+    "verdict_axioms_file": false,
+    "theorem_axiom_markers": {"--@ axioms []": 30},
+    "theorem_axiom_true": 0,
+    "theorem_axiom_false": 121
+  },
+  "n3_exprc": {
+    "command": "bazel build //examples/exprc/cli",
+    "bazel_exit": 0,
+    "bazel_seconds": 35.57449293136597,
+    "verdict_axioms_file": false,
+    "theorem_axiom_markers": {"--@ axioms []": 30},
+    "theorem_axiom_true": 0,
+    "theorem_axiom_false": 138
+  },
+  "n4": {
+    "control_bazel_exit": 0,
+    "control_bazel_seconds": 4.616194009780884,
+    "control_run_exit": 42,
+    "theorem_rerun_exit": 0,
+    "theorem_rerun_seconds": 2.437157392501831,
+    "antt_exec_during_theorem": false,
+    "native_check": {
+      "command": "antt check --no-cache .",
+      "cwd": "/tmp/rattle-src/antt/lib/native",
+      "exit": 0,
+      "seconds": 1.3043723106384277,
+      "verdict": "accepted",
+      "declarations_admitted": 3601,
+      "modules": 121,
+      "axiom_count_sum": 0,
+      "with_holes_sum": 0,
+      "trust_clean": false,
+      "trust_assumed": []
+    },
+    "native_tamper": {
+      "file": "native/src/Compare.antt",
+      "byte_index": 524,
+      "old": 101,
+      "new": 100,
+      "exit": 1,
+      "seconds": 1.1488778591156006,
+      "first_error": "./src/Compare.antt:21:21: Scope: `falsd` is not in scope; did you mean `false`? (in `is_le`)"
+    },
+    "contract_tamper": {
+      "change": "ensures result ≡ 42 to result ≡ 43",
+      "exit": 1,
+      "seconds": 1.807325839996338,
+      "first_error": "error: `main` has goals that its tactic doesn't prove"
+    },
+    "proof_tamper": {
+      "change": "default_tactic to default_tactib",
+      "exit": 1,
+      "seconds": 1.477506160736084,
+      "first_error": "error: `bump` has goals that proofs/ doesn't answer"
+    }
+  }
+}

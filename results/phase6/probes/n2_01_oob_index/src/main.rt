@@ -1,0 +1,7 @@
+#![targets("x86_64-linux")]
+
+#[total]
+fn main() -> u8 {
+    let values = [1u8, 2, 3];
+    values[9]
+}

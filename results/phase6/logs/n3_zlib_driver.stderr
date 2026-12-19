@@ -1,0 +1,14 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --define has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (1 packages loaded, 0 targets configured)
+Analyzing: target //examples/zlib/benchmark/drivers/rattle:driver (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //examples/zlib/benchmark/drivers/rattle:driver (11 packages loaded, 1648 targets configured).
+INFO: Found 1 target...
+Target //examples/zlib/benchmark/drivers/rattle:driver up-to-date:
+  bazel-bin/examples/zlib/benchmark/drivers/rattle/driver
+INFO: Elapsed time: 0.706s, Critical Path: 0.10s
+INFO: 1 process: 118 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action

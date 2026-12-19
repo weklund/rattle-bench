@@ -1,0 +1,9 @@
+# Copyright 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+load("//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "n2_02_signed_overflow",
+    deps = ["//library/std"],
+)

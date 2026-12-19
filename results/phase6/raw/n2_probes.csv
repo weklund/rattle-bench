@@ -1,0 +1,9 @@
+probe,bazel_exit,bazel_seconds,bazel_first_error,unproved_build_exit,unproved_run_exit,unproved_run_signal,unproved_run_timed_out
+n2_01_oob_index,1,1.699,error: `main` has goals that its tactic doesn't prove,0,50,None,False
+n2_02_signed_overflow,1,1.630,error: `main` has goals that its tactic doesn't prove,0,0,None,False
+n2_03_div_by_zero,1,1.441,error: `divide` has goals that its tactic doesn't prove,0,-8,SIGFPE,False
+n2_04_false_ensures,1,1.589,error: `bump` has goals that its tactic doesn't prove,0,1,None,False
+n2_05_proof_hole,1,1.689,error: this hole needs `needs.bump-needs {𝓁}`,0,42,None,False
+n2_06_non_termination,1,1.471,error: `spin` has goals that proofs/ doesn't answer,0,None,None,True
+n2_07_unsafe_raw_ptr,1,1.727,error: no proof can be generated yet for a cast from a number to a pointer; or of a function pointer,0,-11,SIGSEGV,False
+n2_08_broken_caller_requires,1,1.640,error: `main` has goals that its tactic doesn't prove,0,2,None,False

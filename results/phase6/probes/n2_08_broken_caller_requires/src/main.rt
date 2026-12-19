@@ -1,0 +1,13 @@
+#![targets("x86_64-linux")]
+
+#[total]
+fn need(x: u8) -> u8
+    requires { x ≡ 1 }
+{
+    x
+}
+
+#[total]
+fn main() -> u8 {
+    need(2)
+}

@@ -1,0 +1,59 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //phase6_audit/n4_ok:n4_ok (1 packages loaded, 0 targets configured)
+Analyzing: target //phase6_audit/n4_ok:n4_ok (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //phase6_audit/n4_ok:n4_ok (1 packages loaded, 3 targets configured).
+[6 / 10] Checking the theorem of //phase6_audit/n4_ok:n4_ok; 1s linux-sandbox
+ERROR: /tmp/rattle-src/rattle/phase6_audit/n4_ok/BUILD.bazel:6:14: Checking the theorem of //phase6_audit/n4_ok:n4_ok failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //phase6_audit/n4_ok:n4_ok) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name n4_ok --output bazel-out/k8-fastbuild/bin/phase6_audit/n4_ok/n4_ok.theorem --threads 12 --logic-hashes ... (remaining 105 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `bump` has goals that proofs/ doesn't answer
+ --> phase6_audit/n4_ok/src/main.rt:4:1
+  |
+4 | fn bump(x: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { x : ℕ; }
+      requires : ⟦x < 255⟧ where x = args.x
+      ranges : { x : args.x < (2 ^ 8); }
+    goal overflow_add-result, line 8 : (args.x + 1) < (2 ^ 8)
+    goal returns, line 8 : ⟦result ≡ x + 1⟧ where x = args.x, result = args.x + 1
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n4_ok.crate.needs use bump-overflow_add-result-goal
+      pub bump-overflow_add-result {𝓁} : bump-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      bump-overflow_add-result known = grind_qf
+
+error: `main` has goals that proofs/ doesn't answer
+  --> phase6_audit/n4_ok/src/main.rt:12:1
+   |
+12 | fn main() -> u8
+   | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+    goal bump-requires, line 15 : ⟦x < 255⟧ where x = 41
+      bump : { result : ℕ; ensures : { value : ⟦result ≡ x + 1⟧ where x = 41, result = bump.result; }; range : bump.result < (2 ^ 8); }
+    goal returns, line 15 : ⟦result ≡ 42⟧ where result = bump.result
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n4_ok.crate.needs use main-bump-requires-goal
+      pub main-bump-requires {𝓁} : main-bump-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-bump-requires known = grind_qf
+
+found 2 errors
+INFO: Found 1 target...
+Target //phase6_audit/n4_ok:n4_ok failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 2.257s, Critical Path: 1.86s
+INFO: 7 processes: 5 internal, 2 linux-sandbox.
+ERROR: Build did NOT complete successfully

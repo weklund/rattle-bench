@@ -1,0 +1,1 @@
+bazel build //phase6_audit/n2_06_non_termination:n2_06_non_termination
