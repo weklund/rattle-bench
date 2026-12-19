@@ -1,0 +1,1847 @@
+   Compiling zlib-rs v0.6.8
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:2:82
+  |
+2 |     __m512i, _mm256_add_epi32, _mm256_castsi256_si128, _mm256_extracti128_si256, _mm512_add_epi32,
+  |                                                                                  ^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:3:5
+  |
+3 |     _mm512_castsi512_si256, _mm512_extracti64x4_epi64, _mm512_loadu_si512, _mm512_madd_epi16,
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:3:29
+  |
+3 |     _mm512_castsi512_si256, _mm512_extracti64x4_epi64, _mm512_loadu_si512, _mm512_madd_epi16,
+  |                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:3:56
+  |
+3 |     _mm512_castsi512_si256, _mm512_extracti64x4_epi64, _mm512_loadu_si512, _mm512_madd_epi16,
+  |                                                        ^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:3:76
+  |
+3 |     _mm512_castsi512_si256, _mm512_extracti64x4_epi64, _mm512_loadu_si512, _mm512_madd_epi16,
+  |                                                                            ^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:4:5
+  |
+4 |     _mm512_maddubs_epi16, _mm512_permutexvar_epi32, _mm512_sad_epu8, _mm512_set1_epi16,
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:4:27
+  |
+4 |     _mm512_maddubs_epi16, _mm512_permutexvar_epi32, _mm512_sad_epu8, _mm512_set1_epi16,
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:4:53
+  |
+4 |     _mm512_maddubs_epi16, _mm512_permutexvar_epi32, _mm512_sad_epu8, _mm512_set1_epi16,
+  |                                                     ^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:4:70
+  |
+4 |     _mm512_maddubs_epi16, _mm512_permutexvar_epi32, _mm512_sad_epu8, _mm512_set1_epi16,
+  |                                                                      ^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:5:5
+  |
+5 |     _mm512_setr_epi32, _mm512_setzero_si512, _mm512_slli_epi32, _mm512_zextsi128_si512,
+  |     ^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:5:24
+  |
+5 |     _mm512_setr_epi32, _mm512_setzero_si512, _mm512_slli_epi32, _mm512_zextsi128_si512,
+  |                        ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:5:46
+  |
+5 |     _mm512_setr_epi32, _mm512_setzero_si512, _mm512_slli_epi32, _mm512_zextsi128_si512,
+  |                                              ^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:5:65
+  |
+5 |     _mm512_setr_epi32, _mm512_setzero_si512, _mm512_slli_epi32, _mm512_zextsi128_si512,
+  |                                                                 ^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:43:29
+   |
+43 |     let prod_i16: __m512i = _mm512_maddubs_epi16(a, b);
+   |                             ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:45:29
+   |
+45 |     let ones_i16: __m512i = _mm512_set1_epi16(1);
+   |                             ^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:46:28
+   |
+46 |     let sum_i32: __m512i = _mm512_madd_epi16(prod_i16, ones_i16);
+   |                            ^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:49:5
+   |
+49 |     _mm512_add_epi32(acc, sum_i32)
+   |     ^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:76:24
+   |
+76 |             let zero = _mm512_setzero_si512();
+   |                        ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:81:23
+   |
+81 |                 vs1 = _mm512_zextsi128_si512(_mm_cvtsi32_si128(adler0 as i32));
+   |                       ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:82:23
+   |
+82 |                 vs2 = _mm512_zextsi128_si512(_mm_cvtsi32_si128(adler1 as i32));
+   |                       ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:86:31
+   |
+86 |                 let mut vs3 = _mm512_setzero_si512();
+   |                               ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:88:33
+   |
+88 |                 let mut vs2_1 = _mm512_setzero_si512();
+   |                                 ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:94:29
+   |
+94 |                     vbuf1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                             ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:99:35
+   |
+99 |                     let vs1_sad = _mm512_sad_epu8(vbuf1, zero);
+   |                                   ^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:100:27
+    |
+100 |                     vs1 = _mm512_add_epi32(vs1, vs1_sad);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:101:27
+    |
+101 |                     vs3 = _mm512_add_epi32(vs3, vs1_0);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:112:29
+    |
+112 |                     vbuf0 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+    |                             ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:113:29
+    |
+113 |                     vbuf1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(1));
+    |                             ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:117:39
+    |
+117 |                     let mut vs1_sad = _mm512_sad_epu8(vbuf0, zero);
+    |                                       ^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:118:27
+    |
+118 |                     vs1 = _mm512_add_epi32(vs1, vs1_sad);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:119:27
+    |
+119 |                     vs3 = _mm512_add_epi32(vs3, vs1_0);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:124:27
+    |
+124 |                     vs3 = _mm512_add_epi32(vs3, vs1);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:125:31
+    |
+125 |                     vs1_sad = _mm512_sad_epu8(vbuf1, zero);
+    |                               ^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:126:27
+    |
+126 |                     vs1 = _mm512_add_epi32(vs1, vs1_sad);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+130 | |     /// that the decompressor can get all input data available so far.  (In
+131 | |     /// particular avail_in is zero after the call if enough output space has been
+    | |_______________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:132:23
+    |
+132 |                 vs2 = _mm512_add_epi32(vs2, vs3);
+    |                       ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:133:23
+    |
+133 |                 vs2 = _mm512_add_epi32(vs2, vs2_1);
+    |                       ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+153 | |     ///
+154 | |     /// `Finish` can be used in the first deflate call after deflateInit if all the
+    | |_________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+154 | |     /// `Finish` can be used in the first deflate call after deflateInit if all the
+155 | |     /// compression is to be done in a single step.  In order to complete in one
+    | |_________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:176:13
+    |
+176 |             _mm512_setr_epi32(0, 2, 4, 6, 8, 10, 12, 14, 1, 1, 1, 1, 1, 1, 1, 1);
+    |             ^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:178:24
+    |
+178 |         let non_zero = _mm512_permutexvar_epi32(perm_vec, x);
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:181:28
+    |
+181 |         let non_zero_avx = _mm512_castsi512_si256(non_zero);
+    |                            ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:2:14
+  |
+2 |     __m512i, _mm512_add_epi32, _mm512_dpbusd_epi32, _mm512_loadu_si512, _mm512_sad_epu8,
+  |              ^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:2:32
+  |
+2 |     __m512i, _mm512_add_epi32, _mm512_dpbusd_epi32, _mm512_loadu_si512, _mm512_sad_epu8,
+  |                                ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:2:53
+  |
+2 |     __m512i, _mm512_add_epi32, _mm512_dpbusd_epi32, _mm512_loadu_si512, _mm512_sad_epu8,
+  |                                                     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:2:73
+  |
+2 |     __m512i, _mm512_add_epi32, _mm512_dpbusd_epi32, _mm512_loadu_si512, _mm512_sad_epu8,
+  |                                                                         ^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:3:5
+  |
+3 |     _mm512_setzero_si512, _mm512_slli_epi32, _mm512_zextsi128_si512, _mm_cvtsi32_si128,
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:3:27
+  |
+3 |     _mm512_setzero_si512, _mm512_slli_epi32, _mm512_zextsi128_si512, _mm_cvtsi32_si128,
+  |                           ^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:3:46
+  |
+3 |     _mm512_setzero_si512, _mm512_slli_epi32, _mm512_zextsi128_si512, _mm_cvtsi32_si128,
+  |                                              ^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:58:24
+   |
+58 |             let zero = _mm512_setzero_si512();
+   |                        ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:63:23
+   |
+63 |                 vs1 = _mm512_zextsi128_si512(_mm_cvtsi32_si128(adler0 as i32));
+   |                       ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:64:23
+   |
+64 |                 vs2 = _mm512_zextsi128_si512(_mm_cvtsi32_si128(adler1 as i32));
+   |                       ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:68:31
+   |
+68 |                 let mut vs3 = _mm512_setzero_si512();
+   |                               ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:70:33
+   |
+70 |                 let mut vs2_1 = _mm512_setzero_si512();
+   |                                 ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:76:29
+   |
+76 |                     vbuf1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                             ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:81:35
+   |
+81 |                     let vs1_sad = _mm512_sad_epu8(vbuf1, zero);
+   |                                   ^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:82:27
+   |
+82 |                     vs1 = _mm512_add_epi32(vs1, vs1_sad);
+   |                           ^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:83:27
+   |
+83 |                     vs3 = _mm512_add_epi32(vs3, vs1_0);
+   |                           ^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:84:27
+   |
+84 |                     vs2 = _mm512_dpbusd_epi32(vs2, vbuf1, dot2v);
+   |                           ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:94:29
+   |
+94 |                     vbuf0 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                             ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:95:29
+   |
+95 |                     vbuf1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(1));
+   |                             ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:99:39
+   |
+99 |                     let mut vs1_sad = _mm512_sad_epu8(vbuf0, zero);
+   |                                       ^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:100:27
+    |
+100 |                     vs1 = _mm512_add_epi32(vs1, vs1_sad);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:101:27
+    |
+101 |                     vs3 = _mm512_add_epi32(vs3, vs1_0);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:104:27
+    |
+104 |                     vs2 = _mm512_dpbusd_epi32(vs2, vbuf0, dot2v);
+    |                           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:106:27
+    |
+106 |                     vs3 = _mm512_add_epi32(vs3, vs1);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:107:31
+    |
+107 |                     vs1_sad = _mm512_sad_epu8(vbuf1, zero);
+    |                               ^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:108:27
+    |
+108 |                     vs1 = _mm512_add_epi32(vs1, vs1_sad);
+    |                           ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:109:29
+    |
+109 |                     vs2_1 = _mm512_dpbusd_epi32(vs2_1, vbuf1, dot2v);
+    |                             ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+112 | | #[cfg_attr(feature = "__internal-fuzz", derive(arbitrary::Arbitrary))]
+113 | | pub enum DeflateFlush {
+    | |_______________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:114:23
+    |
+114 |                 vs2 = _mm512_add_epi32(vs2, vs3);
+    |                       ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:115:23
+    |
+115 |                 vs2 = _mm512_add_epi32(vs2, vs2_1);
+    |                       ^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:3:14
+  |
+3 |     __m512i, _mm512_clmulepi64_epi128, _mm512_extracti32x4_epi32, _mm512_inserti32x4,
+  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:3:40
+  |
+3 |     __m512i, _mm512_clmulepi64_epi128, _mm512_extracti32x4_epi32, _mm512_inserti32x4,
+  |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:3:67
+  |
+3 |     __m512i, _mm512_clmulepi64_epi128, _mm512_extracti32x4_epi32, _mm512_inserti32x4,
+  |                                                                   ^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:4:5
+  |
+4 |     _mm512_loadu_si512, _mm512_set4_epi32, _mm512_setzero_si512, _mm512_storeu_si512,
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:4:25
+  |
+4 |     _mm512_loadu_si512, _mm512_set4_epi32, _mm512_setzero_si512, _mm512_storeu_si512,
+  |                         ^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:4:44
+  |
+4 |     _mm512_loadu_si512, _mm512_set4_epi32, _mm512_setzero_si512, _mm512_storeu_si512,
+  |                                            ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:4:66
+  |
+4 |     _mm512_loadu_si512, _mm512_set4_epi32, _mm512_setzero_si512, _mm512_storeu_si512,
+  |                                                                  ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:5:5
+  |
+5 |     _mm512_ternarylogic_epi32, _mm512_xor_si512, _mm512_zextsi128_si512, _mm_cvtsi32_si128,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:5:32
+  |
+5 |     _mm512_ternarylogic_epi32, _mm512_xor_si512, _mm512_zextsi128_si512, _mm_cvtsi32_si128,
+  |                                ^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:5:50
+  |
+5 |     _mm512_ternarylogic_epi32, _mm512_xor_si512, _mm512_zextsi128_si512, _mm_cvtsi32_si128,
+  |                                                  ^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:41:17
+   |
+41 |                 _mm512_set4_epi32(0x00000001, 0x54442bd4, 0x00000001, 0xc6e41596u32 as i32);
+   |                 ^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:42:30
+   |
+42 |             let zmm_fold16 = _mm512_set4_epi32(0x00000001, 0x1542778a, 0x00000001, 0x322d1430);
+   |                              ^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:45:28
+   |
+45 |             let zmm_crc0 = _mm512_setzero_si512();
+   |                            ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:46:30
+   |
+46 |             let mut zmm_t0 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:50:35
+   |
+50 |                 let zmm_initial = _mm512_zextsi128_si512(xmm_initial);
+   |                                   ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:51:26
+   |
+51 |                 zmm_t0 = _mm512_xor_si512(zmm_t0, zmm_initial);
+   |                          ^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:55:32
+   |
+55 |             let mut zmm_crc1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(1));
+   |                                ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:56:32
+   |
+56 |             let mut zmm_crc2 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(2));
+   |                                ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:57:32
+   |
+57 |             let mut zmm_crc3 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(3));
+   |                                ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+61 | |             eprint!($($arg)*)
+62 | |         }
+   | |_________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+62 | |         }
+63 | |     };
+   | |_________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+63 | |     };
+64 | | }
+   | |_________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+64 | | }
+65 | | pub(crate) use trace;
+   | |_________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+65 | | pub(crate) use trace;
+66 | |
+   | |_________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+66 | |
+67 | | macro_rules! cfg_select {
+   | |_______________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+67 | | macro_rules! cfg_select {
+68 | |     ({ $($tt:tt)* }) => {{
+   | |________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:71:17
+   |
+71 |                 _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>(), zmm_t0);
+   |                 ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:72:17
+   |
+72 |                 _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(1), zmm_crc1);
+   |                 ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:73:17
+   |
+73 |                 _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(2), zmm_crc2);
+   |                 ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:74:17
+   |
+74 |                 _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(3), zmm_crc3);
+   |                 ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:82:30
+   |
+82 |                 let zmm_t0 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:83:30
+   |
+83 |                 let zmm_t1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(1));
+   |                              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:84:30
+   |
+84 |                 let zmm_t2 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(2));
+   |                              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:85:30
+   |
+85 |                 let zmm_t3 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(3));
+   |                              ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+86 | | use cfg_select;
+87 | |
+   | |_________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+87 | |
+88 | | /// Maximum size of the dynamic table.  The maximum number of code structures is
+   | |_________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+88 | | /// Maximum size of the dynamic table.  The maximum number of code structures is
+89 | | /// 1924, which is the sum of 1332 for literal/length codes and 592 for distance
+   | |_________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+89 | | /// 1924, which is the sum of 1332 for literal/length codes and 592 for distance
+90 | | /// codes.  These values were found by exhaustive searches using the program
+   | |_________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+91 | | /// examples/enough.c found in the zlib distributions.  The arguments to that
+92 | | /// program are the number of symbols, the initial root table size, and the
+   | |___________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+92 | | /// program are the number of symbols, the initial root table size, and the
+93 | | /// maximum bit length of a code.  "enough 286 10 15" for literal/length codes
+   | |___________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+93 | | /// maximum bit length of a code.  "enough 286 10 15" for literal/length codes
+94 | | /// returns 1332, and "enough 30 9 15" for distance codes returns 592.
+   | |___________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+94 | | /// returns 1332, and "enough 30 9 15" for distance codes returns 592.
+95 | | /// The initial root table size (10 or 9) is found in the fifth argument of the
+   | |___________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+96 | | /// inflate_table() calls in inflate.c and infback.c.  If the root table size is
+97 | | /// changed, then these maximum sizes would be need to be recalculated and
+   | |____________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+97 | | /// changed, then these maximum sizes would be need to be recalculated and
+98 | | /// updated.
+   | |____________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+   |
+1  | / #![doc = core::include_str!("../README.md")]
+2  | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3  | | #![cfg_attr(
+4  | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...  |
+98 | | /// updated.
+99 | | #[allow(unused)]
+   | |____________________________________________________^
+   |
+   = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+99  | | #[allow(unused)]
+100 | | pub(crate) const ENOUGH: usize = ENOUGH_LENS + ENOUGH_DISTS;
+    | |____________________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:103:21
+    |
+103 |                     _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>(), zmm_t0);
+    |                     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:104:21
+    |
+104 |                     _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(1), zmm_t1);
+    |                     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:105:21
+    |
+105 |                     _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(2), zmm_t2);
+    |                     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:106:21
+    |
+106 |                     _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(3), zmm_t3);
+    |                     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+113 | | pub enum DeflateFlush {
+114 | |     #[default]
+    | |_________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+114 | |     #[default]
+115 | |     /// if flush is set to `NoFlush`, that allows deflate to decide how much data
+    | |_______________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+115 | |     /// if flush is set to `NoFlush`, that allows deflate to decide how much data
+116 | |     /// to accumulate before producing output, in order to maximize compression.
+    | |________________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+117 | |     NoFlush = 0,
+118 | |
+    | |_________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+118 | |
+119 | |     /// If flush is set to `PartialFlush`, all pending output is flushed to the
+    | |_______________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+119 | |     /// If flush is set to `PartialFlush`, all pending output is flushed to the
+120 | |     /// output buffer, but the output is not aligned to a byte boundary.  All of the
+    | |________________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+121 | |     /// input data so far will be available to the decompressor, as for Z_SYNC_FLUSH.
+122 | |     /// This completes the current deflate block and follows it with an empty fixed
+    | |_________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+122 | |     /// This completes the current deflate block and follows it with an empty fixed
+123 | |     /// codes block that is 10 bits long.  This assures that enough bytes are output
+    | |_______________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+123 | |     /// codes block that is 10 bits long.  This assures that enough bytes are output
+124 | |     /// in order for the decompressor to finish the block before the empty fixed
+    | |________________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+126 | |     PartialFlush = 1,
+127 | |
+    | |_________________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+127 | |
+128 | |     /// If the parameter flush is set to `SyncFlush`, all pending output is
+    | |_________________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+128 | |     /// If the parameter flush is set to `SyncFlush`, all pending output is
+129 | |     /// flushed to the output buffer and the output is aligned on a byte boundary, so
+    | |_________________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/lib.rs:1:1
+    |
+1   | / #![doc = core::include_str!("../README.md")]
+2   | | #![cfg_attr(not(any(test, feature = "rust-allocator")), no_std)]
+3   | | #![cfg_attr(
+4   | |     all(any(miri, feature = "lsx"), target_arch = "loongarch64"),
+...   |
+129 | |     /// flushed to the output buffer and the output is aligned on a byte boundary, so
+130 | |     /// that the decompressor can get all input data available so far.  (In
+    | |_________________________________________________^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:288:9
+    |
+288 |         _mm512_cmpeq_epu8_mask, _mm512_loadu_si512, _mm_cmpeq_epu8_mask, _mm_loadu_si128,
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:288:33
+    |
+288 |         _mm512_cmpeq_epu8_mask, _mm512_loadu_si512, _mm_cmpeq_epu8_mask, _mm_loadu_si128,
+    |                                 ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:288:53
+    |
+288 |         _mm512_cmpeq_epu8_mask, _mm512_loadu_si512, _mm_cmpeq_epu8_mask, _mm_loadu_si128,
+    |                                                     ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:306:36
+    |
+306 |             let mask_0 = u32::from(_mm_cmpeq_epu8_mask(xmm_src0_0, xmm_src1_0)); // zero-extended to use __builtin_ctz
+    |                                    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:314:30
+    |
+314 |             let zmm_src0_1 = _mm512_loadu_si512(src0[16..].as_ptr().cast());
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:315:30
+    |
+315 |             let zmm_src1_1 = _mm512_loadu_si512(src1[16..].as_ptr().cast());
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:316:26
+    |
+316 |             let mask_1 = _mm512_cmpeq_epu8_mask(zmm_src0_1, zmm_src1_1);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:323:30
+    |
+323 |             let zmm_src0_2 = _mm512_loadu_si512(src0[80..].as_ptr().cast());
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:324:30
+    |
+324 |             let zmm_src1_2 = _mm512_loadu_si512(src1[80..].as_ptr().cast());
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:325:26
+    |
+325 |             let mask_2 = _mm512_cmpeq_epu8_mask(zmm_src0_2, zmm_src1_2);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:332:30
+    |
+332 |             let zmm_src0_3 = _mm512_loadu_si512(src0[144..].as_ptr().cast());
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:333:30
+    |
+333 |             let zmm_src1_3 = _mm512_loadu_si512(src1[144..].as_ptr().cast());
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:334:26
+    |
+334 |             let mask_3 = _mm512_cmpeq_epu8_mask(zmm_src0_3, zmm_src1_3);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:341:30
+    |
+341 |             let zmm_src0_4 = _mm512_loadu_si512(src0[192..].as_ptr().cast());
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:342:30
+    |
+342 |             let zmm_src1_4 = _mm512_loadu_si512(src1[192..].as_ptr().cast());
+    |                              ^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: use of unstable library feature 'stdarch_x86_avx512'
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:343:26
+    |
+343 |             let mask_4 = _mm512_cmpeq_epu8_mask(zmm_src0_4, zmm_src1_4);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #111137 <https://github.com/rust-lang/rust/issues/111137> for more information
+
+error[E0658]: the target feature `avx512f` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:40:18
+   |
+40 | #[target_feature(enable = "avx512f")]
+   |                  ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `avx512bw` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:41:18
+   |
+41 | #[target_feature(enable = "avx512bw")]
+   |                  ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `avx512f` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:52:18
+   |
+52 | #[target_feature(enable = "avx512f")]
+   |                  ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `avx512bw` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:53:18
+   |
+53 | #[target_feature(enable = "avx512bw")]
+   |                  ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:34:1
+   |
+34 | #[target_feature(enable = "avx512bw")]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+35 | #[target_feature(enable = "avx512vnni")]
+36 | pub(super) fn adler32_avx512_vnni(mut adler: u32, mut src: &[u8]) -> u32 {
+   | ------------------------------------------------------------------------ not an `unsafe` function
+   |
+   = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: the target feature `avx512bw` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:34:18
+   |
+34 | #[target_feature(enable = "avx512bw")]
+   |                  ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: `#[target_feature(..)]` can only be applied to `unsafe` functions
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:35:1
+   |
+35 | #[target_feature(enable = "avx512vnni")]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+36 | pub(super) fn adler32_avx512_vnni(mut adler: u32, mut src: &[u8]) -> u32 {
+   | ------------------------------------------------------------------------ not an `unsafe` function
+   |
+   = note: see issue #69098 <https://github.com/rust-lang/rust/issues/69098> for more information
+
+error[E0658]: the target feature `avx512vnni` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:35:18
+   |
+35 | #[target_feature(enable = "avx512vnni")]
+   |                  ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `vpclmulqdq` is currently unstable
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:9:22
+  |
+9 |     #[target_feature(enable = "vpclmulqdq", enable = "avx512f")]
+  |                      ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `avx512f` is currently unstable
+ --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:9:45
+  |
+9 |     #[target_feature(enable = "vpclmulqdq", enable = "avx512f")]
+  |                                             ^^^^^^^^^^^^^^^^^^
+  |
+  = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `vpclmulqdq` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:19:22
+   |
+19 |     #[target_feature(enable = "vpclmulqdq", enable = "avx512f")]
+   |                      ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `avx512f` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:19:45
+   |
+19 |     #[target_feature(enable = "vpclmulqdq", enable = "avx512f")]
+   |                                             ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `vpclmulqdq` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:29:22
+   |
+29 |     #[target_feature(enable = "vpclmulqdq", enable = "avx512f")]
+   |                      ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `avx512f` is currently unstable
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:29:45
+   |
+29 |     #[target_feature(enable = "vpclmulqdq", enable = "avx512f")]
+   |                                             ^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `avx512vl` is currently unstable
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:294:22
+    |
+294 |     #[target_feature(enable = "avx512vl")]
+    |                      ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0658]: the target feature `avx512bw` is currently unstable
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/deflate/compare256.rs:295:22
+    |
+295 |     #[target_feature(enable = "avx512bw")]
+    |                      ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #44839 <https://github.com/rust-lang/rust/issues/44839> for more information
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:94:48
+   |
+94 |                     vbuf1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                             ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                             |
+   |                             arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:112:48
+    |
+112 |                     vbuf0 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+    |                             ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const i32`
+               found raw pointer `*const __m512i`
+note: function defined here
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512.rs:113:48
+    |
+113 |                     vbuf1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(1));
+    |                             ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*const i32`
+               found raw pointer `*const __m512i`
+note: function defined here
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:76:48
+   |
+76 |                     vbuf1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                             ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                             |
+   |                             arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:94:48
+   |
+94 |                     vbuf0 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                             ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                             |
+   |                             arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/adler32/avx512_vnni.rs:95:48
+   |
+95 |                     vbuf1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(1));
+   |                             ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                             |
+   |                             arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:46:49
+   |
+46 |             let mut zmm_t0 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                              ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                              |
+   |                              arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:55:51
+   |
+55 |             let mut zmm_crc1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(1));
+   |                                ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                                |
+   |                                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:56:51
+   |
+56 |             let mut zmm_crc2 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(2));
+   |                                ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                                |
+   |                                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:57:51
+   |
+57 |             let mut zmm_crc3 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(3));
+   |                                ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                                |
+   |                                arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:71:37
+   |
+71 |                 _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>(), zmm_t0);
+   |                 ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut i32`, found `*mut __m512i`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut i32`
+              found raw pointer `*mut __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33741:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:72:37
+   |
+72 |                 _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(1), zmm_crc1);
+   |                 ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut i32`, found `*mut __m512i`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut i32`
+              found raw pointer `*mut __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33741:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:73:37
+   |
+73 |                 _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(2), zmm_crc2);
+   |                 ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut i32`, found `*mut __m512i`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut i32`
+              found raw pointer `*mut __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33741:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:74:37
+   |
+74 |                 _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(3), zmm_crc3);
+   |                 ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut i32`, found `*mut __m512i`
+   |                 |
+   |                 arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*mut i32`
+              found raw pointer `*mut __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33741:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:82:49
+   |
+82 |                 let zmm_t0 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>());
+   |                              ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                              |
+   |                              arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:83:49
+   |
+83 |                 let zmm_t1 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(1));
+   |                              ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                              |
+   |                              arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:84:49
+   |
+84 |                 let zmm_t2 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(2));
+   |                              ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                              |
+   |                              arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+  --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:85:49
+   |
+85 |                 let zmm_t3 = _mm512_loadu_si512(src.as_ptr().cast::<__m512i>().add(3));
+   |                              ------------------ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*const i32`, found `*const __m512i`
+   |                              |
+   |                              arguments to this function are incorrect
+   |
+   = note: expected raw pointer `*const i32`
+              found raw pointer `*const __m512i`
+note: function defined here
+  --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33730:15
+
+error[E0308]: mismatched types
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:103:41
+    |
+103 |                     _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>(), zmm_t0);
+    |                     ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut i32`, found `*mut __m512i`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut i32`
+               found raw pointer `*mut __m512i`
+note: function defined here
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33741:15
+
+error[E0308]: mismatched types
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:104:41
+    |
+104 |                     _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(1), zmm_t1);
+    |                     ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut i32`, found `*mut __m512i`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut i32`
+               found raw pointer `*mut __m512i`
+note: function defined here
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33741:15
+
+error[E0308]: mismatched types
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:105:41
+    |
+105 |                     _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(2), zmm_t2);
+    |                     ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut i32`, found `*mut __m512i`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut i32`
+               found raw pointer `*mut __m512i`
+note: function defined here
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33741:15
+
+error[E0308]: mismatched types
+   --> /usr/local/cargo/registry/src/index.crates.io-6f17d22bba15001f/zlib-rs-0.6.8/src/crc32/vpclmulqdq.rs:106:41
+    |
+106 |                     _mm512_storeu_si512(dst.as_mut_ptr().cast::<__m512i>().add(3), zmm_t3);
+    |                     ------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `*mut i32`, found `*mut __m512i`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected raw pointer `*mut i32`
+               found raw pointer `*mut __m512i`
+note: function defined here
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/../../stdarch/crates/core_arch/src/x86/avx512f.rs:33741:15
+
+Some errors have detailed explanations: E0308, E0658.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `zlib-rs` (lib) due to 189 previous errors

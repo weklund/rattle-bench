@@ -1,0 +1,111 @@
+=== DATE UTC ===
+2026-12-19T06:32:24Z
+=== PROCESS RSS SUM ===
+816428 KiB RSS sum
+=== TOP RSS PROCESSES ===
+  RSS     PID COMMAND
+149728   1849 node
+116844   2560 xfwm4
+84148    2486 Xtigervnc
+81456    2489 xfce4-session
+69188    2655 xfdesktop
+38956    2810 python3
+36148    2597 xfce4-panel
+35788    2828 plank
+30800    2589 xfsettingsd
+29652    2920 bamfdaemon
+27272    2604 Thunar
+12456    2645 cursor-agent-st
+12256    2485 tigervncserver
+ 9028       7 pod-daemon
+ 8364    3579 bash
+ 8212    2527 at-spi-bus-laun
+ 8172    2546 at-spi2-registr
+ 6692    3583 bash
+ 6676    2539 xfconfd
+=== BALLOON PAGES ===
+balloon_inflate 2621440
+balloon_deflate 0
+balloon_inflate_bytes=10737418240
+balloon_deflate_bytes=0
+=== CGROUP V2 MEMORY FILES ===
+-- /sys/fs/cgroup/memory.max --
+missing
+-- /sys/fs/cgroup/memory.current --
+missing
+-- /sys/fs/cgroup/memory.high --
+missing
+-- /sys/fs/cgroup/memory.swap.max --
+missing
+-- /sys/fs/cgroup/memory.stat --
+anon 393195520
+file 1094180864
+kernel 58847232
+kernel_stack 2703360
+pagetables 7987200
+sec_pagetables 0
+percpu 392136
+sock 4096
+vmalloc 471040
+shmem 12529664
+zswap 0
+zswapped 0
+file_mapped 328024064
+file_dirty 95887360
+file_writeback 0
+swapcached 0
+anon_thp 0
+file_thp 0
+shmem_thp 0
+inactive_anon 405381120
+active_anon 266240
+inactive_file 890978304
+active_file 190676992
+unevictable 0
+slab_reclaimable 39573016
+slab_unreclaimable 5417936
+slab 44990952
+workingset_refault_anon 0
+workingset_refault_file 0
+workingset_activate_anon 0
+workingset_activate_file 0
+workingset_restore_anon 0
+workingset_restore_file 0
+workingset_nodereclaim 0
+pgdemote_kswapd 0
+pgdemote_direct 0
+pgdemote_khugepaged 0
+pgpromote_success 0
+pgscan 0
+pgsteal 0
+pgscan_kswapd 0
+pgscan_direct 0
+pgscan_khugepaged 0
+pgsteal_kswapd 0
+pgsteal_direct 0
+pgsteal_khugepaged 0
+pgfault 851043
+pgmajfault 3545
+pgrefill 0
+pgactivate 42284
+pgdeactivate 0
+pglazyfree 0
+pglazyfreed 0
+swpin_zero 0
+swpout_zero 0
+zswpin 0
+zswpout 0
+zswpwb 0
+thp_fault_alloc 0
+thp_collapse_alloc 0
+thp_swpout 0
+thp_swpout_fallback 0
+numa_pages_migrated 0
+numa_pte_updates 0
+numa_hint_faults 0
+=== CPUSET ===
+0-3
+=== LOAD ===
+0.29 0.08 0.02 2/256 3600
+=== UPTIME ===
+ 06:32:24 up 0 min,  0 user,  load average: 0.29, 0.08, 0.02

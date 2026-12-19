@@ -1,0 +1,13 @@
+[package]
+name = "zlibrs-driver"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+zlib-rs = { version = "=0.6.8", features = ["avx512"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"

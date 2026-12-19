@@ -1,0 +1,18 @@
+{
+  "rattle": {
+    "path": "/tmp/rattle-src/rattle/build/rattle",
+    "sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+  },
+  "rattle_zlib_compress_unproved_o3": {
+    "path": "/tmp/rattle-zlib/compress",
+    "sha256": "1f86a04d4018055c091181b8b78fee4e70f0526604eb1355de6b3a2b91798dfd"
+  },
+  "rattle_zlib_decompress_unproved_o3": {
+    "path": "/tmp/rattle-zlib/decompress",
+    "sha256": "40c6192026d6a4939204bcdb732d3f2ebbde7eac5dc8f3f17c9aeaf17060e0f1"
+  },
+  "zlibrs_driver": {
+    "path": "/tmp/rattle-zlib/zlibrs-driver/target/release/zlibrs-driver",
+    "sha256": "a19fb186407fce1dd971ce3a14653368d4a56b2701745678122dc16843d03067"
+  }
+}
